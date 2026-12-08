@@ -1,5 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
+import { QueryProvider } from '@/components/providers/query-provider';
+import { apiClient } from '@/lib/api/client';
 import en from '@/messages/en.json';
 import { setMockPathname } from '@/test-utils/navigation-mock';
 import { AppShell } from './app-shell';
@@ -10,12 +12,16 @@ vi.mock('@/i18n/navigation', async () => {
   return navigationMock;
 });
 
+vi.mock('@/lib/api/client', () => ({ apiClient: { GET: vi.fn(), POST: vi.fn() } }));
+
 function shell() {
   return (
     <NextIntlClientProvider locale="en" messages={en}>
-      <AppShell>
-        <p>Page content</p>
-      </AppShell>
+      <QueryProvider>
+        <AppShell>
+          <p>Page content</p>
+        </AppShell>
+      </QueryProvider>
     </NextIntlClientProvider>
   );
 }
@@ -31,6 +37,10 @@ function getSidebar() {
 describe('AppShell', () => {
   beforeEach(() => {
     localStorage.clear();
+    vi.mocked(apiClient.GET).mockResolvedValue({
+      error: { code: 'UNAUTHENTICATED' },
+      response: new Response(null, { status: 401 }),
+    } as never);
     setMockPathname('/app');
     window.matchMedia = vi.fn().mockImplementation((query: string) => ({
       matches: false,
@@ -127,11 +137,10 @@ describe('AppShell', () => {
     expect(screen.getByRole('link', { name: 'Account' })).not.toHaveAttribute('aria-current');
   });
 
-  it('RF-UI-01 shell shows non-functional placeholders for organization, presence and account', () => {
+  it('RF-UI-01 shell shows non-functional placeholders for organization and presence', () => {
     render(shell());
 
     expect(screen.getByRole('button', { name: 'Organization' })).toBeDisabled();
-    expect(screen.getByRole('button', { name: 'Account menu' })).toBeDisabled();
     expect(screen.getByText('Presence')).toBeInTheDocument();
   });
 });
