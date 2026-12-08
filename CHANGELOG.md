@@ -17,3 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Theming: Tailwind CSS 4 with light and dark design tokens, Figtree font, `tailwind-merge` and a light, dark and system theme switcher (`next-themes`) stored locally until the profile exists (#4).
 - Layouts: public layout with locale and theme switchers and an empty landing, dashboard shell at `/app` with a collapsible sidebar, mobile drawer and placeholders for the organization switcher, presence and account menu, plus shared skeleton, empty and error state components (#6).
 - End-to-end tests with Playwright (Chromium, Firefox, WebKit and a mobile project) and axe: serious accessibility violations on the landing and `/app` shell in pt and en, light and dark, per-request CSP nonce on every script, `frame-ancestors 'none'`, shell drawer and sidebar behavior, locale redirect, and an `e2e.yml` workflow (#8).
+
+### Fixed
+
+- The CSP sends `upgrade-insecure-requests` only for pages served over https; WebKit applied it to `http://localhost` and loaded no stylesheet (#8).
+- The mobile drawer becomes visible before focus moves into it, so the close button receives focus in real browsers (#8).
