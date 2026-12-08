@@ -37,6 +37,8 @@
     "organization": "Organization",
     "presence": "Presence",
     "account": "Account menu",
+    "accountLink": "My account",
+    "logout": "Log out",
     "comingSoon": "Coming soon"
   },
   "AppNav": {
@@ -81,7 +83,15 @@
     "signupSubtitle": "Start answering customers with AI and your team.",
     "haveAccount": "Already have an account?",
     "recoveryTitle": "Save your recovery codes",
-    "continue": "Continue"
+    "continue": "Continue",
+    "loginTitle": "Sign in to Relaybird",
+    "loginSubtitle": "Welcome back. Pick up where you left off.",
+    "noAccount": "New to Relaybird?",
+    "forgotPassword": "Forgot your password?"
+  },
+  "RetryAfter": {
+    "ACCOUNT_LOCKED": "Your account is temporarily locked. Try again in {minutes, plural, one {# minute} other {# minutes}}.",
+    "RATE_LIMITED": "Too many attempts. Try again in {minutes, plural, one {# minute} other {# minutes}}."
   },
   "RecoveryCodes": {
     "description": "These 8 codes are the only way to regain access if you forget your password. Each works once. They are shown only now: store them somewhere safe.",

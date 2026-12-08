@@ -51,4 +51,35 @@ describe('useApiErrorMessage', () => {
 
     expect(screen.getByRole('alert')).toHaveTextContent(en.Errors.NETWORK_ERROR);
   });
+
+  it('SEG-03 shows the retry time in minutes for a locked account', () => {
+    renderMessage(
+      new ApiError({ status: 429, code: 'ACCOUNT_LOCKED', details: { retryAfterSeconds: 840 } }),
+    );
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Try again in 14 minutes');
+  });
+
+  it('SEG-03 rounds the retry time up and uses the singular for one minute', () => {
+    renderMessage(
+      new ApiError({ status: 429, code: 'ACCOUNT_LOCKED', details: { retryAfterSeconds: 20 } }),
+    );
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Try again in 1 minute.');
+  });
+
+  it('SEG-03 shows the retry time for a rate limited request in pt', () => {
+    renderMessage(
+      new ApiError({ status: 429, code: 'RATE_LIMITED', details: { retryAfterSeconds: 120 } }),
+      'pt',
+    );
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Tente de novo em 2 minutos');
+  });
+
+  it('falls back to the generic locked message without a retry time', () => {
+    renderMessage(new ApiError({ status: 429, code: 'ACCOUNT_LOCKED' }));
+
+    expect(screen.getByRole('alert')).toHaveTextContent(en.Errors.ACCOUNT_LOCKED);
+  });
 });
