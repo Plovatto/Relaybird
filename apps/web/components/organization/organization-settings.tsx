@@ -7,6 +7,7 @@ import { ErrorState } from '@/components/states/error-state';
 import { Skeleton } from '@/components/states/skeleton';
 import { useOrganization } from '@/lib/api/organizations';
 import { useApiErrorMessage } from '@/lib/api/use-api-error-message';
+import { DangerZone } from './danger-zone';
 import { OrganizationForm } from './organization-form';
 
 function OrganizationDetails({ orgId }: Readonly<{ orgId: string }>) {
@@ -34,6 +35,7 @@ export function OrganizationSettings() {
           {t('title')}
         </h1>
         {currentOrg ? <OrganizationDetails orgId={currentOrg.organization.id} /> : null}
+        <DangerZone />
       </section>
     </RequirePermission>
   );
