@@ -77,6 +77,20 @@ describe('useApiErrorMessage', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('Tente de novo em 2 minutos');
   });
 
+  it('RN-06 shows the used and limit values for a plan limit', () => {
+    renderMessage(
+      new ApiError({ status: 422, code: 'PLAN_LIMIT_REACHED', details: { limit: 10, used: 10 } }),
+    );
+
+    expect(screen.getByRole('alert')).toHaveTextContent('10 of 10 seats');
+  });
+
+  it('RN-06 falls back to the generic plan limit message without the values', () => {
+    renderMessage(new ApiError({ status: 422, code: 'PLAN_LIMIT_REACHED' }));
+
+    expect(screen.getByRole('alert')).toHaveTextContent(en.Errors.PLAN_LIMIT_REACHED);
+  });
+
   it('falls back to the generic locked message without a retry time', () => {
     renderMessage(new ApiError({ status: 429, code: 'ACCOUNT_LOCKED' }));
 
