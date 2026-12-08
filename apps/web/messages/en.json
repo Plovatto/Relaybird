@@ -492,5 +492,30 @@
   },
   "ConfirmDialog": {
     "cancel": "Cancel"
+  },
+  "Account": {
+    "title": "My account",
+    "profile": {
+      "title": "Profile",
+      "name": "Name",
+      "email": "Email",
+      "locale": "Language",
+      "locales": {
+        "pt": "Portuguese (Brazil)",
+        "en": "English"
+      },
+      "save": "Save changes",
+      "saved": "Changes saved."
+    },
+    "password": {
+      "title": "Password",
+      "current": "Current password",
+      "new": "New password",
+      "hint": "Between 10 and 128 characters.",
+      "confirm": "Confirm new password",
+      "mismatch": "The passwords do not match.",
+      "submit": "Change password",
+      "saved": "Password changed. Your other sessions were signed out."
+    }
   }
 }
