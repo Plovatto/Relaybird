@@ -11,5 +11,10 @@
     "light": "Claro",
     "dark": "Escuro",
     "system": "Sistema"
+  },
+  "States": {
+    "loading": "Carregando",
+    "errorMessage": "Algo deu errado.",
+    "retry": "Tentar novamente"
   }
 }

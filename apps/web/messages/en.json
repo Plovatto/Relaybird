@@ -11,5 +11,10 @@
     "light": "Light",
     "dark": "Dark",
     "system": "System"
+  },
+  "States": {
+    "loading": "Loading",
+    "errorMessage": "Something went wrong.",
+    "retry": "Try again"
   }
 }
