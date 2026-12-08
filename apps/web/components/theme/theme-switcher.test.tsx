@@ -1,27 +1,15 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import en from '@/messages/en.json';
+import { mockPrefersDark } from '@/test-utils/match-media';
 import { ThemeProvider } from './theme-provider';
 import { ThemeSwitcher } from './theme-switcher';
 
-function mockPrefersDark(prefersDark: boolean) {
-  window.matchMedia = vi.fn().mockImplementation((query: string) => ({
-    matches: prefersDark,
-    media: query,
-    onchange: null,
-    addEventListener: vi.fn(),
-    removeEventListener: vi.fn(),
-    addListener: vi.fn(),
-    removeListener: vi.fn(),
-    dispatchEvent: vi.fn(),
-  }));
-}
-
-function renderSwitcher() {
+function renderSwitcher(onSelect?: (theme: string) => void) {
   return render(
     <NextIntlClientProvider locale="en" messages={en}>
       <ThemeProvider>
-        <ThemeSwitcher />
+        <ThemeSwitcher onSelect={onSelect} />
       </ThemeProvider>
     </NextIntlClientProvider>,
   );
@@ -49,6 +37,15 @@ describe('ThemeSwitcher', () => {
     expect(document.documentElement).not.toHaveClass('dark');
     expect(screen.getByRole('radio', { name: 'Light' })).toBeChecked();
     expect(localStorage.getItem('theme')).toBe('light');
+  });
+
+  it('RF-UI-05 switcher reports the chosen theme', () => {
+    const onSelect = vi.fn();
+    renderSwitcher(onSelect);
+
+    fireEvent.click(screen.getByRole('radio', { name: 'Dark' }));
+
+    expect(onSelect).toHaveBeenCalledWith('dark');
   });
 
   it('RF-UI-05 system theme follows prefers-color-scheme', () => {

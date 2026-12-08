@@ -7,9 +7,16 @@ import { cn } from '@/lib/cn';
 
 const options = ['light', 'dark', 'system'] as const;
 
+export type ThemeOption = (typeof options)[number];
+
 const subscribe = () => () => {};
 
-export function ThemeSwitcher({ hideLabel = false }: Readonly<{ hideLabel?: boolean }>) {
+type ThemeSwitcherProps = Readonly<{
+  hideLabel?: boolean;
+  onSelect?: (theme: ThemeOption) => void;
+}>;
+
+export function ThemeSwitcher({ hideLabel = false, onSelect }: ThemeSwitcherProps) {
   const t = useTranslations('ThemeSwitcher');
   const { theme, setTheme } = useTheme();
   const mounted = useSyncExternalStore(
@@ -44,7 +51,10 @@ export function ThemeSwitcher({ hideLabel = false }: Readonly<{ hideLabel?: bool
                 name="theme"
                 value={option}
                 checked={checked}
-                onChange={() => setTheme(option)}
+                onChange={() => {
+                  setTheme(option);
+                  onSelect?.(option);
+                }}
                 className="sr-only"
               />
               {t(option)}
