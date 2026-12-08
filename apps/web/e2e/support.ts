@@ -62,20 +62,16 @@ export async function createInvite(
   request: APIRequestContext,
   invite: Readonly<{ role: 'admin' | 'agent'; label?: string }>,
 ): Promise<CreatedInvite> {
-  const me = await request.get(`${API_URL}/api/me`);
-  expect(me.status()).toBe(200);
-  const { memberships } = (await me.json()) as { memberships: { organization: { id: string } }[] };
-  const organizationId = memberships[0]?.organization.id;
-  if (organizationId === undefined) {
-    throw new Error('the account has no organization to invite to');
-  }
-  const response = await request.post(`${API_URL}/api/orgs/${organizationId}/invites`, {
-    headers: { Origin: WEB_ORIGIN },
-    data: invite,
-  });
+  const organizationId = await currentOrganizationId(request);
+  const response = await postJson(request, `/api/orgs/${organizationId}/invites`, invite);
   expect(response.status()).toBe(201);
   const { url, token } = (await response.json()) as CreatedInvite;
   return { url, token };
+}
+
+export async function acceptInvite(request: APIRequestContext, token: string) {
+  const response = await postJson(request, `/api/invites/${token}/accept`);
+  expect(response.status()).toBe(200);
 }
 
 export async function addMember(
@@ -88,10 +84,7 @@ export async function addMember(
 
   const memberRequest = await playwright.request.newContext();
   const account = await createAccount(memberRequest, { name });
-  const accept = await memberRequest.post(`${API_URL}/api/invites/${token}/accept`, {
-    headers: { Origin: WEB_ORIGIN },
-  });
-  expect(accept.status()).toBe(200);
+  await acceptInvite(memberRequest, token);
   await memberRequest.dispose();
   return account;
 }
@@ -157,8 +150,6 @@ export async function inviteAndAccept(
   memberRequest: APIRequestContext,
   role: 'admin' | 'agent' = 'agent',
 ) {
-  const orgId = await currentOrganizationId(ownerRequest);
-  const created = await postJson(ownerRequest, `/api/orgs/${orgId}/invites`, { role });
-  const { token } = (await created.json()) as { token: string };
-  await postJson(memberRequest, `/api/invites/${token}/accept`);
+  const { token } = await createInvite(ownerRequest, { role });
+  await acceptInvite(memberRequest, token);
 }
