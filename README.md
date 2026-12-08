@@ -36,6 +36,16 @@ Manual steps, done once and outside this repository: import the repository in Ve
 
 The security headers are defined in the app itself (`next.config.ts` and `proxy.ts`), so preview deployments send exactly the same headers as production.
 
+## End-to-end tests
+
+`npm run e2e` builds the web app and serves it on `http://localhost:3100`. To run against a local API, start [API-Relaybird](https://github.com/Plovatto/API-Relaybird) with `WEB_ORIGIN=http://localhost:3100` (its `.env.example` already sets `LLM_PROVIDER=fake`), then run:
+
+```sh
+NEXT_PUBLIC_API_URL=http://localhost:3001 API_INTERNAL_URL=http://localhost:3001 npm run e2e
+```
+
+In CI, `e2e.yml` checks out the API, starts it on a pgvector Postgres service with throwaway keys and runs the same command.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities as described in [SECURITY.md](SECURITY.md).

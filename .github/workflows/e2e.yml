@@ -14,6 +14,8 @@ concurrency:
 
 env:
   NEXT_TELEMETRY_DISABLED: 1
+  WEB_ORIGIN: http://localhost:3100
+  API_ORIGIN: http://localhost:3001
 
 jobs:
   e2e:
@@ -22,10 +24,31 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: read
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061
+        env:
+          POSTGRES_USER: relaybird
+          POSTGRES_PASSWORD: relaybird
+          POSTGRES_DB: relaybird_e2e
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U relaybird -d relaybird_e2e"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
+          persist-credentials: false
+      - name: Check out the API
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: Plovatto/API-Relaybird
+          ref: main
+          path: api
           persist-credentials: false
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
@@ -34,11 +57,47 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Install API dependencies
+        run: npm ci
+        working-directory: api
+      - name: Build the API
+        run: npm run build
+        working-directory: api
+      - name: Start the API
+        working-directory: api
+        env:
+          NODE_ENV: development
+          PORT: 3001
+          DATABASE_URL: postgres://relaybird:relaybird@localhost:5432/relaybird_e2e
+          R2_ACCOUNT_ID: e2e
+          R2_ACCESS_KEY_ID: e2e
+          R2_SECRET_ACCESS_KEY: e2e
+          R2_BUCKET_NAME: e2e
+          LLM_PROVIDER: fake
+          PLATFORM_DAILY_LLM_LIMIT: 1000
+          PLATFORM_DAILY_EMBED_LIMIT: 5000
+          STRIPE_SECRET_KEY: sk_test_e2e
+          STRIPE_WEBHOOK_SECRET: e2e
+          STRIPE_PRICE_PRO: e2e
+        run: |
+          ENCRYPTION_KEY="$(openssl rand -base64 32)"
+          METRICS_TOKEN="$(openssl rand -hex 32)"
+          export ENCRYPTION_KEY METRICS_TOKEN WEB_ORIGIN
+          nohup node dist/server.js > "$RUNNER_TEMP/api.log" 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --silent --fail "$API_ORIGIN/health" > /dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat "$RUNNER_TEMP/api.log"
+          exit 1
       - name: Install Playwright browsers
         run: npx playwright install --with-deps
         working-directory: apps/web
       - name: Run end-to-end tests
         run: npm run e2e
+        env:
+          NEXT_PUBLIC_API_URL: ${{ env.API_ORIGIN }}
+          API_INTERNAL_URL: ${{ env.API_ORIGIN }}
       - name: Upload Playwright report
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -46,3 +105,6 @@ jobs:
           name: playwright-report
           path: apps/web/playwright-report
           retention-days: 7
+      - name: Show API log
+        if: failure()
+        run: cat "$RUNNER_TEMP/api.log"
