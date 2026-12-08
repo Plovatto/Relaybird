@@ -81,7 +81,9 @@ test('RN-06 owner sees the plan limit message when the plan has no seat left', a
   await page.getByRole('button', { name: 'Invite member' }).click();
   await page.getByRole('button', { name: 'Create invitation' }).click();
 
-  await expect(page.getByRole('alert')).toContainText('Plan limit reached: 2 of 2 seats');
+  await expect(
+    page.getByRole('dialog', { name: 'Invite member' }).getByRole('alert'),
+  ).toContainText('Plan limit reached: 2 of 2 seats');
 });
 
 test('RNF-07 invite dialog has no serious axe violations when open', async ({ page, request }) => {
