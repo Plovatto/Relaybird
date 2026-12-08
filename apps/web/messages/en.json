@@ -205,6 +205,7 @@
   "MyOrganizations": {
     "title": "My organizations",
     "leave": "Leave",
+    "leaveNamed": "Leave {name}",
     "leaveTitle": "Leave organization",
     "leaveDescription": "You will lose access to {name} and will need a new invite to come back.",
     "leaveConfirm": "Leave organization"

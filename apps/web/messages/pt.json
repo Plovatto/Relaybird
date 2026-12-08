@@ -205,6 +205,7 @@
   "MyOrganizations": {
     "title": "Minhas organizações",
     "leave": "Sair",
+    "leaveNamed": "Sair de {name}",
     "leaveTitle": "Sair da organização",
     "leaveDescription": "Você perderá o acesso a {name} e precisará de um novo convite para voltar.",
     "leaveConfirm": "Sair da organização"
