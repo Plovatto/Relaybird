@@ -3,10 +3,11 @@
 import { useTranslations } from 'next-intl';
 import type { RefObject } from 'react';
 import { LuPanelLeftClose, LuPanelLeftOpen, LuX } from 'react-icons/lu';
+import { membershipCan, useCurrentOrg } from '@/components/session/session-context';
 import { Link, usePathname } from '@/i18n/navigation';
 import { cn } from '@/lib/cn';
 import { isNavItemActive, navItems } from './nav-items';
-import { OrganizationSwitcherPlaceholder } from './placeholders';
+import { OrganizationSwitcher } from './organization-switcher';
 
 export const SIDEBAR_ID = 'app-sidebar';
 
@@ -31,6 +32,10 @@ export function Sidebar({
   const tNav = useTranslations('AppNav');
   const tBrand = useTranslations('Brand');
   const pathname = usePathname();
+  const currentOrg = useCurrentOrg();
+  const visibleItems = navItems.filter(
+    (item) => item.permission === undefined || membershipCan(currentOrg, item.permission),
+  );
   const ToggleIcon = collapsed ? LuPanelLeftOpen : LuPanelLeftClose;
 
   return (
@@ -77,11 +82,11 @@ export function Sidebar({
         </button>
       </div>
 
-      <OrganizationSwitcherPlaceholder collapsed={collapsed} />
+      <OrganizationSwitcher collapsed={collapsed} />
 
       <nav aria-label={t('navigation')} className="flex-1 overflow-y-auto">
         <ul className="flex flex-col gap-1">
-          {navItems.map((item) => {
+          {visibleItems.map((item) => {
             const active = isNavItemActive(item, pathname);
             const label = tNav(item.key);
             const Icon = item.icon;

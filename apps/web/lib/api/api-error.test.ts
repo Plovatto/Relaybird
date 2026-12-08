@@ -1,4 +1,4 @@
-import { ApiError, parseApiError } from './api-error';
+import { ApiError, isUnauthenticatedError, parseApiError } from './api-error';
 import { UNKNOWN_ERROR_CODE } from './error-codes';
 
 describe('parseApiError', () => {
@@ -19,5 +19,17 @@ describe('parseApiError', () => {
     expect(parseApiError(502, '<html>Bad gateway</html>').code).toBe(UNKNOWN_ERROR_CODE);
     expect(parseApiError(500, undefined).code).toBe(UNKNOWN_ERROR_CODE);
     expect(parseApiError(500, { message: 'no code' }).code).toBe(UNKNOWN_ERROR_CODE);
+  });
+});
+
+describe('isUnauthenticatedError', () => {
+  it('is true only for the UNAUTHENTICATED code', () => {
+    expect(isUnauthenticatedError(new ApiError({ status: 401, code: 'UNAUTHENTICATED' }))).toBe(
+      true,
+    );
+    expect(isUnauthenticatedError(new ApiError({ status: 401, code: 'INVALID_CREDENTIALS' }))).toBe(
+      false,
+    );
+    expect(isUnauthenticatedError(new Error('UNAUTHENTICATED'))).toBe(false);
   });
 });

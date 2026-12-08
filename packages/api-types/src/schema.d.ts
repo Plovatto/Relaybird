@@ -181,6 +181,108 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["MeResponse"];
+                    };
+                };
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["DeleteAccountBody"];
+                };
+            };
+            responses: {
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/auth/signup": {
         parameters: {
             query?: never;
@@ -329,7 +431,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/me": {
+    "/api/orgs/{orgId}": {
         parameters: {
             query?: never;
             header?: never;
@@ -340,7 +442,9 @@ export interface paths {
             parameters: {
                 query?: never;
                 header?: never;
-                path?: never;
+                path: {
+                    orgId: string;
+                };
                 cookie?: never;
             };
             requestBody?: never;
@@ -350,10 +454,26 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": components["schemas"]["MeResponse"];
+                        "application/json": components["schemas"]["Organization"];
                     };
                 };
                 401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                404: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -407,6 +527,9 @@ export interface components {
             }[];
             nextCursor: null;
         };
+        DeleteAccountBody: {
+            password: string;
+        };
         SignupBody: {
             name: string;
             email: string;
@@ -444,6 +567,7 @@ export interface components {
                     plan: "free" | "pro";
                 };
                 role: "owner" | "admin" | "agent";
+                permissions: ("org:read" | "org:write" | "org:delete" | "org:transfer" | "members:read" | "members:write" | "documents:read" | "documents:write" | "assistant:read" | "assistant:write" | "assistant:test" | "widget:write" | "conversations:read" | "conversations:handle" | "conversations:export" | "analytics:read" | "billing:read" | "billing:manage" | "webhooks:write" | "audit:read")[];
             }[];
         };
         SignupResponse: {
@@ -463,6 +587,14 @@ export interface components {
                 plan: "free" | "pro";
             };
             recoveryCodes: string[];
+        };
+        Organization: {
+            id: string;
+            name: string;
+            slug: string;
+            timezone: string;
+            defaultLocale: "pt" | "en";
+            plan: "free" | "pro";
         };
     };
     responses: never;

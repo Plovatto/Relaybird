@@ -1,0 +1,54 @@
+import type { Membership, PermissionKey } from '@/components/session/session-context';
+import type { MeResponse } from '@/lib/api/use-me';
+
+type Role = Membership['role'];
+
+const AGENT_PERMISSIONS: PermissionKey[] = [
+  'documents:read',
+  'assistant:test',
+  'conversations:read',
+  'conversations:handle',
+  'analytics:read',
+];
+
+const ADMIN_PERMISSIONS: PermissionKey[] = [
+  ...AGENT_PERMISSIONS,
+  'org:read',
+  'org:write',
+  'members:read',
+  'members:write',
+];
+
+const PERMISSIONS_BY_ROLE: Record<Role, PermissionKey[]> = {
+  agent: AGENT_PERMISSIONS,
+  admin: ADMIN_PERMISSIONS,
+  owner: [...ADMIN_PERMISSIONS, 'org:delete', 'org:transfer'],
+};
+
+export function buildMembership(role: Role, id = 'org-1', name = 'Acme'): Membership {
+  return {
+    organization: {
+      id,
+      name,
+      slug: name.toLowerCase(),
+      timezone: 'America/Sao_Paulo',
+      defaultLocale: 'en',
+      plan: 'free',
+    },
+    role,
+    permissions: PERMISSIONS_BY_ROLE[role],
+  };
+}
+
+export function buildMe(memberships: Membership[] = [buildMembership('owner')]): MeResponse {
+  return {
+    user: {
+      id: 'user-1',
+      email: 'ana@example.com',
+      name: 'Ana Souza',
+      locale: 'en',
+      theme: 'system',
+    },
+    memberships,
+  };
+}

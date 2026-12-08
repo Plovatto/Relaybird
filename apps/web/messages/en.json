@@ -34,12 +34,19 @@
     "menuClose": "Close menu",
     "sidebarCollapse": "Collapse sidebar",
     "sidebarExpand": "Expand sidebar",
-    "organization": "Organization",
+    "organizationButton": "Organization: {name}",
+    "organizationList": "Organizations",
+    "noOrganization": "No organization",
     "presence": "Presence",
     "account": "Account menu",
     "accountLink": "My account",
     "logout": "Log out",
     "comingSoon": "Coming soon"
+  },
+  "Roles": {
+    "owner": "Owner",
+    "admin": "Admin",
+    "agent": "Agent"
   },
   "AppNav": {
     "inbox": "Inbox",

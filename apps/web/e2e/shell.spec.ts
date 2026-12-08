@@ -1,7 +1,8 @@
 import { expect, test } from '@playwright/test';
-import { openPage } from './support';
+import { createAccount, openPage, signIn } from './support';
 
-test('desktop sidebar collapses and the state survives a reload', async ({ page }) => {
+test('desktop sidebar collapses and the state survives a reload', async ({ page, request }) => {
+  await signIn(page, await createAccount(request));
   await openPage(page, '/en/app');
   const sidebar = page.locator('#app-sidebar');
   await expect(sidebar).toHaveAttribute('data-collapsed', 'false');

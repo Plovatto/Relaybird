@@ -1,8 +1,12 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import { QueryProvider } from '@/components/providers/query-provider';
+import { SessionProvider } from '@/components/session/session-context';
+import { CURRENT_ORG_STORAGE_KEY } from '@/components/session/use-stored-org-id';
 import { apiClient } from '@/lib/api/client';
+import type { MeResponse } from '@/lib/api/use-me';
 import en from '@/messages/en.json';
+import { buildMe, buildMembership } from '@/test-utils/me-fixture';
 import { setMockPathname } from '@/test-utils/navigation-mock';
 import { AppShell } from './app-shell';
 import { SIDEBAR_STORAGE_KEY } from './use-sidebar-collapsed';
@@ -14,13 +18,15 @@ vi.mock('@/i18n/navigation', async () => {
 
 vi.mock('@/lib/api/client', () => ({ apiClient: { GET: vi.fn(), POST: vi.fn() } }));
 
-function shell() {
+function shell(me: MeResponse = buildMe()) {
   return (
     <NextIntlClientProvider locale="en" messages={en}>
       <QueryProvider>
-        <AppShell>
-          <p>Page content</p>
-        </AppShell>
+        <SessionProvider me={me}>
+          <AppShell>
+            <p>Page content</p>
+          </AppShell>
+        </SessionProvider>
       </QueryProvider>
     </NextIntlClientProvider>
   );
@@ -137,10 +143,48 @@ describe('AppShell', () => {
     expect(screen.getByRole('link', { name: 'Account' })).not.toHaveAttribute('aria-current');
   });
 
-  it('RF-UI-01 shell shows non-functional placeholders for organization and presence', () => {
+  it('RF-UI-01 shell shows the presence placeholder', () => {
     render(shell());
 
-    expect(screen.getByRole('button', { name: 'Organization' })).toBeDisabled();
     expect(screen.getByText('Presence')).toBeInTheDocument();
+  });
+
+  it('RF-UI-02 settings nav is shown to an owner and an admin', () => {
+    const { unmount } = render(shell(buildMe([buildMembership('owner')])));
+    expect(screen.getByRole('link', { name: 'Settings' })).toHaveAttribute(
+      'href',
+      '/en/app/settings/organization',
+    );
+    unmount();
+
+    render(shell(buildMe([buildMembership('admin')])));
+    expect(screen.getByRole('link', { name: 'Settings' })).toBeInTheDocument();
+  });
+
+  it('RF-UI-02 settings nav is hidden for an agent', () => {
+    render(shell(buildMe([buildMembership('agent')])));
+
+    expect(screen.queryByRole('link', { name: 'Settings' })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Inbox' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Account' })).toBeInTheDocument();
+  });
+
+  it('RF-ORG-02 nav follows the permissions of the current organization after switching', () => {
+    localStorage.setItem(CURRENT_ORG_STORAGE_KEY, 'org-1');
+    render(
+      shell(
+        buildMe([
+          buildMembership('owner', 'org-1', 'Acme'),
+          buildMembership('agent', 'org-2', 'Beta'),
+        ]),
+      ),
+    );
+    expect(screen.getByRole('link', { name: 'Settings' })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Organization: Acme' }));
+    fireEvent.click(screen.getByRole('option', { name: /Beta/ }));
+
+    expect(screen.queryByRole('link', { name: 'Settings' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Organization: Beta' })).toBeInTheDocument();
   });
 });

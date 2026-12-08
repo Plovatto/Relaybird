@@ -12,3 +12,8 @@ export function getInviteNext(next: string | undefined): string | undefined {
   const safe = safeNext(next);
   return safe !== undefined && INVITE_PATH.test(safe) ? safe : undefined;
 }
+
+export function getLoginPath(currentPath: string): string {
+  const next = safeNext(currentPath);
+  return next === undefined ? '/login' : `/login?next=${encodeURIComponent(next)}`;
+}
