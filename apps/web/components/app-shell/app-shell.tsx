@@ -1,0 +1,81 @@
+'use client';
+
+import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { MAIN_CONTENT_ID } from '@/components/layout/skip-link';
+import { usePathname } from '@/i18n/navigation';
+import { Sidebar } from './sidebar';
+import { Topbar } from './topbar';
+import { useSidebarCollapsed } from './use-sidebar-collapsed';
+
+const DESKTOP_QUERY = '(min-width: 48rem)';
+
+export function AppShell({ children }: Readonly<{ children: ReactNode }>) {
+  const pathname = usePathname();
+  const [collapsed, setCollapsed] = useSidebarCollapsed();
+  const [open, setOpen] = useState(false);
+  const [trackedPathname, setTrackedPathname] = useState(pathname);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const hasOpened = useRef(false);
+
+  if (trackedPathname !== pathname) {
+    setTrackedPathname(pathname);
+    setOpen(false);
+  }
+
+  useEffect(() => {
+    if (open) {
+      hasOpened.current = true;
+      closeButtonRef.current?.focus();
+    } else if (hasOpened.current) {
+      hasOpened.current = false;
+      menuButtonRef.current?.focus();
+    }
+  }, [open]);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  useEffect(() => {
+    const query = window.matchMedia(DESKTOP_QUERY);
+    const onChange = () => {
+      if (query.matches) {
+        setOpen(false);
+      }
+    };
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  }, []);
+
+  return (
+    <div className="bg-background text-foreground flex min-h-dvh">
+      <Sidebar
+        collapsed={collapsed}
+        open={open}
+        closeButtonRef={closeButtonRef}
+        onClose={() => setOpen(false)}
+        onToggleCollapsed={() => setCollapsed(!collapsed)}
+      />
+      {open ? (
+        <div
+          aria-hidden="true"
+          onClick={() => setOpen(false)}
+          className="bg-foreground/40 fixed inset-0 z-30 md:hidden"
+        />
+      ) : undefined}
+      <div inert={open} className="flex min-w-0 flex-1 flex-col">
+        <Topbar menuOpen={open} menuButtonRef={menuButtonRef} onOpenMenu={() => setOpen(true)} />
+        <main id={MAIN_CONTENT_ID} tabIndex={-1} className="flex-1 p-4 focus:outline-none sm:p-6">
+          {children}
+        </main>
+      </div>
+    </div>
+  );
+}
