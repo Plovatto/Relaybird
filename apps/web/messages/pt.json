@@ -41,7 +41,8 @@
     "account": "Menu da conta",
     "accountLink": "Minha conta",
     "logout": "Sair",
-    "comingSoon": "Em breve"
+    "comingSoon": "Em breve",
+    "createOrganization": "Criar organização"
   },
   "Roles": {
     "owner": "Proprietário",
@@ -149,5 +150,11 @@
   "NoAccess": {
     "title": "Você não tem acesso a esta página",
     "description": "Peça a um proprietário ou administrador da organização se precisar dela."
+  },
+  "CreateOrganization": {
+    "title": "Criar organização",
+    "name": "Nome da organização",
+    "submit": "Criar organização",
+    "cancel": "Cancelar"
   }
 }

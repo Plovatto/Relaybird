@@ -1,12 +1,14 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { LuBuilding2, LuCheck, LuChevronsUpDown } from 'react-icons/lu';
+import { useState } from 'react';
+import { LuBuilding2, LuCheck, LuChevronsUpDown, LuPlus } from 'react-icons/lu';
+import { CreateOrganizationDialog } from '@/components/organization/create-organization-dialog';
 import { useSession } from '@/components/session/session-context';
 import { cn } from '@/lib/cn';
 import { usePopupMenu } from './use-popup-menu';
 
-const OPTION_SELECTOR = '[role="option"]';
+const ITEM_SELECTOR = '[role="option"], [data-menu-action]';
 
 export function OrganizationSwitcher({ collapsed }: Readonly<{ collapsed: boolean }>) {
   const t = useTranslations('AppShell');
@@ -22,7 +24,8 @@ export function OrganizationSwitcher({ collapsed }: Readonly<{ collapsed: boolea
     menuRef,
     onButtonKeyDown,
     onMenuKeyDown,
-  } = usePopupMenu(OPTION_SELECTOR);
+  } = usePopupMenu(ITEM_SELECTOR);
+  const [creating, setCreating] = useState(false);
   const name = currentMembership?.organization.name ?? t('noOrganization');
 
   return (
@@ -52,38 +55,56 @@ export function OrganizationSwitcher({ collapsed }: Readonly<{ collapsed: boolea
       {open ? (
         <div
           ref={menuRef}
-          id={menuId}
-          role="listbox"
-          aria-label={t('organizationList')}
           onKeyDown={onMenuKeyDown}
           className="border-border bg-card absolute top-full left-0 z-30 mt-1 flex min-w-56 flex-col gap-1 rounded-md border p-1 shadow-md"
         >
-          {memberships.map(({ organization, role }) => {
-            const selected = organization.id === currentMembership?.organization.id;
+          <div
+            id={menuId}
+            role="listbox"
+            aria-label={t('organizationList')}
+            className="flex flex-col gap-1"
+          >
+            {memberships.map(({ organization, role }) => {
+              const selected = organization.id === currentMembership?.organization.id;
 
-            return (
-              <button
-                key={organization.id}
-                type="button"
-                role="option"
-                aria-selected={selected}
-                tabIndex={-1}
-                onClick={() => {
-                  switchOrganization(organization.id);
-                  close(true);
-                }}
-                className="hover:bg-muted focus-visible:bg-muted flex min-h-11 w-full items-center gap-2 rounded-md px-3 text-left text-sm focus-visible:outline-none"
-              >
-                <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="truncate font-medium">{organization.name}</span>
-                  <span className="text-muted-foreground text-xs">{tRoles(role)}</span>
-                </span>
-                {selected ? <LuCheck aria-hidden="true" className="size-4 shrink-0" /> : null}
-              </button>
-            );
-          })}
+              return (
+                <button
+                  key={organization.id}
+                  type="button"
+                  role="option"
+                  aria-selected={selected}
+                  tabIndex={-1}
+                  onClick={() => {
+                    switchOrganization(organization.id);
+                    close(true);
+                  }}
+                  className="hover:bg-muted focus-visible:bg-muted flex min-h-11 w-full items-center gap-2 rounded-md px-3 text-left text-sm focus-visible:outline-none"
+                >
+                  <span className="flex min-w-0 flex-1 flex-col">
+                    <span className="truncate font-medium">{organization.name}</span>
+                    <span className="text-muted-foreground text-xs">{tRoles(role)}</span>
+                  </span>
+                  {selected ? <LuCheck aria-hidden="true" className="size-4 shrink-0" /> : null}
+                </button>
+              );
+            })}
+          </div>
+          <button
+            type="button"
+            data-menu-action
+            tabIndex={-1}
+            onClick={() => {
+              close(true);
+              setCreating(true);
+            }}
+            className="border-border hover:bg-muted focus-visible:bg-muted flex min-h-11 w-full items-center gap-2 rounded-md border-t px-3 text-left text-sm focus-visible:outline-none"
+          >
+            <LuPlus aria-hidden="true" className="size-4 shrink-0" />
+            {t('createOrganization')}
+          </button>
         </div>
       ) : null}
+      {creating ? <CreateOrganizationDialog onClose={() => setCreating(false)} /> : null}
     </div>
   );
 }

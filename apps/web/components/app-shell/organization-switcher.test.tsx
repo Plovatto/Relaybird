@@ -52,14 +52,17 @@ describe('OrganizationSwitcher', () => {
     fireEvent.click(getButton('Acme'));
     const listbox = screen.getByRole('listbox', { name: 'Organizations' });
     const [acme, beta] = screen.getAllByRole('option');
+    const create = screen.getByRole('button', { name: 'Create organization' });
 
     expect(acme).toHaveFocus();
     fireEvent.keyDown(listbox, { key: 'ArrowDown' });
     expect(beta).toHaveFocus();
     fireEvent.keyDown(listbox, { key: 'ArrowDown' });
+    expect(create).toHaveFocus();
+    fireEvent.keyDown(listbox, { key: 'ArrowDown' });
     expect(acme).toHaveFocus();
     fireEvent.keyDown(listbox, { key: 'End' });
-    expect(beta).toHaveFocus();
+    expect(create).toHaveFocus();
     fireEvent.keyDown(listbox, { key: 'Home' });
     expect(acme).toHaveFocus();
   });
@@ -86,6 +89,20 @@ describe('OrganizationSwitcher', () => {
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
     expect(localStorage.getItem(CURRENT_ORG_STORAGE_KEY)).toBe('org-2');
     expect(client.getQueryData(['org-1', 'members'])).toBeUndefined();
+  });
+
+  it('RF-ORG-01 the list ends with a create organization entry that opens the dialog', () => {
+    renderSwitcher();
+    fireEvent.click(getButton('Acme'));
+    const listbox = screen.getByRole('listbox');
+
+    fireEvent.keyDown(listbox, { key: 'End' });
+    const entry = screen.getByRole('button', { name: 'Create organization' });
+    expect(entry).toHaveFocus();
+    fireEvent.click(entry);
+
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: 'Create organization' })).toBeInTheDocument();
   });
 
   it('RF-ORG-02 falls back to the first membership when the stored organization is gone', () => {
