@@ -12,12 +12,10 @@ import { useFieldRules } from '@/components/forms/use-field-rules';
 import { Link, useRouter } from '@/i18n/navigation';
 import { apiClient } from '@/lib/api/client';
 import { unwrap } from '@/lib/api/unwrap';
+import { authLinkClass } from './auth-styles';
 
 const HOME_PATH = '/app';
 const LOGIN_LIMITS = { email: { max: 254 }, password: { max: 128 } } as const;
-
-const linkClass =
-  'text-foreground focus-visible:ring-ring rounded-sm font-medium underline underline-offset-4 focus-visible:ring-2 focus-visible:outline-none';
 
 type LoginFormProps = Readonly<{
   next?: string | undefined;
@@ -70,12 +68,12 @@ export function LoginForm({ next }: LoginFormProps) {
         <SubmitButton pending={isSubmitting}>{t('login')}</SubmitButton>
       </form>
       <div className="text-muted-foreground flex flex-col items-center gap-2 text-sm">
-        <Link href={`/recover${carryNext}`} className={linkClass}>
+        <Link href={`/recover${carryNext}`} className={authLinkClass}>
           {t('forgotPassword')}
         </Link>
         <p>
           {t('noAccount')}{' '}
-          <Link href={`/signup${carryNext}`} className={linkClass}>
+          <Link href={`/signup${carryNext}`} className={authLinkClass}>
             {t('signup')}
           </Link>
         </p>

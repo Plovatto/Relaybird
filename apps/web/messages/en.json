@@ -95,7 +95,17 @@
     "loginTitle": "Sign in to Relaybird",
     "loginSubtitle": "Welcome back. Pick up where you left off.",
     "noAccount": "New to Relaybird?",
-    "forgotPassword": "Forgot your password?"
+    "forgotPassword": "Forgot your password?",
+    "recoverTitle": "Recover your access",
+    "recoverSubtitle": "Use one of your recovery codes to choose a new password.",
+    "recoveryCode": "Recovery code",
+    "recoveryCodeHint": "Looks like ABCDE-23456. Upper or lower case, with or without the hyphen.",
+    "backToLogin": "Back to sign in",
+    "recoveredTitle": "Access recovered",
+    "recoveredSubtitle": "Your password was changed and you are signed in.",
+    "remainingCodes": "{count, plural, =0 {You have no recovery codes left.} one {You have # recovery code left.} other {You have # recovery codes left.}}",
+    "lowCodesWarning": "You are running out of recovery codes.",
+    "generateNewCodes": "Generate new codes"
   },
   "RetryAfter": {
     "ACCOUNT_LOCKED": "Your account is temporarily locked. Try again in {minutes, plural, one {# minute} other {# minutes}}.",
