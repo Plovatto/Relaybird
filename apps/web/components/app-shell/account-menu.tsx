@@ -3,11 +3,11 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { LuCircleUser } from 'react-icons/lu';
+import { useSession } from '@/components/session/session-context';
 import { Link, useRouter } from '@/i18n/navigation';
 import { apiClient } from '@/lib/api/client';
 import { unwrapEmpty } from '@/lib/api/unwrap';
 import { useApiErrorMessage } from '@/lib/api/use-api-error-message';
-import { useMe } from '@/lib/api/use-me';
 import { usePopupMenu } from './use-popup-menu';
 
 const ITEM_SELECTOR = '[role="menuitem"]';
@@ -20,7 +20,7 @@ export function AccountMenu() {
   const getMessage = useApiErrorMessage();
   const router = useRouter();
   const queryClient = useQueryClient();
-  const { data } = useMe();
+  const { user } = useSession();
   const {
     menuId,
     open,
@@ -65,11 +65,9 @@ export function AccountMenu() {
           onKeyDown={onMenuKeyDown}
           className="border-border bg-card absolute right-0 z-30 mt-1 flex w-56 flex-col gap-1 rounded-md border p-1 shadow-md"
         >
-          {data ? (
-            <p className="text-muted-foreground truncate px-3 py-2 text-sm" role="none">
-              {data.user.name}
-            </p>
-          ) : null}
+          <p className="text-muted-foreground truncate px-3 py-2 text-sm" role="none">
+            {user.name}
+          </p>
           <Link
             href="/app/account"
             role="menuitem"

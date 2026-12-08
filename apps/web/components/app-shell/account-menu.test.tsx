@@ -1,8 +1,10 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import { QueryProvider } from '@/components/providers/query-provider';
+import { SessionProvider } from '@/components/session/session-context';
 import { apiClient } from '@/lib/api/client';
 import en from '@/messages/en.json';
+import { buildMe } from '@/test-utils/me-fixture';
 import { AccountMenu } from './account-menu';
 
 const push = vi.fn();
@@ -14,14 +16,15 @@ vi.mock('@/i18n/navigation', async () => {
 
 vi.mock('@/lib/api/client', () => ({ apiClient: { GET: vi.fn(), POST: vi.fn() } }));
 
-const get = vi.mocked(apiClient.GET) as unknown as ReturnType<typeof vi.fn>;
 const post = vi.mocked(apiClient.POST) as unknown as ReturnType<typeof vi.fn>;
 
 function renderMenu() {
   return render(
     <NextIntlClientProvider locale="en" messages={en}>
       <QueryProvider>
-        <AccountMenu />
+        <SessionProvider me={buildMe()}>
+          <AccountMenu />
+        </SessionProvider>
       </QueryProvider>
     </NextIntlClientProvider>,
   );
@@ -35,22 +38,17 @@ describe('AccountMenu', () => {
   beforeEach(() => {
     push.mockReset();
     post.mockReset();
-    get.mockReset();
-    get.mockResolvedValue({
-      data: { user: { id: 'u1', name: 'Ana Souza' }, memberships: [] },
-      response: new Response(null, { status: 200 }),
-    });
     post.mockResolvedValue({ response: new Response(null, { status: 204 }) });
   });
 
-  it('RF-AUTH-06 opens on activation, shows the user name and focuses the first item', async () => {
+  it('RF-AUTH-06 opens on activation, shows the user name and focuses the first item', () => {
     renderMenu();
 
     fireEvent.click(getButton());
 
     expect(getButton()).toHaveAttribute('aria-expanded', 'true');
     expect(getButton()).toHaveAttribute('aria-haspopup', 'menu');
-    expect(await screen.findByText('Ana Souza')).toBeInTheDocument();
+    expect(screen.getByText('Ana Souza')).toBeInTheDocument();
     expect(screen.getByRole('menuitem', { name: 'My account' })).toHaveFocus();
     expect(screen.getByRole('menuitem', { name: 'My account' })).toHaveAttribute(
       'href',
