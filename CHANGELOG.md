@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Typed API client: `openapi-typescript` types committed in `@relaybird/api-types`, a fetch client with credentials included and `ApiError`, translated messages for every stable error code with a generic fallback, and a TanStack Query provider with a `useHealth` hook (#7).
 - Access page foundation: an `(auth)` layout with the brand header, locale and theme switchers and a centered card, plus accessible form components (`TextField`, `PasswordField` with a show/hide toggle, `FormError`, `SubmitButton`) and a `useApiForm` hook built on `react-hook-form` and `zod` that maps API field errors onto inputs (#22).
 - Vercel deployment baseline: `engines.node` in `apps/web` and a bilingual README deploy section covering the project settings, environment variables and the custom domain (#9).
+- Sign-up page at `/signup` with name, email, password and organization name (hidden for invite links), client validation, and a one-time recovery codes screen with copy, download and an acknowledgement before continuing; the `RecoveryCodes` component is reusable (#24).
 
 ### Fixed
 
