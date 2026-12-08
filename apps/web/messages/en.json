@@ -159,7 +159,8 @@
   },
   "SettingsNav": {
     "label": "Settings sections",
-    "organization": "Organization"
+    "organization": "Organization",
+    "team": "Team"
   },
   "NoAccess": {
     "title": "You do not have access to this page",
@@ -217,6 +218,57 @@
     "title": "Create organization",
     "name": "Organization name",
     "submit": "Create organization",
+    "cancel": "Cancel"
+  },
+  "Team": {
+    "title": "Team",
+    "caption": "Members of the organization",
+    "name": "Name",
+    "email": "Email",
+    "role": "Role",
+    "joined": "Joined",
+    "actions": "Actions",
+    "roleOf": "Role of {name}",
+    "remove": "Remove",
+    "removeNamed": "Remove {name}",
+    "removeTitle": "Remove member",
+    "removeDescription": "{name} will lose access to this organization immediately.",
+    "removeConfirm": "Remove member",
+    "emptyTitle": "No members yet",
+    "emptyDescription": "Members of the organization will appear here."
+  },
+  "MyOrganizations": {
+    "title": "My organizations",
+    "leave": "Leave",
+    "leaveNamed": "Leave {name}",
+    "leaveTitle": "Leave organization",
+    "leaveDescription": "You will lose access to {name} and will need a new invite to come back.",
+    "leaveConfirm": "Leave organization"
+  },
+  "PasswordConfirmDialog": {
+    "password": "Your password"
+  },
+  "DangerZone": {
+    "title": "Danger zone",
+    "transferTitle": "Transfer ownership",
+    "transferSummary": "Make an admin the owner of this organization. You become an admin.",
+    "transferDescription": "The selected admin becomes the owner of {name} and you become an admin. Only the new owner can undo this.",
+    "transferConfirm": "Transfer ownership",
+    "newOwner": "New owner",
+    "chooseAdmin": "Choose an admin",
+    "noAdmins": "There are no admins to receive the ownership. Promote a member to admin on the Team page first.",
+    "deleteTitle": "Delete organization",
+    "deleteSummary": "Permanently delete this organization and everything in it.",
+    "deleteDescription": "This deletes {name} and all of its data for every member. It cannot be undone.",
+    "deleteConfirm": "Delete organization",
+    "typeName": "Type {name} to confirm"
+  },
+  "NoOrganization": {
+    "title": "You do not belong to any organization",
+    "description": "Create an organization to continue, or ask for an invite to an existing one.",
+    "create": "Create organization"
+  },
+  "ConfirmDialog": {
     "cancel": "Cancel"
   }
 }
