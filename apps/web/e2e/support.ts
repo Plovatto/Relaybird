@@ -133,7 +133,20 @@ export async function signIn(page: Page, account: Account) {
   await page.context().addCookies([account.sessionCookie]);
 }
 
+async function saveProfileTheme(page: Page, theme: Theme) {
+  const cookies = await page.context().cookies(API_URL);
+  if (!cookies.some((cookie) => cookie.name === SESSION_COOKIE_NAME)) {
+    return;
+  }
+  const response = await page.context().request.patch(`${API_URL}/api/me`, {
+    headers: { Origin: WEB_ORIGIN },
+    data: { theme },
+  });
+  expect(response.ok()).toBe(true);
+}
+
 export async function openPage(page: Page, path: string, theme: Theme = 'light') {
+  await saveProfileTheme(page, theme);
   await page.addInitScript(
     ([key, value]) => {
       window.localStorage.setItem(key, value);
