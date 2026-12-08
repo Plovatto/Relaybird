@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Organization settings at `/app/settings/organization` (name, time zone, assistant default language) with a permission-aware settings sub-navigation and a no-access state, and a Create organization dialog in the organization switcher that shows the organization limit by code and switches to the new organization; adds shared `Dialog`, `SelectField` and `RequirePermission` components (#31).
 - Account recovery page at `/recover`: email, recovery code (any case, hyphen optional) and new password sign the user in, then show how many recovery codes remain with a warning and a link to generate new ones when 2 or fewer are left; errors are shown by code (#27).
 - Team page at `/app/settings/team` listing members with role changes and removal where the actor's role allows it, a "My organizations" section with a confirmed Leave action for non-owned organizations, and a shared accessible `ConfirmDialog` (#32)
+- Invitations on the team page: an "Invite member" dialog that shows the link once with a copy button, a pending invitations list with confirmed revocation, and plan limit errors that show used and limit (#33)
 
 ### Fixed
 
