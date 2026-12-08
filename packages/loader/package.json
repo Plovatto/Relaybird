@@ -1,0 +1,8 @@
+{
+  "name": "@relaybird/loader",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Embeddable widget loader (widget.js) that creates the launcher button and the chat iframe.",
+  "license": "MIT",
+  "type": "module"
+}

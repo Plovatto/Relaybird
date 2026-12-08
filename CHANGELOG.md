@@ -10,3 +10,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Repository setup: license, bilingual README, contribution guide, security policy, code of conduct, issue and pull request templates, Dependabot configuration.
+- npm workspaces scaffold: Next.js 16 app (`apps/web`) with React 19 and strict TypeScript 6, ESLint, Prettier, Vitest with Testing Library, and placeholder `packages/loader` and `packages/api-types` (#1).

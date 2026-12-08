@@ -1,0 +1,28 @@
+{
+  "name": "relaybird",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Web app for Relaybird: Next.js dashboard, public site and embeddable chat widget.",
+  "license": "MIT",
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @relaybird/web",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "e2e": "npm run e2e --workspaces --if-present",
+    "api-types": "npm run generate -w @relaybird/api-types --if-present",
+    "format": "prettier --write --no-error-on-unmatched-pattern apps packages .github \"*.json\"",
+    "format:check": "prettier --check --no-error-on-unmatched-pattern apps packages .github \"*.json\""
+  },
+  "devDependencies": {
+    "prettier": "^3.10.2"
+  }
+}
