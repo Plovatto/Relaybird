@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { ReactNode } from 'react';
+import { ThemeProvider } from '@/components/theme/theme-provider';
 import { type Locale, routing } from '@/i18n/routing';
 import { getNonce } from '@/lib/security/get-nonce';
 import '../globals.css';
@@ -42,12 +43,14 @@ export default async function LocaleLayout({
   }
 
   setRequestLocale(locale);
-  await getNonce();
+  const nonce = await getNonce();
 
   return (
-    <html lang={htmlLang[locale]} className={figtree.variable}>
+    <html lang={htmlLang[locale]} className={figtree.variable} suppressHydrationWarning>
       <body>
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          <ThemeProvider nonce={nonce}>{children}</ThemeProvider>
+        </NextIntlClientProvider>
       </body>
     </html>
   );
