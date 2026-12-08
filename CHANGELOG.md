@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Session guard for the dashboard: `/app` loads `GET /api/me` behind a skeleton, error state with retry or the app, any `UNAUTHENTICATED` response sends the user to `/login` with a safe `next`, the organization switcher replaces the placeholder and changes the current organization everywhere, navigation items are hidden without the permission they need (settings for agents) and `/app/settings` redirects to the first settings page the role can see (#26).
 - Organization settings at `/app/settings/organization` (name, time zone, assistant default language) with a permission-aware settings sub-navigation and a no-access state, and a Create organization dialog in the organization switcher that shows the organization limit by code and switches to the new organization; adds shared `Dialog`, `SelectField` and `RequirePermission` components (#31).
 - Account recovery page at `/recover`: email, recovery code (any case, hyphen optional) and new password sign the user in, then show how many recovery codes remain with a warning and a link to generate new ones when 2 or fewer are left; errors are shown by code (#27).
+- Audit log section on `/app/settings/organization` for owners and admins: events with a translated type label, actor, IP and date in the organization time zone, filters by event type and date range, and cursor-based Load more with empty and error states (#36).
 
 ### Fixed
 
