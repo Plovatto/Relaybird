@@ -30,9 +30,12 @@ function member(id: string, userId: string, name: string, role: Member['role']):
 }
 
 function mockApi(role: 'owner' | 'admin' | 'agent', items: Member[]) {
-  get.mockImplementation(async (path: string) =>
-    path === '/api/me' ? apiData(buildMe([buildMembership(role)])) : apiData({ items }),
-  );
+  get.mockImplementation(async (path: string) => {
+    if (path === '/api/me') {
+      return apiData(buildMe([buildMembership(role)]));
+    }
+    return apiData({ items: path === '/api/orgs/{orgId}/invites' ? [] : items });
+  });
 }
 
 function row(name: string) {
@@ -180,6 +183,9 @@ describe('TeamPage', () => {
     get.mockImplementation(async (path: string) => {
       if (path === '/api/me') {
         return apiData(buildMe([buildMembership('owner')]));
+      }
+      if (path === '/api/orgs/{orgId}/invites') {
+        return apiData({ items: [] });
       }
       attempts += 1;
       return attempts === 1 ? apiFailure(500, 'INTERNAL_ERROR') : apiData({ items: [ana] });
