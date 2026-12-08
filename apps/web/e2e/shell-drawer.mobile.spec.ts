@@ -1,7 +1,11 @@
 import { expect, test } from '@playwright/test';
-import { openPage } from './support';
+import { createAccount, openPage, signIn } from './support';
 
-test('mobile drawer opens with the menu button and Escape returns focus', async ({ page }) => {
+test('mobile drawer opens with the menu button and Escape returns focus', async ({
+  page,
+  request,
+}) => {
+  await signIn(page, await createAccount(request));
   await openPage(page, '/en/app');
   const sidebar = page.locator('#app-sidebar');
   const menuButton = page.getByRole('button', { name: 'Open menu' });

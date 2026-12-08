@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, type Page } from '@playwright/test';
+import { type APIRequestContext, expect, type Page } from '@playwright/test';
 
 export const locales = ['pt', 'en'] as const;
 export const themes = ['light', 'dark'] as const;
@@ -7,6 +7,45 @@ export const themes = ['light', 'dark'] as const;
 export type Theme = (typeof themes)[number];
 
 const THEME_STORAGE_KEY = 'theme';
+const SESSION_COOKIE_NAME = 'rb_session';
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001';
+const WEB_ORIGIN = 'http://localhost:3100';
+
+export const E2E_PASSWORD = 'correct-horse-battery-staple';
+
+type SessionCookie = Awaited<ReturnType<APIRequestContext['storageState']>>['cookies'][number];
+
+export type Account = Readonly<{
+  email: string;
+  password: string;
+  name: string;
+  organizationName: string;
+  sessionCookie: SessionCookie;
+}>;
+
+export async function createAccount(
+  request: APIRequestContext,
+  overrides: Partial<Pick<Account, 'name' | 'organizationName'>> = {},
+): Promise<Account> {
+  const email = `e2e-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@example.com`;
+  const name = overrides.name ?? 'Ana Souza';
+  const organizationName = overrides.organizationName ?? 'Acme';
+  const response = await request.post(`${API_URL}/api/auth/signup`, {
+    headers: { Origin: WEB_ORIGIN },
+    data: { name, email, password: E2E_PASSWORD, organizationName },
+  });
+  expect(response.status()).toBe(201);
+  const { cookies } = await request.storageState();
+  const sessionCookie = cookies.find((cookie) => cookie.name === SESSION_COOKIE_NAME);
+  if (sessionCookie === undefined) {
+    throw new Error('the sign-up response did not set the session cookie');
+  }
+  return { email, password: E2E_PASSWORD, name, organizationName, sessionCookie };
+}
+
+export async function signIn(page: Page, account: Account) {
+  await page.context().addCookies([account.sessionCookie]);
+}
 
 export async function openPage(page: Page, path: string, theme: Theme = 'light') {
   await page.addInitScript(
