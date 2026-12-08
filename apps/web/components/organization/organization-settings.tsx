@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { AuditLog } from '@/components/audit/audit-log';
 import { RequirePermission } from '@/components/session/require-permission';
 import { useCan, useCurrentOrg } from '@/components/session/session-context';
 import { ErrorState } from '@/components/states/error-state';
@@ -34,6 +35,7 @@ export function OrganizationSettings() {
           {t('title')}
         </h1>
         {currentOrg ? <OrganizationDetails orgId={currentOrg.organization.id} /> : null}
+        <AuditLog />
       </section>
     </RequirePermission>
   );

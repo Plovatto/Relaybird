@@ -15,11 +15,15 @@ const patch = vi.mocked(apiClient.PATCH) as unknown as ReturnType<typeof vi.fn>;
 
 function mockApi(role: 'owner' | 'admin' | 'agent') {
   const membership = buildMembership(role);
-  get.mockImplementation(async (path: string) =>
-    path === '/api/me'
-      ? apiData(buildMe([membership]))
-      : apiData({ ...membership.organization, timezone: 'Europe/Lisbon', defaultLocale: 'pt' }),
-  );
+  get.mockImplementation(async (path: string) => {
+    if (path === '/api/me') {
+      return apiData(buildMe([membership]));
+    }
+    if (path === '/api/orgs/{orgId}/audit') {
+      return apiData({ items: [], nextCursor: null });
+    }
+    return apiData({ ...membership.organization, timezone: 'Europe/Lisbon', defaultLocale: 'pt' });
+  });
 }
 
 function renderSettings() {
@@ -138,6 +142,9 @@ describe('OrganizationSettings', () => {
     get.mockImplementation(async (path: string) => {
       if (path === '/api/me') {
         return apiData(buildMe([membership]));
+      }
+      if (path === '/api/orgs/{orgId}/audit') {
+        return apiData({ items: [], nextCursor: null });
       }
       attempts += 1;
       return attempts === 1 ? apiFailure(500, 'INTERNAL_ERROR') : apiData(membership.organization);
