@@ -147,9 +147,26 @@
     "NETWORK_ERROR": "Could not reach the server. Check your connection and try again.",
     "UNKNOWN_ERROR": "Something went wrong. Try again."
   },
+  "SettingsNav": {
+    "label": "Settings sections",
+    "organization": "Organization"
+  },
   "NoAccess": {
     "title": "You do not have access to this page",
     "description": "Ask an owner or an admin of the organization if you need it."
+  },
+  "OrganizationSettings": {
+    "title": "Organization",
+    "name": "Organization name",
+    "timezone": "Time zone",
+    "defaultLocale": "Assistant default language",
+    "defaultLocaleHint": "Language the assistant uses when it cannot tell the visitor's language.",
+    "locales": {
+      "pt": "Portuguese (Brazil)",
+      "en": "English"
+    },
+    "save": "Save changes",
+    "saved": "Changes saved."
   },
   "CreateOrganization": {
     "title": "Create organization",
