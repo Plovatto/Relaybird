@@ -195,6 +195,7 @@
     "actions": "Actions",
     "roleOf": "Role of {name}",
     "remove": "Remove",
+    "removeNamed": "Remove {name}",
     "removeTitle": "Remove member",
     "removeDescription": "{name} will lose access to this organization immediately.",
     "removeConfirm": "Remove member",
