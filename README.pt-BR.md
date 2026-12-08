@@ -36,6 +36,16 @@ Passos manuais, feitos uma vez e fora deste repositório: importar o repositóri
 
 Os cabeçalhos de segurança são definidos no próprio app (`next.config.ts` e `proxy.ts`), então os deploys de preview enviam exatamente os mesmos cabeçalhos da produção.
 
+## Testes de ponta a ponta
+
+O `npm run e2e` compila o app web e o serve em `http://localhost:3100`. Para rodar contra uma API local, suba a [API-Relaybird](https://github.com/Plovatto/API-Relaybird) com `WEB_ORIGIN=http://localhost:3100` (o `.env.example` dela já define `LLM_PROVIDER=fake`) e rode:
+
+```sh
+NEXT_PUBLIC_API_URL=http://localhost:3001 API_INTERNAL_URL=http://localhost:3001 npm run e2e
+```
+
+No CI, o `e2e.yml` baixa a API, sobe com um serviço Postgres pgvector e chaves descartáveis e roda o mesmo comando.
+
 ## Como contribuir
 
 Veja o [CONTRIBUTING.md](CONTRIBUTING.md) (em inglês). Vulnerabilidades devem ser reportadas como descrito no [SECURITY.md](SECURITY.md).
