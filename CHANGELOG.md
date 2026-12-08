@@ -30,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Team page at `/app/settings/team` listing members with role changes and removal where the actor's role allows it, a "My organizations" section with a confirmed Leave action for non-owned organizations, and a shared accessible `ConfirmDialog` (#32)
 - Invitations on the team page: an "Invite member" dialog that shows the link once with a copy button, a pending invitations list with confirmed revocation, and plan limit errors that show used and limit (#33)
 - Organization danger zone on the settings page, visible to the owner only: transfer ownership to an admin chosen from the members, and delete the organization by typing its exact name, both confirming the password; after the last organization is deleted the shell offers to create a new one (#35).
+- Invitation acceptance page at `/invite/[token]`: shows the organization, role and label, sends signed-out visitors to log in or sign up and back, accepts for signed-in users and makes the new organization current, with clear invalid and already-member states (#34)
 
 ### Fixed
 

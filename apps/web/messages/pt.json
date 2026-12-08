@@ -107,6 +107,19 @@
     "lowCodesWarning": "Seus códigos de recuperação estão acabando.",
     "generateNewCodes": "Gerar novos códigos"
   },
+  "Invite": {
+    "metaTitle": "Convite",
+    "title": "Entrar em {organization}",
+    "role": "Você foi convidado como {role}.",
+    "label": "Convite para {label}",
+    "signedInAs": "Conectado como {email}.",
+    "signedOutHint": "Entre ou crie uma conta para aceitar este convite.",
+    "accept": "Aceitar convite",
+    "invalidTitle": "Convite indisponível",
+    "alreadyMemberTitle": "Você já é membro",
+    "alreadyMember": "Você já faz parte de {organization}.",
+    "goToApp": "Ir para o painel"
+  },
   "RetryAfter": {
     "ACCOUNT_LOCKED": "Sua conta está bloqueada temporariamente. Tente de novo em {minutes, plural, one {# minuto} other {# minutos}}.",
     "RATE_LIMITED": "Muitas tentativas. Tente de novo em {minutes, plural, one {# minuto} other {# minutos}}."
