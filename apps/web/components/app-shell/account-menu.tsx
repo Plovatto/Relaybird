@@ -2,13 +2,13 @@
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
-import { type KeyboardEvent, useEffect, useId, useRef, useState } from 'react';
 import { LuCircleUser } from 'react-icons/lu';
 import { Link, useRouter } from '@/i18n/navigation';
 import { apiClient } from '@/lib/api/client';
 import { unwrapEmpty } from '@/lib/api/unwrap';
 import { useApiErrorMessage } from '@/lib/api/use-api-error-message';
 import { useMe } from '@/lib/api/use-me';
+import { usePopupMenu } from './use-popup-menu';
 
 const ITEM_SELECTOR = '[role="menuitem"]';
 
@@ -21,12 +21,17 @@ export function AccountMenu() {
   const router = useRouter();
   const queryClient = useQueryClient();
   const { data } = useMe();
-  const menuId = useId();
-  const [open, setOpen] = useState(false);
-  const [focusLast, setFocusLast] = useState(false);
-  const rootRef = useRef<HTMLDivElement>(null);
-  const buttonRef = useRef<HTMLButtonElement>(null);
-  const menuRef = useRef<HTMLDivElement>(null);
+  const {
+    menuId,
+    open,
+    close,
+    toggle,
+    rootRef,
+    buttonRef,
+    menuRef,
+    onButtonKeyDown,
+    onMenuKeyDown,
+  } = usePopupMenu(ITEM_SELECTOR);
 
   const logout = useMutation({
     mutationFn: async () => unwrapEmpty(await apiClient.POST('/api/auth/logout')),
@@ -35,81 +40,6 @@ export function AccountMenu() {
       router.push('/login');
     },
   });
-
-  const getItems = () =>
-    Array.from(menuRef.current?.querySelectorAll<HTMLElement>(ITEM_SELECTOR) ?? []);
-
-  const close = (restoreFocus: boolean) => {
-    setOpen(false);
-    if (restoreFocus) {
-      buttonRef.current?.focus();
-    }
-  };
-
-  useEffect(() => {
-    if (!open) {
-      return;
-    }
-    const items = getItems();
-    (focusLast ? items[items.length - 1] : items[0])?.focus();
-  }, [open, focusLast]);
-
-  useEffect(() => {
-    if (!open) {
-      return;
-    }
-    const onPointerDown = (event: PointerEvent) => {
-      if (event.target instanceof Node && !rootRef.current?.contains(event.target)) {
-        setOpen(false);
-      }
-    };
-    document.addEventListener('pointerdown', onPointerDown);
-    return () => document.removeEventListener('pointerdown', onPointerDown);
-  }, [open]);
-
-  const onButtonKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      event.preventDefault();
-      setFocusLast(event.key === 'ArrowUp');
-      setOpen(true);
-    }
-  };
-
-  const onMenuKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    const items = getItems();
-    const index = items.findIndex((item) => item === document.activeElement);
-    const move = (target: number) => {
-      event.preventDefault();
-      items[(target + items.length) % items.length]?.focus();
-    };
-    switch (event.key) {
-      case 'ArrowDown':
-        move(index + 1);
-        break;
-      case 'ArrowUp':
-        move(index - 1);
-        break;
-      case 'Home':
-        move(0);
-        break;
-      case 'End':
-        move(items.length - 1);
-        break;
-      case 'Escape':
-        event.preventDefault();
-        event.stopPropagation();
-        close(true);
-        break;
-      case 'Tab':
-        close(false);
-        break;
-    }
-  };
-
-  const toggle = () => {
-    setFocusLast(false);
-    setOpen((value) => !value);
-  };
 
   return (
     <div ref={rootRef} className="relative">
@@ -144,7 +74,7 @@ export function AccountMenu() {
             href="/app/account"
             role="menuitem"
             tabIndex={-1}
-            onClick={() => setOpen(false)}
+            onClick={() => close(false)}
             className={itemClass}
           >
             {t('accountLink')}
