@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { LuBuilding2, LuChevronsUpDown, LuCircleUser } from 'react-icons/lu';
+import { LuBuilding2, LuChevronsUpDown } from 'react-icons/lu';
 import { cn } from '@/lib/cn';
 
 export function OrganizationSwitcherPlaceholder({ collapsed }: Readonly<{ collapsed: boolean }>) {
@@ -40,21 +40,5 @@ export function PresenceIndicatorPlaceholder() {
       <span aria-hidden="true" className="bg-muted-foreground size-2.5 rounded-full" />
       <span>{t('presence')}</span>
     </div>
-  );
-}
-
-export function AccountMenuPlaceholder() {
-  const t = useTranslations('AppShell');
-
-  return (
-    <button
-      type="button"
-      disabled
-      title={t('comingSoon')}
-      className="text-muted-foreground inline-flex size-11 items-center justify-center rounded-md disabled:cursor-not-allowed disabled:opacity-70"
-    >
-      <LuCircleUser aria-hidden="true" className="size-6" />
-      <span className="sr-only">{t('account')}</span>
-    </button>
   );
 }

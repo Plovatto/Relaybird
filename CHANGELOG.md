@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Access page foundation: an `(auth)` layout with the brand header, locale and theme switchers and a centered card, plus accessible form components (`TextField`, `PasswordField` with a show/hide toggle, `FormError`, `SubmitButton`) and a `useApiForm` hook built on `react-hook-form` and `zod` that maps API field errors onto inputs (#22).
 - Vercel deployment baseline: `engines.node` in `apps/web` and a bilingual README deploy section covering the project settings, environment variables and the custom domain (#9).
 - Sign-up page at `/signup` with name, email, password and organization name (hidden for invite links), client validation, and a one-time recovery codes screen with copy, download and an acknowledgement before continuing; the `RecoveryCodes` component is reusable (#24).
+- Login page at `/login` with a safe `next` redirect (`safeNext`), generic invalid credentials message, retry time for locked and rate limited requests, and an account menu with the user name, an account link and log out in the app shell (#25).
 
 ### Fixed
 

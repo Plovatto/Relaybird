@@ -3,7 +3,8 @@
 import { useTranslations } from 'next-intl';
 import type { RefObject } from 'react';
 import { LuMenu } from 'react-icons/lu';
-import { AccountMenuPlaceholder, PresenceIndicatorPlaceholder } from './placeholders';
+import { AccountMenu } from './account-menu';
+import { PresenceIndicatorPlaceholder } from './placeholders';
 import { SIDEBAR_ID } from './sidebar';
 
 type TopbarProps = Readonly<{
@@ -30,7 +31,7 @@ export function Topbar({ menuOpen, menuButtonRef, onOpenMenu }: TopbarProps) {
       </button>
       <div className="ml-auto flex items-center gap-1">
         <PresenceIndicatorPlaceholder />
-        <AccountMenuPlaceholder />
+        <AccountMenu />
       </div>
     </header>
   );

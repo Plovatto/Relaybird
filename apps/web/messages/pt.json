@@ -37,6 +37,8 @@
     "organization": "Organização",
     "presence": "Presença",
     "account": "Menu da conta",
+    "accountLink": "Minha conta",
+    "logout": "Sair",
     "comingSoon": "Em breve"
   },
   "AppNav": {
@@ -81,7 +83,15 @@
     "signupSubtitle": "Comece a atender clientes com IA e com a sua equipe.",
     "haveAccount": "Já tem uma conta?",
     "recoveryTitle": "Guarde seus códigos de recuperação",
-    "continue": "Continuar"
+    "continue": "Continuar",
+    "loginTitle": "Entre no Relaybird",
+    "loginSubtitle": "Que bom ver você de volta. Continue de onde parou.",
+    "noAccount": "Novo no Relaybird?",
+    "forgotPassword": "Esqueceu a senha?"
+  },
+  "RetryAfter": {
+    "ACCOUNT_LOCKED": "Sua conta está bloqueada temporariamente. Tente de novo em {minutes, plural, one {# minuto} other {# minutos}}.",
+    "RATE_LIMITED": "Muitas tentativas. Tente de novo em {minutes, plural, one {# minuto} other {# minutos}}."
   },
   "RecoveryCodes": {
     "description": "Estes 8 códigos são a única forma de recuperar o acesso se você esquecer a senha. Cada um vale uma vez. Eles aparecem só agora: guarde-os em um lugar seguro.",
