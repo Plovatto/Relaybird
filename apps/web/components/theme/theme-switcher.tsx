@@ -20,7 +20,9 @@ export function ThemeSwitcher({ hideLabel = false }: Readonly<{ hideLabel?: bool
 
   return (
     <fieldset className="flex flex-col items-center gap-2">
-      <legend className={cn('text-muted-foreground mb-2 text-sm font-medium', hideLabel && 'sr-only')}>
+      <legend
+        className={cn('text-muted-foreground mb-2 text-sm font-medium', hideLabel && 'sr-only')}
+      >
         {t('label')}
       </legend>
       <div className="bg-muted inline-flex gap-1 rounded-lg p-1">

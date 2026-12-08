@@ -4,7 +4,8 @@
     "description": "AI answers from your docs. Humans take it from there."
   },
   "Brand": {
-    "name": "Relaybird"
+    "name": "Relaybird",
+    "initial": "R"
   },
   "Layout": {
     "skipToContent": "Skip to main content"
@@ -26,6 +27,29 @@
     "light": "Light",
     "dark": "Dark",
     "system": "System"
+  },
+  "AppShell": {
+    "navigation": "Main navigation",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "sidebarCollapse": "Collapse sidebar",
+    "sidebarExpand": "Expand sidebar",
+    "organization": "Organization",
+    "presence": "Presence",
+    "account": "Account menu",
+    "comingSoon": "Coming soon"
+  },
+  "AppNav": {
+    "inbox": "Inbox",
+    "knowledge": "Knowledge base",
+    "playground": "Playground",
+    "dashboard": "Dashboard",
+    "settings": "Settings",
+    "account": "Account"
+  },
+  "AppHome": {
+    "emptyTitle": "Nothing here yet",
+    "emptyDescription": "Your workspace is ready. Sections will appear here as they become available."
   },
   "States": {
     "loading": "Loading",

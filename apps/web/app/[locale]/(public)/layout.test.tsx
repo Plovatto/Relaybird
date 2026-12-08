@@ -5,7 +5,10 @@ import en from '@/messages/en.json';
 import { setMockPathname } from '@/test-utils/navigation-mock';
 import PublicLayout from './layout';
 
-vi.mock('@/i18n/navigation', async () => (await import('@/test-utils/navigation-mock')).navigationMock);
+vi.mock('@/i18n/navigation', async () => {
+  const { navigationMock } = await import('@/test-utils/navigation-mock');
+  return navigationMock;
+});
 
 function renderLayout() {
   return render(

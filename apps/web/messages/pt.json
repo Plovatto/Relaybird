@@ -4,7 +4,8 @@
     "description": "Respostas de IA a partir da sua documentação. Depois, a equipe assume."
   },
   "Brand": {
-    "name": "Relaybird"
+    "name": "Relaybird",
+    "initial": "R"
   },
   "Layout": {
     "skipToContent": "Pular para o conteúdo principal"
@@ -26,6 +27,29 @@
     "light": "Claro",
     "dark": "Escuro",
     "system": "Sistema"
+  },
+  "AppShell": {
+    "navigation": "Navegação principal",
+    "menuOpen": "Abrir menu",
+    "menuClose": "Fechar menu",
+    "sidebarCollapse": "Recolher barra lateral",
+    "sidebarExpand": "Expandir barra lateral",
+    "organization": "Organização",
+    "presence": "Presença",
+    "account": "Menu da conta",
+    "comingSoon": "Em breve"
+  },
+  "AppNav": {
+    "inbox": "Caixa de entrada",
+    "knowledge": "Base de conhecimento",
+    "playground": "Testar assistente",
+    "dashboard": "Métricas",
+    "settings": "Configurações",
+    "account": "Minha conta"
+  },
+  "AppHome": {
+    "emptyTitle": "Nada por aqui ainda",
+    "emptyDescription": "Seu espaço de trabalho está pronto. As seções aparecerão aqui conforme ficarem disponíveis."
   },
   "States": {
     "loading": "Carregando",

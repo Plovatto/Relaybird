@@ -5,7 +5,10 @@ import pt from '@/messages/pt.json';
 import { setMockPathname } from '@/test-utils/navigation-mock';
 import { LocaleSwitcher } from './locale-switcher';
 
-vi.mock('@/i18n/navigation', async () => (await import('@/test-utils/navigation-mock')).navigationMock);
+vi.mock('@/i18n/navigation', async () => {
+  const { navigationMock } = await import('@/test-utils/navigation-mock');
+  return navigationMock;
+});
 
 describe('LocaleSwitcher', () => {
   beforeEach(() => {
@@ -19,7 +22,10 @@ describe('LocaleSwitcher', () => {
       </NextIntlClientProvider>,
     );
 
-    expect(screen.getByRole('link', { name: 'Português' })).toHaveAttribute('href', '/pt/app/inbox');
+    expect(screen.getByRole('link', { name: 'Português' })).toHaveAttribute(
+      'href',
+      '/pt/app/inbox',
+    );
     expect(screen.getByRole('link', { name: 'English' })).toHaveAttribute('href', '/en/app/inbox');
     expect(screen.getByRole('link', { name: 'English' })).toHaveAttribute('aria-current', 'true');
     expect(screen.getByRole('link', { name: 'Português' })).not.toHaveAttribute('aria-current');
