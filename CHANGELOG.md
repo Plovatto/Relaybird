@@ -39,6 +39,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Document actions for owners and admins in an actions menu on each row and on the detail page: delete with a confirmation naming the document (the detail page returns to the list), reprocess for failed documents and refresh for ready or failed web pages, and replace file for PDF, Word, text and Markdown documents through a single file drop dialog, with errors shown by code and the row moving to queued (#51).
 - URL and FAQ CSV import on the knowledge base page for owners and admins: an "Import URL" dialog that checks the address format before sending and shows blocked and duplicate addresses by code, and an "Import FAQ CSV" dialog that lists each rejected row as row, column and reason and offers a downloadable `faq-template.csv` with the `question,answer` header (#52).
 - Account page at `/app/account` with a profile section (name, language, theme) and a password section; the profile theme is applied after the session loads and the theme switcher saves it, a language change moves to the same path in the new locale, and changing the password reports that other sessions were signed out (#28).
+- Sessions and recovery codes on the account page: the sessions list shows browser and system, approximate IP, last use and a "This device" badge, one session or all the others can be ended after confirmation, and recovery codes can be regenerated with the password and shown once (#29).
 
 ### Fixed
 
