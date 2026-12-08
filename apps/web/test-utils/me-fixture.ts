@@ -17,6 +17,7 @@ const ADMIN_PERMISSIONS: PermissionKey[] = [
   'org:write',
   'members:read',
   'members:write',
+  'audit:read',
 ];
 
 const PERMISSIONS_BY_ROLE: Record<Role, PermissionKey[]> = {

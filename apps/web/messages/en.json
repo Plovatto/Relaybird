@@ -178,6 +178,41 @@
     "save": "Save changes",
     "saved": "Changes saved."
   },
+  "AuditLog": {
+    "title": "Audit log",
+    "filters": {
+      "type": "Event type",
+      "allTypes": "All events",
+      "from": "From",
+      "to": "To"
+    },
+    "columns": {
+      "type": "Event",
+      "actor": "Actor",
+      "ip": "IP address",
+      "date": "Date"
+    },
+    "types": {
+      "authLogin": "Login",
+      "authLoginFailed": "Failed login",
+      "inviteCreated": "Invite created",
+      "inviteRevoked": "Invite revoked",
+      "inviteAccepted": "Invite accepted",
+      "memberRoleChanged": "Member role changed",
+      "memberRemoved": "Member removed",
+      "memberLeft": "Member left",
+      "orgOwnershipTransferred": "Ownership transferred"
+    },
+    "tableLabel": "Audit events",
+    "unknownActor": "Deleted user",
+    "noIp": "Not recorded",
+    "empty": {
+      "title": "No events found",
+      "description": "Events that match these filters will appear here."
+    },
+    "loadMore": "Load more",
+    "loadingMore": "Loading..."
+  },
   "CreateOrganization": {
     "title": "Create organization",
     "name": "Organization name",

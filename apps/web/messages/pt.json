@@ -178,6 +178,41 @@
     "save": "Salvar alterações",
     "saved": "Alterações salvas."
   },
+  "AuditLog": {
+    "title": "Registro de auditoria",
+    "filters": {
+      "type": "Tipo de evento",
+      "allTypes": "Todos os eventos",
+      "from": "De",
+      "to": "Até"
+    },
+    "columns": {
+      "type": "Evento",
+      "actor": "Autor",
+      "ip": "Endereço IP",
+      "date": "Data"
+    },
+    "types": {
+      "authLogin": "Login",
+      "authLoginFailed": "Falha de login",
+      "inviteCreated": "Convite criado",
+      "inviteRevoked": "Convite revogado",
+      "inviteAccepted": "Convite aceito",
+      "memberRoleChanged": "Papel do membro alterado",
+      "memberRemoved": "Membro removido",
+      "memberLeft": "Membro saiu",
+      "orgOwnershipTransferred": "Propriedade transferida"
+    },
+    "tableLabel": "Eventos de auditoria",
+    "unknownActor": "Usuário excluído",
+    "noIp": "Não registrado",
+    "empty": {
+      "title": "Nenhum evento encontrado",
+      "description": "Os eventos que corresponderem a estes filtros aparecerão aqui."
+    },
+    "loadMore": "Carregar mais",
+    "loadingMore": "Carregando..."
+  },
   "CreateOrganization": {
     "title": "Criar organização",
     "name": "Nome da organização",
