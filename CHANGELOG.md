@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Vercel deployment baseline: `engines.node` in `apps/web` and a bilingual README deploy section covering the project settings, environment variables and the custom domain (#9).
 - Sign-up page at `/signup` with name, email, password and organization name (hidden for invite links), client validation, and a one-time recovery codes screen with copy, download and an acknowledgement before continuing; the `RecoveryCodes` component is reusable (#24).
 - Login page at `/login` with a safe `next` redirect (`safeNext`), generic invalid credentials message, retry time for locked and rate limited requests, and an account menu with the user name, an account link and log out in the app shell (#25).
+- Session guard for the dashboard: `/app` loads `GET /api/me` behind a skeleton, error state with retry or the app, any `UNAUTHENTICATED` response sends the user to `/login` with a safe `next`, the organization switcher replaces the placeholder and changes the current organization everywhere, navigation items are hidden without the permission they need (settings for agents) and `/app/settings` redirects to the first settings page the role can see (#26).
 
 ### Fixed
 
