@@ -41,7 +41,8 @@
     "account": "Menu da conta",
     "accountLink": "Minha conta",
     "logout": "Sair",
-    "comingSoon": "Em breve"
+    "comingSoon": "Em breve",
+    "createOrganization": "Criar organização"
   },
   "Roles": {
     "owner": "Proprietário",
@@ -145,5 +146,32 @@
     "MAINTENANCE": "O Relaybird está em manutenção. Tente de novo em instantes.",
     "NETWORK_ERROR": "Não foi possível falar com o servidor. Confira sua conexão e tente de novo.",
     "UNKNOWN_ERROR": "Algo deu errado. Tente de novo."
+  },
+  "SettingsNav": {
+    "label": "Seções de configurações",
+    "organization": "Organização"
+  },
+  "NoAccess": {
+    "title": "Você não tem acesso a esta página",
+    "description": "Peça a um proprietário ou administrador da organização se precisar dela."
+  },
+  "OrganizationSettings": {
+    "title": "Organização",
+    "name": "Nome da organização",
+    "timezone": "Fuso horário",
+    "defaultLocale": "Idioma padrão do assistente",
+    "defaultLocaleHint": "Idioma que o assistente usa quando não identifica o idioma do visitante.",
+    "locales": {
+      "pt": "Português (Brasil)",
+      "en": "Inglês"
+    },
+    "save": "Salvar alterações",
+    "saved": "Alterações salvas."
+  },
+  "CreateOrganization": {
+    "title": "Criar organização",
+    "name": "Nome da organização",
+    "submit": "Criar organização",
+    "cancel": "Cancelar"
   }
 }

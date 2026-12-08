@@ -43,6 +43,14 @@ export async function createAccount(
   return { email, password: E2E_PASSWORD, name, organizationName, sessionCookie };
 }
 
+export async function createOrganization(request: APIRequestContext, name: string) {
+  const response = await request.post(`${API_URL}/api/orgs`, {
+    headers: { Origin: WEB_ORIGIN },
+    data: { name },
+  });
+  expect(response.status()).toBe(201);
+}
+
 export async function signIn(page: Page, account: Account) {
   await page.context().addCookies([account.sessionCookie]);
 }
