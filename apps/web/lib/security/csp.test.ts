@@ -61,8 +61,19 @@ describe('buildCsp', () => {
     });
 
     expect(directive(csp, 'connect-src')).toBe(
-      "connect-src 'self' https://relaybird-api.plovatto.dev",
+      "connect-src 'self' https://relaybird-api.plovatto.dev wss://relaybird-api.plovatto.dev",
     );
+  });
+
+  it('RF-DOC-07 adds ws for an http api and wss for an https api', () => {
+    const http = buildCsp({ nonce: 'abc', isDev: true, apiUrl: 'http://localhost:3001' });
+    const https = buildCsp({ nonce: 'abc', isDev: false, apiUrl: 'https://api.example.com' });
+
+    expect(directive(http, 'connect-src')).toBe(
+      "connect-src 'self' http://localhost:3001 ws://localhost:3001",
+    );
+    expect(directive(https, 'connect-src')).toContain('wss://api.example.com');
+    expect(directive(https, 'connect-src')).not.toContain(' ws://');
   });
 
   it('keeps connect-src on self when the api url is missing or invalid', () => {
