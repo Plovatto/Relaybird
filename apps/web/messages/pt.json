@@ -95,7 +95,17 @@
     "loginTitle": "Entre no Relaybird",
     "loginSubtitle": "Que bom ver você de volta. Continue de onde parou.",
     "noAccount": "Novo no Relaybird?",
-    "forgotPassword": "Esqueceu a senha?"
+    "forgotPassword": "Esqueceu a senha?",
+    "recoverTitle": "Recupere seu acesso",
+    "recoverSubtitle": "Use um dos seus códigos de recuperação para escolher uma nova senha.",
+    "recoveryCode": "Código de recuperação",
+    "recoveryCodeHint": "Parecido com ABCDE-23456. Maiúsculas ou minúsculas, com ou sem o hífen.",
+    "backToLogin": "Voltar para o login",
+    "recoveredTitle": "Acesso recuperado",
+    "recoveredSubtitle": "Sua senha foi alterada e você já está conectado.",
+    "remainingCodes": "{count, plural, =0 {Você não tem mais códigos de recuperação.} one {Você tem # código de recuperação restante.} other {Você tem # códigos de recuperação restantes.}}",
+    "lowCodesWarning": "Seus códigos de recuperação estão acabando.",
+    "generateNewCodes": "Gerar novos códigos"
   },
   "RetryAfter": {
     "ACCOUNT_LOCKED": "Sua conta está bloqueada temporariamente. Tente de novo em {minutes, plural, one {# minuto} other {# minutos}}.",
