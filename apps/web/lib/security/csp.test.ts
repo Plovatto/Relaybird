@@ -1,0 +1,78 @@
+import { buildCsp } from './csp';
+import { createNonce } from './nonce';
+
+function directive(csp: string, name: string) {
+  return csp.split('; ').find((part) => part.startsWith(`${name} `) || part === name);
+}
+
+describe('buildCsp', () => {
+  it('SEG-06 CSP contains a per-request nonce', () => {
+    const nonce = createNonce();
+    const csp = buildCsp({ nonce, isDev: false });
+
+    expect(directive(csp, 'script-src')).toContain(`'nonce-${nonce}'`);
+    expect(createNonce()).not.toBe(nonce);
+  });
+
+  it('SEG-06 script-src never allows unsafe-inline', () => {
+    expect(directive(buildCsp({ nonce: 'abc', isDev: false }), 'script-src')).not.toContain(
+      "'unsafe-inline'",
+    );
+    expect(directive(buildCsp({ nonce: 'abc', isDev: true }), 'script-src')).not.toContain(
+      "'unsafe-inline'",
+    );
+  });
+
+  it('SEG-07 dashboard pages send frame-ancestors none', () => {
+    expect(directive(buildCsp({ nonce: 'abc', isDev: false }), 'frame-ancestors')).toBe(
+      "frame-ancestors 'none'",
+    );
+  });
+
+  it('allows unsafe-eval only in development', () => {
+    expect(directive(buildCsp({ nonce: 'abc', isDev: true }), 'script-src')).toContain(
+      "'unsafe-eval'",
+    );
+    expect(directive(buildCsp({ nonce: 'abc', isDev: false }), 'script-src')).not.toContain(
+      "'unsafe-eval'",
+    );
+  });
+
+  it('upgrades insecure requests outside development only', () => {
+    expect(directive(buildCsp({ nonce: 'abc', isDev: false }), 'upgrade-insecure-requests')).toBe(
+      'upgrade-insecure-requests',
+    );
+    expect(
+      directive(buildCsp({ nonce: 'abc', isDev: true }), 'upgrade-insecure-requests'),
+    ).toBeUndefined();
+  });
+
+  it('adds the api origin to connect-src when configured', () => {
+    const csp = buildCsp({
+      nonce: 'abc',
+      isDev: false,
+      apiUrl: 'https://relaybird-api.plovatto.dev/some/path',
+    });
+
+    expect(directive(csp, 'connect-src')).toBe(
+      "connect-src 'self' https://relaybird-api.plovatto.dev",
+    );
+  });
+
+  it('keeps connect-src on self when the api url is missing or invalid', () => {
+    expect(directive(buildCsp({ nonce: 'abc', isDev: false }), 'connect-src')).toBe(
+      "connect-src 'self'",
+    );
+    const csp = buildCsp({ nonce: 'abc', isDev: false, apiUrl: 'not a url' });
+
+    expect(directive(csp, 'connect-src')).toBe("connect-src 'self'");
+  });
+
+  it('locks down objects, base uri and form targets', () => {
+    const csp = buildCsp({ nonce: 'abc', isDev: false });
+
+    expect(directive(csp, 'object-src')).toBe("object-src 'none'");
+    expect(directive(csp, 'base-uri')).toBe("base-uri 'self'");
+    expect(directive(csp, 'form-action')).toBe("form-action 'self'");
+  });
+});
