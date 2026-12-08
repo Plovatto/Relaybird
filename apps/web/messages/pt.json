@@ -241,6 +241,29 @@
     "leaveDescription": "Você perderá o acesso a {name} e precisará de um novo convite para voltar.",
     "leaveConfirm": "Sair da organização"
   },
+  "PasswordConfirmDialog": {
+    "password": "Sua senha"
+  },
+  "DangerZone": {
+    "title": "Zona de perigo",
+    "transferTitle": "Transferir propriedade",
+    "transferSummary": "Torne um administrador o proprietário desta organização. Você passa a ser administrador.",
+    "transferDescription": "O administrador escolhido se torna proprietário de {name} e você passa a ser administrador. Só o novo proprietário pode desfazer isso.",
+    "transferConfirm": "Transferir propriedade",
+    "newOwner": "Novo proprietário",
+    "chooseAdmin": "Escolha um administrador",
+    "noAdmins": "Não há administradores para receber a propriedade. Promova um membro a administrador na página Equipe primeiro.",
+    "deleteTitle": "Excluir organização",
+    "deleteSummary": "Exclui permanentemente esta organização e tudo o que há nela.",
+    "deleteDescription": "Isso exclui {name} e todos os seus dados para todos os membros. Não pode ser desfeito.",
+    "deleteConfirm": "Excluir organização",
+    "typeName": "Digite {name} para confirmar"
+  },
+  "NoOrganization": {
+    "title": "Você não pertence a nenhuma organização",
+    "description": "Crie uma organização para continuar ou peça um convite para uma existente.",
+    "create": "Criar organização"
+  },
   "ConfirmDialog": {
     "cancel": "Cancelar"
   }

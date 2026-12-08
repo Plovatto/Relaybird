@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { secondaryButtonClassName } from '@/components/forms/button-styles';
 import { FormError } from '@/components/forms/form-error';
 import { SubmitButton } from '@/components/forms/submit-button';
@@ -13,6 +13,8 @@ type ConfirmDialogProps = Readonly<{
   description: string;
   confirmLabel: string;
   destructive?: boolean;
+  confirmDisabled?: boolean;
+  children?: ReactNode;
   onConfirm: () => Promise<unknown>;
   onClose: () => void;
 }>;
@@ -22,6 +24,8 @@ export function ConfirmDialog({
   description,
   confirmLabel,
   destructive = false,
+  confirmDisabled = false,
+  children,
   onConfirm,
   onClose,
 }: ConfirmDialogProps) {
@@ -45,6 +49,7 @@ export function ConfirmDialog({
     <Dialog title={title} onClose={pending ? () => undefined : onClose}>
       <div className="flex flex-col gap-4">
         <p className="text-muted-foreground text-sm">{description}</p>
+        {children}
         <FormError error={error} />
         <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
           <button
@@ -58,6 +63,7 @@ export function ConfirmDialog({
           </button>
           <SubmitButton
             pending={pending}
+            disabled={confirmDisabled}
             onClick={() => void confirm()}
             className={cn(
               'sm:w-auto',

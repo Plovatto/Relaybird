@@ -2,6 +2,8 @@
 
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { MAIN_CONTENT_ID } from '@/components/layout/skip-link';
+import { NoOrganizationState } from '@/components/organization/no-organization-state';
+import { useSession } from '@/components/session/session-context';
 import { usePathname } from '@/i18n/navigation';
 import { Sidebar } from './sidebar';
 import { Topbar } from './topbar';
@@ -11,6 +13,7 @@ const DESKTOP_QUERY = '(min-width: 48rem)';
 
 export function AppShell({ children }: Readonly<{ children: ReactNode }>) {
   const pathname = usePathname();
+  const { memberships } = useSession();
   const [collapsed, setCollapsed] = useSidebarCollapsed();
   const [open, setOpen] = useState(false);
   const [trackedPathname, setTrackedPathname] = useState(pathname);
@@ -73,7 +76,7 @@ export function AppShell({ children }: Readonly<{ children: ReactNode }>) {
       <div inert={open} className="flex min-w-0 flex-1 flex-col">
         <Topbar menuOpen={open} menuButtonRef={menuButtonRef} onOpenMenu={() => setOpen(true)} />
         <main id={MAIN_CONTENT_ID} tabIndex={-1} className="flex-1 p-4 focus:outline-none sm:p-6">
-          {children}
+          {memberships.length === 0 ? <NoOrganizationState /> : children}
         </main>
       </div>
     </div>

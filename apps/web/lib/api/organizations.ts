@@ -3,13 +3,16 @@
 import type { components, paths } from '@relaybird/api-types';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiClient } from './client';
-import { unwrap } from './unwrap';
+import { unwrap, unwrapEmpty } from './unwrap';
 import { ME_QUERY_KEY, type MeResponse } from './use-me';
 
 export type Organization = components['schemas']['Organization'];
 export type UpdateOrganizationBody = NonNullable<
   paths['/api/orgs/{orgId}']['patch']['requestBody']
 >['content']['application/json'];
+
+export type TransferOwnershipBody = components['schemas']['TransferOwnershipBody'];
+export type DeleteOrganizationBody = components['schemas']['DeleteOrganizationBody'];
 
 const organizationKey = (orgId: string) => [orgId, 'organization'] as const;
 
@@ -53,6 +56,39 @@ export function useCreateOrganization() {
       unwrap(await apiClient.POST('/api/orgs', { body: { name } })),
     onSuccess: async () => {
       await queryClient.refetchQueries({ queryKey: ME_QUERY_KEY });
+    },
+  });
+}
+
+export function useTransferOwnership(orgId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (body: TransferOwnershipBody) =>
+      unwrapEmpty(
+        await apiClient.POST('/api/orgs/{orgId}/transfer-ownership', {
+          params: { path: { orgId } },
+          body,
+        }),
+      ),
+    onSuccess: async () => {
+      await queryClient.refetchQueries({ queryKey: ME_QUERY_KEY });
+      await queryClient.invalidateQueries({ queryKey: [orgId] });
+    },
+  });
+}
+
+export function useDeleteOrganization(orgId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (body: DeleteOrganizationBody) =>
+      unwrapEmpty(
+        await apiClient.DELETE('/api/orgs/{orgId}', { params: { path: { orgId } }, body }),
+      ),
+    onSuccess: async () => {
+      await queryClient.refetchQueries({ queryKey: ME_QUERY_KEY });
+      queryClient.removeQueries({ queryKey: [orgId] });
     },
   });
 }

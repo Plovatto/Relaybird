@@ -1,5 +1,10 @@
 import AxeBuilder from '@axe-core/playwright';
-import { type APIRequestContext, expect, type Page } from '@playwright/test';
+import {
+  type APIRequestContext,
+  expect,
+  type Page,
+  type PlaywrightWorkerArgs,
+} from '@playwright/test';
 
 export const locales = ['pt', 'en'] as const;
 export const themes = ['light', 'dark'] as const;
@@ -71,6 +76,24 @@ export async function createInvite(
   expect(response.status()).toBe(201);
   const { url, token } = (await response.json()) as CreatedInvite;
   return { url, token };
+}
+
+export async function addMember(
+  playwright: PlaywrightWorkerArgs['playwright'],
+  ownerRequest: APIRequestContext,
+  role: 'admin' | 'agent',
+  name: string,
+): Promise<Account> {
+  const { token } = await createInvite(ownerRequest, { role });
+
+  const memberRequest = await playwright.request.newContext();
+  const account = await createAccount(memberRequest, { name });
+  const accept = await memberRequest.post(`${API_URL}/api/invites/${token}/accept`, {
+    headers: { Origin: WEB_ORIGIN },
+  });
+  expect(accept.status()).toBe(200);
+  await memberRequest.dispose();
+  return account;
 }
 
 export async function signIn(page: Page, account: Account) {
