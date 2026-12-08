@@ -56,21 +56,35 @@ export async function createOrganization(request: APIRequestContext, name: strin
   expect(response.status()).toBe(201);
 }
 
+export type CreatedInvite = Readonly<{ url: string; token: string }>;
+
+export async function createInvite(
+  request: APIRequestContext,
+  invite: Readonly<{ role: 'admin' | 'agent'; label?: string }>,
+): Promise<CreatedInvite> {
+  const me = await request.get(`${API_URL}/api/me`);
+  expect(me.status()).toBe(200);
+  const { memberships } = (await me.json()) as { memberships: { organization: { id: string } }[] };
+  const organizationId = memberships[0]?.organization.id;
+  if (organizationId === undefined) {
+    throw new Error('the account has no organization to invite to');
+  }
+  const response = await request.post(`${API_URL}/api/orgs/${organizationId}/invites`, {
+    headers: { Origin: WEB_ORIGIN },
+    data: invite,
+  });
+  expect(response.status()).toBe(201);
+  const { url, token } = (await response.json()) as CreatedInvite;
+  return { url, token };
+}
+
 export async function addMember(
   playwright: PlaywrightWorkerArgs['playwright'],
   ownerRequest: APIRequestContext,
   role: 'admin' | 'agent',
   name: string,
 ): Promise<Account> {
-  const me = await ownerRequest.get(`${API_URL}/api/me`);
-  const { memberships } = (await me.json()) as { memberships: { organization: { id: string } }[] };
-  const orgId = memberships[0]?.organization.id;
-  const invite = await ownerRequest.post(`${API_URL}/api/orgs/${orgId}/invites`, {
-    headers: { Origin: WEB_ORIGIN },
-    data: { role },
-  });
-  expect(invite.status()).toBe(201);
-  const { token } = (await invite.json()) as { token: string };
+  const { token } = await createInvite(ownerRequest, { role });
 
   const memberRequest = await playwright.request.newContext();
   const account = await createAccount(memberRequest, { name });

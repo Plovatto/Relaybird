@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { type ReactNode, useState } from 'react';
+import { secondaryButtonClassName } from '@/components/forms/button-styles';
 import { FormError } from '@/components/forms/form-error';
 import { SubmitButton } from '@/components/forms/submit-button';
 import { cn } from '@/lib/cn';
@@ -56,7 +57,7 @@ export function ConfirmDialog({
             data-autofocus
             disabled={pending}
             onClick={onClose}
-            className="border-border hover:bg-muted focus-visible:ring-ring inline-flex min-h-11 items-center justify-center rounded-md border px-4 text-sm font-medium focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:opacity-60"
+            className={cn(secondaryButtonClassName, 'disabled:opacity-60')}
           >
             {t('cancel')}
           </button>

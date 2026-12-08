@@ -5,6 +5,7 @@ import { useMemo } from 'react';
 import { z } from 'zod';
 import { SIGNUP_LIMITS } from '@/components/auth/signup-form';
 import { Dialog } from '@/components/dialog/dialog';
+import { secondaryButtonClassName } from '@/components/forms/button-styles';
 import { FormError } from '@/components/forms/form-error';
 import { SubmitButton } from '@/components/forms/submit-button';
 import { TextField } from '@/components/forms/text-field';
@@ -49,11 +50,7 @@ export function CreateOrganizationDialog({ onClose }: CreateOrganizationDialogPr
         />
         <FormError error={submitError} />
         <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-          <button
-            type="button"
-            onClick={onClose}
-            className="border-border hover:bg-muted focus-visible:ring-ring inline-flex min-h-11 items-center justify-center rounded-md border px-4 text-sm font-medium focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
-          >
+          <button type="button" onClick={onClose} className={secondaryButtonClassName}>
             {t('cancel')}
           </button>
           <SubmitButton pending={isSubmitting} className="sm:w-auto">
