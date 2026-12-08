@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { SignupFlow } from '@/components/auth/signup-flow';
-import { getInviteNext } from '@/lib/navigation/invite-next';
+import { getInviteNext } from '@/lib/navigation/safe-next';
 
 type SignupPageProps = Readonly<{
   params: Promise<{ locale: string }>;
