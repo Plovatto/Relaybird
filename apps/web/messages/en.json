@@ -237,6 +237,37 @@
     "emptyTitle": "No members yet",
     "emptyDescription": "Members of the organization will appear here."
   },
+  "PlanLimit": {
+    "PLAN_LIMIT_REACHED": "Plan limit reached: {used} of {limit} seats are used by members and pending invitations."
+  },
+  "Invites": {
+    "inviteMember": "Invite member",
+    "dialogTitle": "Invite member",
+    "role": "Role",
+    "label": "Label (optional)",
+    "labelHint": "Helps you recognize the invitation, for example the person's name.",
+    "submit": "Create invitation",
+    "cancel": "Cancel",
+    "linkTitle": "Invitation created",
+    "linkDescription": "Share this link with the person you are inviting.",
+    "linkLabel": "Invitation link",
+    "linkWarning": "You will not see this link again. Copy it now.",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "copyFailed": "Could not copy. Select the link and copy it manually.",
+    "done": "Done",
+    "pendingTitle": "Pending invitations",
+    "pendingLabel": "Pending invitations",
+    "expires": "Expires {date}",
+    "noLabel": "No label",
+    "revoke": "Revoke",
+    "revokeNamed": "Revoke {name}",
+    "revokeTitle": "Revoke invitation",
+    "revokeDescription": "The link will stop working immediately.",
+    "revokeConfirm": "Revoke invitation",
+    "emptyTitle": "No pending invitations",
+    "emptyDescription": "Invitations you create will appear here until they are accepted or expire."
+  },
   "MyOrganizations": {
     "title": "My organizations",
     "leave": "Leave",

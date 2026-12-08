@@ -12,12 +12,11 @@ import {
   useRemoveMember,
 } from '@/lib/api/members';
 import { canManageMember } from '@/lib/members/can-manage-member';
+import { controlClassName } from './control-class-name';
 
 const ASSIGNABLE_ROLES: readonly AssignableRole[] = ['admin', 'agent'];
 
 const cellClassName = 'px-3 py-2 text-left align-middle';
-const controlClassName =
-  'border-border bg-background focus-visible:ring-ring min-h-11 rounded-md border px-2 text-sm focus-visible:ring-2 focus-visible:outline-none';
 
 type MembersTableProps = Readonly<{
   organization: Membership['organization'];

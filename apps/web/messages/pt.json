@@ -237,6 +237,37 @@
     "emptyTitle": "Nenhum membro ainda",
     "emptyDescription": "Os membros da organização aparecerão aqui."
   },
+  "PlanLimit": {
+    "PLAN_LIMIT_REACHED": "Limite do plano atingido: {used} de {limit} vagas estão ocupadas por membros e convites pendentes."
+  },
+  "Invites": {
+    "inviteMember": "Convidar membro",
+    "dialogTitle": "Convidar membro",
+    "role": "Papel",
+    "label": "Rótulo (opcional)",
+    "labelHint": "Ajuda a reconhecer o convite, por exemplo o nome da pessoa.",
+    "submit": "Criar convite",
+    "cancel": "Cancelar",
+    "linkTitle": "Convite criado",
+    "linkDescription": "Compartilhe este link com a pessoa que você está convidando.",
+    "linkLabel": "Link do convite",
+    "linkWarning": "Você não verá este link de novo. Copie agora.",
+    "copy": "Copiar link",
+    "copied": "Link copiado",
+    "copyFailed": "Não foi possível copiar. Selecione o link e copie manualmente.",
+    "done": "Concluir",
+    "pendingTitle": "Convites pendentes",
+    "pendingLabel": "Convites pendentes",
+    "expires": "Expira em {date}",
+    "noLabel": "Sem rótulo",
+    "revoke": "Revogar",
+    "revokeNamed": "Revogar {name}",
+    "revokeTitle": "Revogar convite",
+    "revokeDescription": "O link deixará de funcionar imediatamente.",
+    "revokeConfirm": "Revogar convite",
+    "emptyTitle": "Nenhum convite pendente",
+    "emptyDescription": "Os convites que você criar aparecerão aqui até serem aceitos ou expirarem."
+  },
   "MyOrganizations": {
     "title": "Minhas organizações",
     "leave": "Sair",

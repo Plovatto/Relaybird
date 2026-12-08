@@ -28,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Account recovery page at `/recover`: email, recovery code (any case, hyphen optional) and new password sign the user in, then show how many recovery codes remain with a warning and a link to generate new ones when 2 or fewer are left; errors are shown by code (#27).
 - Audit log section on `/app/settings/organization` for owners and admins: events with a translated type label, actor, IP and date in the organization time zone, filters by event type and date range, and cursor-based Load more with empty and error states (#36).
 - Team page at `/app/settings/team` listing members with role changes and removal where the actor's role allows it, a "My organizations" section with a confirmed Leave action for non-owned organizations, and a shared accessible `ConfirmDialog` (#32)
+- Invitations on the team page: an "Invite member" dialog that shows the link once with a copy button, a pending invitations list with confirmed revocation, and plan limit errors that show used and limit (#33)
 - Organization danger zone on the settings page, visible to the owner only: transfer ownership to an admin chosen from the members, and delete the organization by typing its exact name, both confirming the password; after the last organization is deleted the shell offers to create a new one (#35).
 
 ### Fixed
