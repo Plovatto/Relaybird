@@ -38,7 +38,6 @@ export function OrganizationSettings() {
         {currentOrg ? <OrganizationDetails orgId={currentOrg.organization.id} /> : null}
         <AuditLog />
         <DangerZone />
-
       </section>
     </RequirePermission>
   );
