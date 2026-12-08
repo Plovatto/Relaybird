@@ -145,5 +145,9 @@
     "MAINTENANCE": "Relaybird is under maintenance. Try again shortly.",
     "NETWORK_ERROR": "Could not reach the server. Check your connection and try again.",
     "UNKNOWN_ERROR": "Something went wrong. Try again."
+  },
+  "NoAccess": {
+    "title": "You do not have access to this page",
+    "description": "Ask an owner or an admin of the organization if you need it."
   }
 }

@@ -145,5 +145,9 @@
     "MAINTENANCE": "O Relaybird está em manutenção. Tente de novo em instantes.",
     "NETWORK_ERROR": "Não foi possível falar com o servidor. Confira sua conexão e tente de novo.",
     "UNKNOWN_ERROR": "Algo deu errado. Tente de novo."
+  },
+  "NoAccess": {
+    "title": "Você não tem acesso a esta página",
+    "description": "Peça a um proprietário ou administrador da organização se precisar dela."
   }
 }
