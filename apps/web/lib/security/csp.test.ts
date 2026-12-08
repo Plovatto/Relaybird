@@ -38,12 +38,18 @@ describe('buildCsp', () => {
     );
   });
 
-  it('upgrades insecure requests outside development only', () => {
-    expect(directive(buildCsp({ nonce: 'abc', isDev: false }), 'upgrade-insecure-requests')).toBe(
-      'upgrade-insecure-requests',
-    );
+  it('upgrades insecure requests only for pages served over https outside development', () => {
     expect(
-      directive(buildCsp({ nonce: 'abc', isDev: true }), 'upgrade-insecure-requests'),
+      directive(
+        buildCsp({ nonce: 'abc', isDev: false, secure: true }),
+        'upgrade-insecure-requests',
+      ),
+    ).toBe('upgrade-insecure-requests');
+    expect(
+      directive(buildCsp({ nonce: 'abc', isDev: true, secure: true }), 'upgrade-insecure-requests'),
+    ).toBeUndefined();
+    expect(
+      directive(buildCsp({ nonce: 'abc', isDev: false }), 'upgrade-insecure-requests'),
     ).toBeUndefined();
   });
 
