@@ -159,7 +159,8 @@
   },
   "SettingsNav": {
     "label": "Seções de configurações",
-    "organization": "Organização"
+    "organization": "Organização",
+    "team": "Equipe"
   },
   "NoAccess": {
     "title": "Você não tem acesso a esta página",
@@ -182,6 +183,34 @@
     "title": "Criar organização",
     "name": "Nome da organização",
     "submit": "Criar organização",
+    "cancel": "Cancelar"
+  },
+  "Team": {
+    "title": "Equipe",
+    "caption": "Membros da organização",
+    "name": "Nome",
+    "email": "E-mail",
+    "role": "Papel",
+    "joined": "Entrou em",
+    "actions": "Ações",
+    "roleOf": "Papel de {name}",
+    "remove": "Remover",
+    "removeNamed": "Remover {name}",
+    "removeTitle": "Remover membro",
+    "removeDescription": "{name} perderá o acesso a esta organização imediatamente.",
+    "removeConfirm": "Remover membro",
+    "emptyTitle": "Nenhum membro ainda",
+    "emptyDescription": "Os membros da organização aparecerão aqui."
+  },
+  "MyOrganizations": {
+    "title": "Minhas organizações",
+    "leave": "Sair",
+    "leaveNamed": "Sair de {name}",
+    "leaveTitle": "Sair da organização",
+    "leaveDescription": "Você perderá o acesso a {name} e precisará de um novo convite para voltar.",
+    "leaveConfirm": "Sair da organização"
+  },
+  "ConfirmDialog": {
     "cancel": "Cancelar"
   }
 }
