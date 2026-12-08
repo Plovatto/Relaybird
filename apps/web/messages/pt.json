@@ -56,6 +56,27 @@
     "errorMessage": "Algo deu errado.",
     "retry": "Tentar novamente"
   },
+  "Forms": {
+    "showPassword": "Mostrar senha",
+    "hidePassword": "Ocultar senha",
+    "pending": "Aguarde",
+    "validation": {
+      "required": "Este campo é obrigatório.",
+      "email": "Informe um e-mail válido.",
+      "minLength": "Use pelo menos {min} caracteres.",
+      "maxLength": "Use no máximo {max} caracteres."
+    }
+  },
+  "Auth": {
+    "name": "Nome",
+    "email": "E-mail",
+    "password": "Senha",
+    "newPassword": "Nova senha",
+    "passwordHint": "Entre 10 e 128 caracteres.",
+    "login": "Entrar",
+    "signup": "Criar conta",
+    "recover": "Recuperar acesso"
+  },
   "Errors": {
     "VALIDATION_FAILED": "Alguns campos estão inválidos. Confira e tente de novo.",
     "INVALID_TRANSITION": "Esta ação não é permitida no estado atual.",
