@@ -29,8 +29,9 @@ test('RF-ORG-09 owner transfers ownership to an admin and becomes admin', async 
   await expect(dialog).toBeHidden();
   await expect(page.getByRole('heading', { name: 'Danger zone' })).toHaveCount(0);
   await page.getByRole('link', { name: 'Team' }).click();
-  await expect(page.getByRole('row', { name: /Ana Souza/ })).toContainText('Admin');
-  await expect(page.getByRole('row', { name: /Bruno Lima/ })).toContainText('Owner');
+  const members = page.getByRole('table', { name: 'Members of the organization' });
+  await expect(members.getByRole('row', { name: /Ana Souza/ })).toContainText('Admin');
+  await expect(members.getByRole('row', { name: /Bruno Lima/ })).toContainText('Owner');
 });
 
 test('RF-ORG-10 owner deletes an organization', async ({ page, request }) => {

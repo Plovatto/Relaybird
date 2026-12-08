@@ -127,3 +127,38 @@ export async function expectNoSeriousViolations(page: Page) {
     }));
   expect(blocking).toEqual([]);
 }
+
+async function postJson(request: APIRequestContext, path: string, data?: object) {
+  const response = await request.post(`${API_URL}${path}`, {
+    headers: { Origin: WEB_ORIGIN },
+    ...(data ? { data } : {}),
+  });
+  expect(response.ok()).toBe(true);
+  return response;
+}
+
+export async function currentOrganizationId(request: APIRequestContext): Promise<string> {
+  const response = await request.get(`${API_URL}/api/me`);
+  expect(response.ok()).toBe(true);
+  const me = (await response.json()) as { memberships: { organization: { id: string } }[] };
+  const membership = me.memberships[0];
+  if (membership === undefined) {
+    throw new Error('the account has no organization');
+  }
+  return membership.organization.id;
+}
+
+export async function loginViaApi(request: APIRequestContext, account: Account) {
+  await postJson(request, '/api/auth/login', { email: account.email, password: account.password });
+}
+
+export async function inviteAndAccept(
+  ownerRequest: APIRequestContext,
+  memberRequest: APIRequestContext,
+  role: 'admin' | 'agent' = 'agent',
+) {
+  const orgId = await currentOrganizationId(ownerRequest);
+  const created = await postJson(ownerRequest, `/api/orgs/${orgId}/invites`, { role });
+  const { token } = (await created.json()) as { token: string };
+  await postJson(memberRequest, `/api/invites/${token}/accept`);
+}
