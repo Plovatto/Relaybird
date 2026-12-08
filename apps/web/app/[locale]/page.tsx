@@ -8,8 +8,8 @@ export default async function HomePage({
   const t = await getTranslations('HomePage');
 
   return (
-    <main>
-      <h1>{t('heading')}</h1>
+    <main className="bg-background text-foreground flex min-h-screen flex-col items-center justify-center gap-6 p-8">
+      <h1 className="text-4xl font-semibold tracking-tight">{t('heading')}</h1>
     </main>
   );
 }
