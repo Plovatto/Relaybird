@@ -39,6 +39,7 @@ export default function proxy(request: NextRequest) {
   const csp = buildCsp({
     nonce,
     isDev: process.env.NODE_ENV === 'development',
+    secure: request.nextUrl.protocol === 'https:',
     apiUrl: process.env.NEXT_PUBLIC_API_URL,
   });
 

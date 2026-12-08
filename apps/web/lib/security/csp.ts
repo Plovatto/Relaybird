@@ -3,6 +3,7 @@ export const CSP_HEADER = 'content-security-policy';
 type CspOptions = Readonly<{
   nonce: string;
   isDev: boolean;
+  secure?: boolean;
   apiUrl?: string | undefined;
 }>;
 
@@ -13,7 +14,7 @@ function apiOrigin(apiUrl: string | undefined): string[] {
   return [new URL(apiUrl).origin];
 }
 
-export function buildCsp({ nonce, isDev, apiUrl }: CspOptions): string {
+export function buildCsp({ nonce, isDev, secure = false, apiUrl }: CspOptions): string {
   const nonceSource = `'nonce-${nonce}'`;
 
   const directives: Record<string, string[]> = {
@@ -31,7 +32,7 @@ export function buildCsp({ nonce, isDev, apiUrl }: CspOptions): string {
 
   const parts = Object.entries(directives).map(([name, sources]) => `${name} ${sources.join(' ')}`);
 
-  if (!isDev) {
+  if (!isDev && secure) {
     parts.push('upgrade-insecure-requests');
   }
 

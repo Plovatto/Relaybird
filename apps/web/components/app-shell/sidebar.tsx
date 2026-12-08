@@ -39,10 +39,11 @@ export function Sidebar({
       data-collapsed={collapsed}
       data-open={open}
       className={cn(
-        'border-border bg-card fixed inset-y-0 left-0 z-40 flex w-72 max-w-[85vw] flex-col gap-4 border-r p-3 transition-[transform,visibility] duration-200 motion-reduce:transition-none',
+        'border-border bg-card fixed inset-y-0 left-0 z-40 flex w-72 max-w-[85vw] flex-col gap-4 border-r p-3 transition-transform duration-200 motion-reduce:transition-none',
         'md:sticky md:top-0 md:z-auto md:h-dvh md:max-w-none md:shrink-0 md:translate-x-0 md:transition-[width]',
         collapsed ? 'md:w-[4.5rem]' : 'md:w-64',
-        !open && 'max-md:invisible max-md:-translate-x-full',
+        !open &&
+          'max-md:invisible max-md:-translate-x-full max-md:transition-[transform,visibility]',
       )}
     >
       <div className="flex items-center justify-between gap-2">
