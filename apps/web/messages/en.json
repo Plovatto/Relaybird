@@ -56,6 +56,27 @@
     "errorMessage": "Something went wrong.",
     "retry": "Try again"
   },
+  "Forms": {
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "pending": "Please wait",
+    "validation": {
+      "required": "This field is required.",
+      "email": "Enter a valid email address.",
+      "minLength": "Use at least {min} characters.",
+      "maxLength": "Use at most {max} characters."
+    }
+  },
+  "Auth": {
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "newPassword": "New password",
+    "passwordHint": "Between 10 and 128 characters.",
+    "login": "Sign in",
+    "signup": "Create account",
+    "recover": "Recover access"
+  },
   "Errors": {
     "VALIDATION_FAILED": "Some fields are invalid. Check them and try again.",
     "INVALID_TRANSITION": "This action is not allowed in the current state.",
