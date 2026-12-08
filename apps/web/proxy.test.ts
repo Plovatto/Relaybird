@@ -7,6 +7,14 @@ async function redirectLocationFor(acceptLanguage?: string) {
   return new URL(response.headers.get('location') ?? '').pathname;
 }
 
+function pathRequest(path: string) {
+  return new NextRequest(`http://localhost:3000${path}`);
+}
+
+function nonceFrom(csp: string | null) {
+  return /'nonce-([^']+)'/.exec(csp ?? '')?.[1];
+}
+
 describe('proxy', () => {
   it('redirects to /pt when Accept-Language prefers Portuguese', async () => {
     expect(await redirectLocationFor('pt-BR,pt;q=0.9')).toBe('/pt');
@@ -22,5 +30,44 @@ describe('proxy', () => {
 
   it('redirects to /en when there is no Accept-Language header', async () => {
     expect(await redirectLocationFor()).toBe('/en');
+  });
+
+  it('SEG-06 CSP contains a per-request nonce', async () => {
+    const first = await proxy(pathRequest('/en'));
+    const second = await proxy(pathRequest('/en'));
+    const firstNonce = nonceFrom(first.headers.get('content-security-policy'));
+    const secondNonce = nonceFrom(second.headers.get('content-security-policy'));
+
+    expect(firstNonce).toBeTruthy();
+    expect(secondNonce).toBeTruthy();
+    expect(firstNonce).not.toBe(secondNonce);
+  });
+
+  it('SEG-06 forwards the same nonce to the page as the x-nonce request header', async () => {
+    const response = await proxy(pathRequest('/pt'));
+    const csp = response.headers.get('content-security-policy');
+
+    expect(response.headers.get('x-middleware-request-x-nonce')).toBe(nonceFrom(csp));
+    expect(response.headers.get('x-middleware-request-content-security-policy')).toBe(csp);
+  });
+
+  it('SEG-07 dashboard pages send frame-ancestors none', async () => {
+    const response = await proxy(pathRequest('/en'));
+
+    expect(response.headers.get('content-security-policy')).toContain("frame-ancestors 'none'");
+  });
+
+  it('SEG-06 script-src has no unsafe-inline', async () => {
+    const csp = (await proxy(pathRequest('/en'))).headers.get('content-security-policy') ?? '';
+    const scriptSrc = csp.split('; ').find((part) => part.startsWith('script-src ')) ?? '';
+
+    expect(scriptSrc).not.toContain("'unsafe-inline'");
+  });
+
+  it('sends the CSP on locale redirects too', async () => {
+    const response = await proxy(pathRequest('/'));
+
+    expect(response.headers.get('location')).toBeTruthy();
+    expect(response.headers.get('content-security-policy')).toContain("frame-ancestors 'none'");
   });
 });

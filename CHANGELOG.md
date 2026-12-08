@@ -13,3 +13,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - npm workspaces scaffold: Next.js 16 app (`apps/web`) with React 19 and strict TypeScript 6, ESLint, Prettier, Vitest with Testing Library, and placeholder `packages/loader` and `packages/api-types` (#1).
 - GitHub Actions: CI (format, lint, typecheck, unit tests, build, `npm audit`), CodeQL, PR title check and weekly OpenSSF Scorecard, all actions pinned by commit SHA with least-privilege permissions (#2).
 - Internationalization with `next-intl`: `/pt` and `/en` routes, `proxy.ts` redirecting `/` by `Accept-Language` (default en), and message files for both locales (#3).
+- Security headers for the web app: nonce-based `Content-Security-Policy` with `frame-ancestors 'none'` set by `proxy.ts`, plus HSTS, `Permissions-Policy`, `Referrer-Policy` and `X-Content-Type-Options` on every route; pages now render dynamically (#5).
