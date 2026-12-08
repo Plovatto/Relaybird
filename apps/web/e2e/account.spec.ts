@@ -5,6 +5,7 @@ import {
   expectNoSeriousViolations,
   locales,
   openPage,
+  openSecondSession,
   signIn,
   themes,
 } from './support';
@@ -68,3 +69,45 @@ for (const locale of locales) {
     });
   }
 }
+
+test('RF-AUTH-05 a second browser context is signed out after the user ends its session', async ({
+  page,
+  browser,
+  request,
+}) => {
+  const account = await createAccount(request);
+  await signIn(page, account);
+  await openPage(page, '/en/app/account');
+
+  const secondContext = await openSecondSession(browser, account);
+  const secondPage = await secondContext.newPage();
+
+  await page.reload();
+  await expect(page.getByRole('listitem').filter({ hasText: 'This device' })).toHaveCount(1);
+  await page.getByRole('button', { name: /^End session on/ }).click();
+  await page
+    .getByRole('dialog', { name: 'End this session?' })
+    .getByRole('button', { name: 'End session' })
+    .click();
+  await expect(page.getByRole('button', { name: /^End session on/ })).toHaveCount(0);
+
+  await secondPage.goto('/en/app');
+  await expect(secondPage).toHaveURL(/\/en\/login/);
+  await secondContext.close();
+});
+
+test('RNF-07 account page has no serious axe violations with the confirm dialog open', async ({
+  page,
+  browser,
+  request,
+}) => {
+  const account = await createAccount(request);
+  await signIn(page, account);
+  const secondContext = await openSecondSession(browser, account);
+  await openPage(page, '/en/app/account');
+
+  await page.getByRole('button', { name: 'End all other sessions' }).click();
+  await expect(page.getByRole('dialog', { name: 'End all other sessions?' })).toBeVisible();
+  await expectNoSeriousViolations(page);
+  await secondContext.close();
+});

@@ -3,6 +3,7 @@ import path from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import {
   type APIRequestContext,
+  type Browser,
   expect,
   type Page,
   type PlaywrightWorkerArgs,
@@ -214,4 +215,10 @@ export async function inviteAndAccept(
 ) {
   const { token } = await createInvite(ownerRequest, { role });
   await acceptInvite(memberRequest, token);
+}
+
+export async function openSecondSession(browser: Browser, account: Account) {
+  const context = await browser.newContext();
+  await loginViaApi(context.request, account);
+  return context;
 }
