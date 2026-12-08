@@ -107,6 +107,19 @@
     "lowCodesWarning": "You are running out of recovery codes.",
     "generateNewCodes": "Generate new codes"
   },
+  "Invite": {
+    "metaTitle": "Invitation",
+    "title": "Join {organization}",
+    "role": "You have been invited as {role}.",
+    "label": "Invitation for {label}",
+    "signedInAs": "Signed in as {email}.",
+    "signedOutHint": "Sign in or create an account to accept this invitation.",
+    "accept": "Accept invitation",
+    "invalidTitle": "Invitation unavailable",
+    "alreadyMemberTitle": "You are already a member",
+    "alreadyMember": "You already belong to {organization}.",
+    "goToApp": "Go to the dashboard"
+  },
   "RetryAfter": {
     "ACCOUNT_LOCKED": "Your account is temporarily locked. Try again in {minutes, plural, one {# minute} other {# minutes}}.",
     "RATE_LIMITED": "Too many attempts. Try again in {minutes, plural, one {# minute} other {# minutes}}."

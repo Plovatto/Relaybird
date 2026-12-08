@@ -48,3 +48,21 @@ export function useRevokeInvite(orgId: string) {
     onSettled: () => queryClient.invalidateQueries({ queryKey: invitesKey(orgId) }),
   });
 }
+
+export type InvitePreview = components['schemas']['InvitePreviewResponse'];
+export type AcceptedInvite = components['schemas']['AcceptInviteResponse'];
+
+export function useInvitePreview(token: string) {
+  return useQuery({
+    queryKey: ['invite-preview', token] as const,
+    queryFn: async () =>
+      unwrap(await apiClient.GET('/api/invites/{token}', { params: { path: { token } } })),
+  });
+}
+
+export function useAcceptInvite(token: string) {
+  return useMutation({
+    mutationFn: async () =>
+      unwrap(await apiClient.POST('/api/invites/{token}/accept', { params: { path: { token } } })),
+  });
+}
