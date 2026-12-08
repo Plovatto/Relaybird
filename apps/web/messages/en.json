@@ -540,6 +540,17 @@
       "description": "Generating new codes invalidates the previous ones. Enter your password to continue.",
       "password": "Password",
       "submit": "Generate new codes"
+    },
+    "deleteAccount": {
+      "title": "Delete account",
+      "description": "Deleting your account removes your access to every organization and signs out all your devices. This cannot be undone. Organizations you own must be transferred or deleted first.",
+      "open": "Delete my account",
+      "dialogTitle": "Delete your account?",
+      "dialogDescription": "Your account will be deleted permanently. Enter your password to confirm.",
+      "confirm": "Delete account",
+      "ownerTitle": "You still own organizations",
+      "ownerDescription": "Transfer ownership or delete these organizations before deleting your account.",
+      "ownerLink": "Open settings of {name}"
     }
   }
 }

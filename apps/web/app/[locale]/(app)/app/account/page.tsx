@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { DeleteAccountSection } from '@/components/account/delete-account-section';
 import { MyOrganizations } from '@/components/account/my-organizations';
 import { PasswordSection } from '@/components/account/password-section';
 import { ProfileSection } from '@/components/account/profile-section';
@@ -20,6 +21,7 @@ export default async function AccountPage({
       <SessionsSection />
       <RecoveryCodesSection />
       <MyOrganizations />
+      <DeleteAccountSection />
     </div>
   );
 }

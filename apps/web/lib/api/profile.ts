@@ -3,7 +3,7 @@
 import type { paths } from '@relaybird/api-types';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { apiClient } from './client';
-import { unwrap } from './unwrap';
+import { unwrap, unwrapEmpty } from './unwrap';
 import { ME_QUERY_KEY, type MeResponse } from './use-me';
 
 export type UpdateProfileBody = NonNullable<
@@ -36,5 +36,15 @@ export function useRegenerateRecoveryCodes() {
   return useMutation({
     mutationFn: async (password: string) =>
       unwrap(await apiClient.POST('/api/me/recovery-codes', { body: { password } })),
+  });
+}
+
+export function useDeleteAccount() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (password: string) =>
+      unwrapEmpty(await apiClient.DELETE('/api/me', { body: { password } })),
+    onSuccess: () => queryClient.clear(),
   });
 }

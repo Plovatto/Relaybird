@@ -540,6 +540,17 @@
       "description": "Gerar novos códigos invalida os anteriores. Informe sua senha para continuar.",
       "password": "Senha",
       "submit": "Gerar novos códigos"
+    },
+    "deleteAccount": {
+      "title": "Excluir conta",
+      "description": "Excluir sua conta remove seu acesso a todas as organizações e encerra a sessão em todos os seus dispositivos. Isso não pode ser desfeito. As organizações das quais você é dono precisam ser transferidas ou excluídas antes.",
+      "open": "Excluir minha conta",
+      "dialogTitle": "Excluir sua conta?",
+      "dialogDescription": "Sua conta será excluída permanentemente. Informe sua senha para confirmar.",
+      "confirm": "Excluir conta",
+      "ownerTitle": "Você ainda é dono de organizações",
+      "ownerDescription": "Transfira a propriedade ou exclua estas organizações antes de excluir sua conta.",
+      "ownerLink": "Abrir configurações de {name}"
     }
   }
 }
