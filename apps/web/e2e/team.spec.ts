@@ -32,9 +32,10 @@ test('RF-ORG-08 owner sees no leave action for an owned organization', async ({
   await signIn(page, await createAccount(request, { organizationName: 'Acme' }));
   await openPage(page, '/en/app/account');
 
-  await expect(page.getByRole('heading', { name: 'My organizations' })).toBeVisible();
-  await expect(page.getByText('Acme')).toBeVisible();
-  await expect(page.getByRole('button', { name: /Leave/ })).toHaveCount(0);
+  const section = page.getByRole('region', { name: 'My organizations' });
+  await expect(section).toBeVisible();
+  await expect(section.getByText('Acme')).toBeVisible();
+  await expect(section.getByRole('button', { name: /Leave/ })).toHaveCount(0);
 });
 
 for (const locale of locales) {
