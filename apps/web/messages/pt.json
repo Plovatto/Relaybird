@@ -5,5 +5,11 @@
   },
   "HomePage": {
     "heading": "Relaybird"
+  },
+  "ThemeSwitcher": {
+    "label": "Tema",
+    "light": "Claro",
+    "dark": "Escuro",
+    "system": "Sistema"
   }
 }

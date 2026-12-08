@@ -1,10 +1,19 @@
 import type { Metadata } from 'next';
+import { Figtree } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { ReactNode } from 'react';
+import { ThemeProvider } from '@/components/theme/theme-provider';
 import { type Locale, routing } from '@/i18n/routing';
 import { getNonce } from '@/lib/security/get-nonce';
+import '../globals.css';
+
+const figtree = Figtree({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-figtree',
+});
 
 const htmlLang: Record<Locale, string> = {
   pt: 'pt-BR',
@@ -34,12 +43,14 @@ export default async function LocaleLayout({
   }
 
   setRequestLocale(locale);
-  await getNonce();
+  const nonce = await getNonce();
 
   return (
-    <html lang={htmlLang[locale]}>
+    <html lang={htmlLang[locale]} className={figtree.variable} suppressHydrationWarning>
       <body>
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          <ThemeProvider nonce={nonce}>{children}</ThemeProvider>
+        </NextIntlClientProvider>
       </body>
     </html>
   );
