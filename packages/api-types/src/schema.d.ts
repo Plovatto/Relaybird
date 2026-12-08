@@ -41,6 +41,110 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/auth/signup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["SignupBody"];
+                };
+            };
+            responses: {
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SignupResponse"];
+                    };
+                };
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["MeResponse"];
+                    };
+                };
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -57,6 +161,50 @@ export interface components {
             checks: {
                 database: "up" | "down";
             };
+        };
+        SignupBody: {
+            name: string;
+            email: string;
+            password: string;
+            organizationName?: string;
+        };
+        MeResponse: {
+            user: {
+                id: string;
+                email: string;
+                name: string;
+                locale: "pt" | "en";
+                theme: "light" | "dark" | "system";
+            };
+            memberships: {
+                organization: {
+                    id: string;
+                    name: string;
+                    slug: string;
+                    timezone: string;
+                    defaultLocale: "pt" | "en";
+                    plan: "free" | "pro";
+                };
+                role: "owner" | "admin" | "agent";
+            }[];
+        };
+        SignupResponse: {
+            user: {
+                id: string;
+                email: string;
+                name: string;
+                locale: "pt" | "en";
+                theme: "light" | "dark" | "system";
+            };
+            organization: {
+                id: string;
+                name: string;
+                slug: string;
+                timezone: string;
+                defaultLocale: "pt" | "en";
+                plan: "free" | "pro";
+            };
+            recoveryCodes: string[];
         };
     };
     responses: never;
