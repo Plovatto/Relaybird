@@ -1,5 +1,10 @@
 import AxeBuilder from '@axe-core/playwright';
-import { type APIRequestContext, expect, type Page } from '@playwright/test';
+import {
+  type APIRequestContext,
+  expect,
+  type Page,
+  type PlaywrightWorkerArgs,
+} from '@playwright/test';
 
 export const locales = ['pt', 'en'] as const;
 export const themes = ['light', 'dark'] as const;
@@ -49,6 +54,32 @@ export async function createOrganization(request: APIRequestContext, name: strin
     data: { name },
   });
   expect(response.status()).toBe(201);
+}
+
+export async function addMember(
+  playwright: PlaywrightWorkerArgs['playwright'],
+  ownerRequest: APIRequestContext,
+  role: 'admin' | 'agent',
+  name: string,
+): Promise<Account> {
+  const me = await ownerRequest.get(`${API_URL}/api/me`);
+  const { memberships } = (await me.json()) as { memberships: { organization: { id: string } }[] };
+  const orgId = memberships[0]?.organization.id;
+  const invite = await ownerRequest.post(`${API_URL}/api/orgs/${orgId}/invites`, {
+    headers: { Origin: WEB_ORIGIN },
+    data: { role },
+  });
+  expect(invite.status()).toBe(201);
+  const { token } = (await invite.json()) as { token: string };
+
+  const memberRequest = await playwright.request.newContext();
+  const account = await createAccount(memberRequest, { name });
+  const accept = await memberRequest.post(`${API_URL}/api/invites/${token}/accept`, {
+    headers: { Origin: WEB_ORIGIN },
+  });
+  expect(accept.status()).toBe(200);
+  await memberRequest.dispose();
+  return account;
 }
 
 export async function signIn(page: Page, account: Account) {
