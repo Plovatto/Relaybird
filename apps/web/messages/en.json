@@ -159,7 +159,8 @@
   },
   "SettingsNav": {
     "label": "Settings sections",
-    "organization": "Organization"
+    "organization": "Organization",
+    "team": "Team"
   },
   "NoAccess": {
     "title": "You do not have access to this page",
@@ -182,6 +183,32 @@
     "title": "Create organization",
     "name": "Organization name",
     "submit": "Create organization",
+    "cancel": "Cancel"
+  },
+  "Team": {
+    "title": "Team",
+    "caption": "Members of the organization",
+    "name": "Name",
+    "email": "Email",
+    "role": "Role",
+    "joined": "Joined",
+    "actions": "Actions",
+    "roleOf": "Role of {name}",
+    "remove": "Remove",
+    "removeTitle": "Remove member",
+    "removeDescription": "{name} will lose access to this organization immediately.",
+    "removeConfirm": "Remove member",
+    "emptyTitle": "No members yet",
+    "emptyDescription": "Members of the organization will appear here."
+  },
+  "MyOrganizations": {
+    "title": "My organizations",
+    "leave": "Leave",
+    "leaveTitle": "Leave organization",
+    "leaveDescription": "You will lose access to {name} and will need a new invite to come back.",
+    "leaveConfirm": "Leave organization"
+  },
+  "ConfirmDialog": {
     "cancel": "Cancel"
   }
 }
