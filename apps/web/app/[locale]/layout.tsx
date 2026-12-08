@@ -4,6 +4,7 @@ import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { type Locale, routing } from '@/i18n/routing';
+import { getNonce } from '@/lib/security/get-nonce';
 
 const htmlLang: Record<Locale, string> = {
   pt: 'pt-BR',
@@ -11,10 +12,6 @@ const htmlLang: Record<Locale, string> = {
 };
 
 type LocaleParams = Readonly<{ params: Promise<{ locale: string }> }>;
-
-export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
-}
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   const { locale } = await params;
@@ -37,6 +34,7 @@ export default async function LocaleLayout({
   }
 
   setRequestLocale(locale);
+  await getNonce();
 
   return (
     <html lang={htmlLang[locale]}>
