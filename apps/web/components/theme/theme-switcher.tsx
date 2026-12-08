@@ -9,7 +9,7 @@ const options = ['light', 'dark', 'system'] as const;
 
 const subscribe = () => () => {};
 
-export function ThemeSwitcher() {
+export function ThemeSwitcher({ hideLabel = false }: Readonly<{ hideLabel?: boolean }>) {
   const t = useTranslations('ThemeSwitcher');
   const { theme, setTheme } = useTheme();
   const mounted = useSyncExternalStore(
@@ -20,7 +20,9 @@ export function ThemeSwitcher() {
 
   return (
     <fieldset className="flex flex-col items-center gap-2">
-      <legend className="text-muted-foreground mb-2 text-sm font-medium">{t('label')}</legend>
+      <legend className={cn('text-muted-foreground mb-2 text-sm font-medium', hideLabel && 'sr-only')}>
+        {t('label')}
+      </legend>
       <div className="bg-muted inline-flex gap-1 rounded-lg p-1">
         {options.map((option) => {
           const checked = mounted && theme === option;
@@ -29,7 +31,7 @@ export function ThemeSwitcher() {
             <label
               key={option}
               className={cn(
-                'has-focus-visible:ring-ring cursor-pointer rounded-md px-3 py-1.5 text-sm font-medium transition-colors has-focus-visible:ring-2',
+                'has-focus-visible:ring-ring inline-flex min-h-11 cursor-pointer items-center rounded-md px-3 py-1.5 text-sm font-medium transition-colors has-focus-visible:ring-2 md:min-h-0',
                 checked
                   ? 'bg-card text-foreground shadow-sm'
                   : 'text-muted-foreground hover:text-foreground',

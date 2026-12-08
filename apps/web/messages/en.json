@@ -3,8 +3,23 @@
     "title": "Relaybird",
     "description": "AI answers from your docs. Humans take it from there."
   },
+  "Brand": {
+    "name": "Relaybird"
+  },
+  "Layout": {
+    "skipToContent": "Skip to main content"
+  },
+  "LocaleSwitcher": {
+    "label": "Language",
+    "pt": "Português",
+    "en": "English"
+  },
+  "Footer": {
+    "copyright": "© Relaybird"
+  },
   "HomePage": {
-    "heading": "Relaybird"
+    "heading": "Relaybird",
+    "tagline": "AI answers from your docs. Humans take it from there."
   },
   "ThemeSwitcher": {
     "label": "Theme",

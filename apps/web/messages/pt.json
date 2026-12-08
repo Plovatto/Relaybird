@@ -3,8 +3,23 @@
     "title": "Relaybird",
     "description": "Respostas de IA a partir da sua documentação. Depois, a equipe assume."
   },
+  "Brand": {
+    "name": "Relaybird"
+  },
+  "Layout": {
+    "skipToContent": "Pular para o conteúdo principal"
+  },
+  "LocaleSwitcher": {
+    "label": "Idioma",
+    "pt": "Português",
+    "en": "English"
+  },
+  "Footer": {
+    "copyright": "© Relaybird"
+  },
   "HomePage": {
-    "heading": "Relaybird"
+    "heading": "Relaybird",
+    "tagline": "Respostas de IA a partir da sua documentação. Depois, a equipe assume."
   },
   "ThemeSwitcher": {
     "label": "Tema",
