@@ -51,6 +51,28 @@ export async function createOrganization(request: APIRequestContext, name: strin
   expect(response.status()).toBe(201);
 }
 
+export type CreatedInvite = Readonly<{ url: string; token: string }>;
+
+export async function createInvite(
+  request: APIRequestContext,
+  invite: Readonly<{ role: 'admin' | 'agent'; label?: string }>,
+): Promise<CreatedInvite> {
+  const me = await request.get(`${API_URL}/api/me`);
+  expect(me.status()).toBe(200);
+  const { memberships } = (await me.json()) as { memberships: { organization: { id: string } }[] };
+  const organizationId = memberships[0]?.organization.id;
+  if (organizationId === undefined) {
+    throw new Error('the account has no organization to invite to');
+  }
+  const response = await request.post(`${API_URL}/api/orgs/${organizationId}/invites`, {
+    headers: { Origin: WEB_ORIGIN },
+    data: invite,
+  });
+  expect(response.status()).toBe(201);
+  const { url, token } = (await response.json()) as CreatedInvite;
+  return { url, token };
+}
+
 export async function signIn(page: Page, account: Account) {
   await page.context().addCookies([account.sessionCookie]);
 }
