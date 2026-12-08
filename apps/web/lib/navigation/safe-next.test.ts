@@ -1,4 +1,4 @@
-import { getInviteNext, safeNext } from './safe-next';
+import { getInviteNext, getLoginPath, safeNext } from './safe-next';
 
 describe('safeNext', () => {
   it.each(['/app/x', '/invite/abc', '/app', '/app/conversations/42'])('accepts %s', (value) => {
@@ -42,5 +42,17 @@ describe('getInviteNext', () => {
     '/invite/abc?x=1',
   ])('rejects %s', (value) => {
     expect(getInviteNext(value)).toBeUndefined();
+  });
+});
+
+describe('getLoginPath', () => {
+  it('RF-ORG-02 carries the current path as an encoded next', () => {
+    expect(getLoginPath('/app/settings/organization')).toBe(
+      '/login?next=%2Fapp%2Fsettings%2Forganization',
+    );
+  });
+
+  it('drops an unsafe path', () => {
+    expect(getLoginPath('//evil.com')).toBe('/login');
   });
 });

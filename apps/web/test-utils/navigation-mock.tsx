@@ -18,5 +18,5 @@ function Link({ href, locale = 'en', ...rest }: MockLinkProps) {
 export const navigationMock = {
   Link,
   usePathname: () => state.pathname,
-  useRouter: () => ({ push: () => undefined }),
+  useRouter: () => ({ push: () => undefined, replace: () => undefined }),
 };
