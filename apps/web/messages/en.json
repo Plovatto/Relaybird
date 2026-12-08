@@ -75,7 +75,22 @@
     "passwordHint": "Between 10 and 128 characters.",
     "login": "Sign in",
     "signup": "Create account",
-    "recover": "Recover access"
+    "recover": "Recover access",
+    "organizationName": "Organization name",
+    "signupTitle": "Create your account",
+    "signupSubtitle": "Start answering customers with AI and your team.",
+    "haveAccount": "Already have an account?",
+    "recoveryTitle": "Save your recovery codes",
+    "continue": "Continue"
+  },
+  "RecoveryCodes": {
+    "description": "These 8 codes are the only way to regain access if you forget your password. Each works once. They are shown only now: store them somewhere safe.",
+    "listLabel": "Recovery codes",
+    "copy": "Copy all",
+    "copied": "Codes copied to the clipboard.",
+    "copyFailed": "Could not copy. Select the codes manually.",
+    "download": "Download .txt",
+    "saved": "I saved my codes"
   },
   "Errors": {
     "VALIDATION_FAILED": "Some fields are invalid. Check them and try again.",

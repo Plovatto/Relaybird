@@ -75,7 +75,22 @@
     "passwordHint": "Entre 10 e 128 caracteres.",
     "login": "Entrar",
     "signup": "Criar conta",
-    "recover": "Recuperar acesso"
+    "recover": "Recuperar acesso",
+    "organizationName": "Nome da organização",
+    "signupTitle": "Crie sua conta",
+    "signupSubtitle": "Comece a atender clientes com IA e com a sua equipe.",
+    "haveAccount": "Já tem uma conta?",
+    "recoveryTitle": "Guarde seus códigos de recuperação",
+    "continue": "Continuar"
+  },
+  "RecoveryCodes": {
+    "description": "Estes 8 códigos são a única forma de recuperar o acesso se você esquecer a senha. Cada um vale uma vez. Eles aparecem só agora: guarde-os em um lugar seguro.",
+    "listLabel": "Códigos de recuperação",
+    "copy": "Copiar todos",
+    "copied": "Códigos copiados para a área de transferência.",
+    "copyFailed": "Não foi possível copiar. Selecione os códigos manualmente.",
+    "download": "Baixar .txt",
+    "saved": "Já guardei meus códigos"
   },
   "Errors": {
     "VALIDATION_FAILED": "Alguns campos estão inválidos. Confira e tente de novo.",
