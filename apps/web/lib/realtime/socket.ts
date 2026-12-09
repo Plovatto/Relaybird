@@ -7,5 +7,6 @@ export function createStaffSocket(apiUrl: string): StaffSocket {
   return io(`${new URL(apiUrl).origin}${STAFF_NAMESPACE}`, {
     withCredentials: true,
     autoConnect: false,
+    transports: ['websocket'],
   });
 }
