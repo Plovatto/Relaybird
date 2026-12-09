@@ -4,6 +4,7 @@ import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { type KeyboardEvent, useMemo } from 'react';
 import { useWatch } from 'react-hook-form';
 import { z } from 'zod';
+import { secondaryButtonClassName } from '@/components/forms/button-styles';
 import { FormError } from '@/components/forms/form-error';
 import { SelectField } from '@/components/forms/select-field';
 import { SubmitButton } from '@/components/forms/submit-button';
@@ -19,9 +20,11 @@ export type QuestionInput = Readonly<{ question: string; locale: Locale }>;
 
 type QuestionFormProps = Readonly<{
   onSubmit: (input: QuestionInput) => Promise<unknown>;
+  onClear: () => void;
+  canClear: boolean;
 }>;
 
-export function QuestionForm({ onSubmit }: QuestionFormProps) {
+export function QuestionForm({ onSubmit, onClear, canClear }: QuestionFormProps) {
   const t = useTranslations('Playground');
   const format = useFormatter();
   const uiLocale = useLocale();
@@ -49,6 +52,11 @@ export function QuestionForm({ onSubmit }: QuestionFormProps) {
     await onSubmit(values);
     form.resetField('question');
   });
+
+  const clear = () => {
+    onClear();
+    form.setFocus('question');
+  };
 
   const onKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
     if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) {
@@ -86,9 +94,16 @@ export function QuestionForm({ onSubmit }: QuestionFormProps) {
             </option>
           ))}
         </SelectField>
-        <SubmitButton pending={isSubmitting} className="sm:w-auto">
-          {t('ask')}
-        </SubmitButton>
+        <div className="flex flex-col gap-2 sm:flex-row">
+          {canClear ? (
+            <button type="button" onClick={clear} className={secondaryButtonClassName}>
+              {t('clear')}
+            </button>
+          ) : null}
+          <SubmitButton pending={isSubmitting} className="sm:w-auto">
+            {t('ask')}
+          </SubmitButton>
+        </div>
       </div>
       <FormError error={submitError} />
     </form>

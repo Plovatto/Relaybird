@@ -1,4 +1,4 @@
-import { fireEvent, screen, within } from '@testing-library/react';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { apiClient } from '@/lib/api/client';
 import { apiData, apiFailure } from '@/test-utils/api-result';
 import { buildMe, buildMembership } from '@/test-utils/me-fixture';
@@ -120,10 +120,10 @@ describe('PlaygroundPage', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Ask' }));
 
-    expect(
-      await screen.findByText('Orders ship within two business days. [1]'),
-    ).toBeInTheDocument();
-    expect(screen.getByText('When do orders ship?')).toBeInTheDocument();
+    const thread = within(await screen.findByRole('list', { name: 'Conversation' }));
+    expect(thread.getByText('Orders ship within two business days.')).toBeInTheDocument();
+    expect(thread.getByRole('button', { name: /Source: handbook.txt/ })).toBeInTheDocument();
+    expect(thread.getByText('When do orders ship?')).toBeInTheDocument();
     const chunks = within(screen.getByRole('region', { name: 'Retrieved chunks' }));
     expect(chunks.getByText('Similarity threshold: 0.65')).toBeInTheDocument();
     expect(chunks.getByText('Score 0.82')).toBeInTheDocument();
@@ -203,6 +203,116 @@ describe('PlaygroundPage', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent(message);
     expect(box).toHaveValue('When do orders ship?');
     expect(screen.queryByText('Answered')).not.toBeInTheDocument();
+  });
+
+  async function askAndWait(question: string, turns: number) {
+    const box = await typeQuestion(question);
+    fireEvent.keyDown(box, { key: 'Enter' });
+    await waitFor(() =>
+      expect(
+        within(screen.getByRole('list', { name: 'Conversation' })).getAllByRole('listitem'),
+      ).toHaveLength(turns),
+    );
+  }
+
+  it('RF-AI-02 the second question sends the first turn as history', async () => {
+    post.mockResolvedValue(apiData(buildPlaygroundResult({ answer: 'Within two days. [1]' })));
+    renderInSession(<PlaygroundPage />);
+
+    await askAndWait('When do orders ship?', 1);
+    await askAndWait('And returns?', 2);
+
+    expect(post).toHaveBeenCalledTimes(2);
+    expect(post).toHaveBeenNthCalledWith(1, PLAYGROUND_PATH, {
+      params: { path: { orgId: 'org-1' } },
+      body: { question: 'When do orders ship?', locale: 'en', history: [] },
+    });
+    expect(post).toHaveBeenNthCalledWith(2, PLAYGROUND_PATH, {
+      params: { path: { orgId: 'org-1' } },
+      body: {
+        question: 'And returns?',
+        locale: 'en',
+        history: [
+          { role: 'user', content: 'When do orders ship?' },
+          { role: 'assistant', content: 'Within two days. [1]' },
+        ],
+      },
+    });
+  });
+
+  it('RF-AI-02 sends only the last six messages as history', async () => {
+    post.mockResolvedValue(apiData(buildPlaygroundResult()));
+    renderInSession(<PlaygroundPage />);
+
+    await askAndWait('question 1', 1);
+    await askAndWait('question 2', 2);
+    await askAndWait('question 3', 3);
+    await askAndWait('question 4', 4);
+    await askAndWait('question 5', 5);
+
+    const lastBody = post.mock.calls.at(-1)?.[1] as { body: { history: unknown[] } };
+    expect(lastBody.body.history).toHaveLength(6);
+  });
+
+  it('RF-AI-02 Clear conversation empties the thread and the history', async () => {
+    post.mockResolvedValue(apiData(buildPlaygroundResult()));
+    renderInSession(<PlaygroundPage />);
+    await typeQuestion('draft');
+    expect(screen.queryByRole('button', { name: 'Clear conversation' })).not.toBeInTheDocument();
+    await askAndWait('When do orders ship?', 1);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Clear conversation' }));
+
+    expect(screen.queryByRole('list', { name: 'Conversation' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Retrieved chunks' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Clear conversation' })).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.getByLabelText('Question')).toHaveFocus());
+
+    await askAndWait('And returns?', 1);
+
+    expect(post).toHaveBeenLastCalledWith(PLAYGROUND_PATH, {
+      params: { path: { orgId: 'org-1' } },
+      body: { question: 'And returns?', locale: 'en', history: [] },
+    });
+  });
+
+  it('RF-AI-02 shows the question as rewritten for the search only when it changed', async () => {
+    post
+      .mockResolvedValueOnce(apiData(buildPlaygroundResult()))
+      .mockResolvedValueOnce(
+        apiData(buildPlaygroundResult({ standaloneQuestion: 'What is the returns window?' })),
+      );
+    renderInSession(<PlaygroundPage />);
+
+    await askAndWait('When do orders ship?', 1);
+    expect(screen.queryByText(/^Searched as:/)).not.toBeInTheDocument();
+    await askAndWait('And returns?', 2);
+
+    expect(screen.getAllByText(/^Searched as:/)).toHaveLength(1);
+    expect(screen.getByText('Searched as: What is the returns window?')).toBeInTheDocument();
+  });
+
+  it('RF-AI-08 a citation marker in the answer opens its source', async () => {
+    post.mockResolvedValue(apiData(buildPlaygroundResult()));
+    renderInSession(<PlaygroundPage />);
+    await askAndWait('When do orders ship?', 1);
+
+    fireEvent.click(screen.getByRole('button', { name: /Source: handbook.txt/ }));
+
+    const popover = screen.getByRole('dialog', { name: 'handbook.txt' });
+    expect(popover).toHaveTextContent('Orders ship within two business days.');
+  });
+
+  it('RNF-07 announces the answer in a polite live region', async () => {
+    post.mockResolvedValue(apiData(buildPlaygroundResult()));
+    const { container } = renderInSession(<PlaygroundPage />);
+    await screen.findByLabelText('Question');
+    const region = container.querySelector('[aria-live="polite"]');
+    expect(region).toBeEmptyDOMElement();
+
+    await askAndWait('When do orders ship?', 1);
+
+    expect(region).toHaveTextContent('Answered. Orders ship within two business days. [1]');
   });
 
   it.each(['owner', 'admin', 'agent'] as const)(

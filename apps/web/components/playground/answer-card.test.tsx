@@ -65,6 +65,40 @@ describe('AnswerCard', () => {
     expect(screen.getByText(/^Human handoff is on/)).toBeInTheDocument();
   });
 
+  it('RF-AI-08 renders a marker as a button only when a citation backs it', () => {
+    renderIn('en', <AnswerCard result={buildPlaygroundResult({ answer: 'See [1] and [2].' })} />);
+
+    expect(screen.getAllByRole('button')).toHaveLength(1);
+    expect(screen.getByRole('button', { name: /Source: handbook.txt/ })).toBeInTheDocument();
+    expect(screen.getByText('[2]')).toBeInTheDocument();
+  });
+
+  it('RF-AI-08 renders consecutive markers as separate buttons', () => {
+    const first = buildPlaygroundResult().citations;
+    const second = {
+      ordinal: 2,
+      chunkId: 'chunk-2',
+      documentId: 'doc-2',
+      title: 'returns.txt',
+      sourceUrl: null,
+      snippet: 'Returns are accepted within thirty days.',
+      score: 0.7,
+    };
+    renderIn(
+      'en',
+      <AnswerCard
+        result={buildPlaygroundResult({
+          answer: 'Ships fast.[1][2]',
+          citations: [...first, second],
+        })}
+      />,
+    );
+
+    expect(screen.getAllByRole('button')).toHaveLength(2);
+    expect(screen.getByRole('button', { name: /Source: handbook.txt/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Source: returns.txt/ })).toBeInTheDocument();
+  });
+
   it('SEG-06 renders model text through the safe renderer', () => {
     const answer = '<img src=x onerror=alert(1)> and [x](javascript:alert(1))';
     renderIn('en', <AnswerCard result={buildPlaygroundResult({ answer })} />);

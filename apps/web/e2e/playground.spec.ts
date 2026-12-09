@@ -1,4 +1,12 @@
-import { type APIRequestContext, expect, test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+import {
+  ANSWERABLE_QUESTION,
+  askQuestion,
+  PLAYGROUND_LABELS,
+  SHIPPING_SENTENCE,
+  UNRELATED_QUESTION,
+  uploadShippingNote,
+} from './playground-support';
 import {
   createAccount,
   expectNoSeriousViolations,
@@ -6,34 +14,10 @@ import {
   openPage,
   signIn,
   themes,
-  uploadDocument,
-  waitForDocumentStatus,
 } from './support';
 
-const SENTENCE = 'Orders ship within two business days.';
-const ANSWERABLE_QUESTION = 'Do orders ship within two business days?';
-const UNRELATED_QUESTION = 'What is the weather like on Mars today?';
 const FALLBACK_TEXT =
   "I couldn't find that in our knowledge base. Would you like to talk to a person?";
-
-const LABELS = {
-  en: { question: 'Question', ask: 'Ask', chunks: 'Retrieved chunks', answered: 'Answered' },
-  pt: {
-    question: 'Pergunta',
-    ask: 'Perguntar',
-    chunks: 'Trechos recuperados',
-    answered: 'Respondida',
-  },
-} as const;
-
-async function uploadShippingNote(request: APIRequestContext) {
-  const document = await uploadDocument(request, {
-    name: 'shipping.txt',
-    mimeType: 'text/plain',
-    buffer: Buffer.from(SENTENCE),
-  });
-  await waitForDocumentStatus(request, document, 'ready');
-}
 
 test('RF-AI-12 owner asks a question about an uploaded document and sees the answer with chunks and scores', async ({
   page,
@@ -44,11 +28,11 @@ test('RF-AI-12 owner asks a question about an uploaded document and sees the ans
   await signIn(page, account);
   await openPage(page, '/en/app/playground');
 
-  await page.getByLabel('Question', { exact: true }).fill(ANSWERABLE_QUESTION);
-  await page.getByRole('button', { name: 'Ask' }).click();
+  await askQuestion(page, 'en', ANSWERABLE_QUESTION);
 
   await expect(page.getByText('Answered', { exact: true })).toBeVisible();
-  await expect(page.getByText(`${SENTENCE} [1]`)).toBeVisible();
+  const thread = page.getByRole('list', { name: 'Conversation' });
+  await expect(thread.getByText(SHIPPING_SENTENCE)).toBeVisible();
   const chunks = page.getByRole('region', { name: 'Retrieved chunks' });
   await expect(chunks.getByText('shipping.txt')).toBeVisible();
   await expect(chunks.getByText(/^Score [01]\.\d{2}$/)).toBeVisible();
@@ -69,7 +53,7 @@ test('RN-09 an unrelated question shows the fallback answer', async ({ page, req
   await page.getByLabel('Question', { exact: true }).press('Enter');
 
   await expect(page.getByText('No match', { exact: true })).toBeVisible();
-  await expect(page.getByText(FALLBACK_TEXT)).toBeVisible();
+  await expect(page.getByRole('list', { name: 'Conversation' })).toContainText(FALLBACK_TEXT);
   await expect(page.getByText('Below threshold')).toBeVisible();
   const details = page.getByRole('region', { name: 'Run details' });
   await expect(details.getByText('Search')).toBeVisible();
@@ -82,14 +66,13 @@ for (const locale of locales) {
       page,
       request,
     }) => {
-      const labels = LABELS[locale];
+      const labels = PLAYGROUND_LABELS[locale];
       const account = await createAccount(request);
       await uploadShippingNote(request);
       await signIn(page, account);
       await openPage(page, `/${locale}/app/playground`, theme);
 
-      await page.getByLabel(labels.question, { exact: true }).fill(ANSWERABLE_QUESTION);
-      await page.getByRole('button', { name: labels.ask }).click();
+      await askQuestion(page, locale, ANSWERABLE_QUESTION);
       await expect(page.getByText(labels.answered, { exact: true })).toBeVisible();
       await expect(page.getByRole('region', { name: labels.chunks })).toBeVisible();
       await expectNoSeriousViolations(page);

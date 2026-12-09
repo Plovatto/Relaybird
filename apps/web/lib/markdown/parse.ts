@@ -21,7 +21,7 @@ const LINE_SPLIT = /\r?\n/;
 const UNORDERED_ITEM = /^ {0,3}[-*][ \t]+(\S.*)$/;
 const ORDERED_ITEM = /^ {0,3}(\d{1,9})[.)][ \t]+(\S.*)$/;
 
-function toSafeHref(raw: string): string | undefined {
+export function toSafeHref(raw: string): string | undefined {
   try {
     const url = new URL(raw);
     if (url.protocol !== 'https:' || url.username || url.password) return undefined;
