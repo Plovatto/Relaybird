@@ -31,3 +31,10 @@ export function useChangePassword() {
       unwrap(await apiClient.POST('/api/me/password', { body })),
   });
 }
+
+export function useRegenerateRecoveryCodes() {
+  return useMutation({
+    mutationFn: async (password: string) =>
+      unwrap(await apiClient.POST('/api/me/recovery-codes', { body: { password } })),
+  });
+}

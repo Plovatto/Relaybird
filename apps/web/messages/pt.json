@@ -516,6 +516,30 @@
       "mismatch": "As senhas não coincidem.",
       "submit": "Alterar senha",
       "saved": "Senha alterada. Suas outras sessões foram encerradas."
+    },
+    "sessions": {
+      "title": "Sessões",
+      "description": "Dispositivos com acesso à sua conta neste momento.",
+      "browserOnSystem": "{browser} no {system}",
+      "unknownDevice": "Dispositivo desconhecido",
+      "thisDevice": "Este dispositivo",
+      "ip": "IP {ip} (aproximado)",
+      "ipUnknown": "IP desconhecido",
+      "lastUsed": "Último uso em {date}",
+      "empty": "Nenhuma sessão ativa.",
+      "end": "Encerrar sessão",
+      "endNamed": "Encerrar sessão em {device}",
+      "endOthers": "Encerrar todas as outras sessões",
+      "confirmOneTitle": "Encerrar esta sessão?",
+      "confirmOneDescription": "{device} será desconectado e precisará entrar de novo.",
+      "confirmOthersTitle": "Encerrar todas as outras sessões?",
+      "confirmOthersDescription": "Todos os dispositivos, exceto este, serão desconectados e precisarão entrar de novo."
+    },
+    "recoveryCodes": {
+      "title": "Códigos de recuperação",
+      "description": "Gerar novos códigos invalida os anteriores. Informe sua senha para continuar.",
+      "password": "Senha",
+      "submit": "Gerar novos códigos"
     }
   }
 }
