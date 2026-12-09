@@ -301,6 +301,30 @@
     "emptyAgentDescription": "Documents added by owners and admins will appear here.",
     "noResultsTitle": "No documents found",
     "noResultsDescription": "No document title matches your search.",
+    "upload": {
+      "title": "Add documents",
+      "dropText": "Drag files here or",
+      "choose": "Choose files",
+      "dropActive": "Drop the files to upload them",
+      "hint": "PDF, Word, text and Markdown files.",
+      "queueLabel": "Uploads",
+      "waiting": "Waiting",
+      "uploading": "Uploading",
+      "queued": "Queued for processing",
+      "viewExisting": "View existing document",
+      "clearFinished": "Clear finished",
+      "planLimit": "Plan limit reached for {resource}: {used} of {limit} used.",
+      "resources": {
+        "documents": "documents",
+        "storageBytes": "storage",
+        "chunks": "chunks",
+        "faqEntries": "FAQ entries"
+      }
+    },
+    "announcements": {
+      "ready": "{title} is ready.",
+      "failed": "{title} failed to process."
+    },
     "usage": {
       "label": "Knowledge base usage",
       "documents": "Documents",
