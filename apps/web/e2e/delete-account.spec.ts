@@ -22,8 +22,8 @@ test('RF-AUTH-10 owner is told to delete the organization first', async ({ page,
   await dialog.getByRole('button', { name: 'Delete account' }).click();
 
   await expect(dialog).toBeHidden();
-  const notice = page.getByRole('alert');
-  await expect(notice).toContainText('You still own organizations');
+  const notice = page.getByRole('alert').filter({ hasText: 'You still own organizations' });
+  await expect(notice).toBeVisible();
   await expect(notice.getByRole('link', { name: 'Open settings of Acme' })).toBeVisible();
   await expect(page).toHaveURL(/\/en\/app\/account$/);
 });
