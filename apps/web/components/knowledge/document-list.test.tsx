@@ -1,7 +1,8 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { apiClient } from '@/lib/api/client';
-import type { DocumentSummary } from '@/lib/api/documents';
+import { type DocumentSummary, PENDING_POLL_INTERVAL_MS } from '@/lib/api/documents';
 import { apiData, apiFailure } from '@/test-utils/api-result';
+import { createFakeRealtime } from '@/test-utils/fake-realtime';
 import { buildMe, buildMembership } from '@/test-utils/me-fixture';
 import { renderInSession } from '@/test-utils/render-in-session';
 import { DocumentList } from './document-list';
@@ -54,9 +55,9 @@ function listCalls() {
   return get.mock.calls.filter(([path]) => path === '/api/orgs/{orgId}/documents');
 }
 
-function renderList() {
+function renderList(options?: Parameters<typeof renderInSession>[1]) {
   const organization = buildMembership('owner').organization;
-  return renderInSession(<DocumentList organization={organization} />);
+  return renderInSession(<DocumentList organization={organization} />, options);
 }
 
 describe('DocumentList', () => {
@@ -213,6 +214,44 @@ describe('DocumentList', () => {
     fireEvent.change(screen.getByLabelText('Search documents'), { target: { value: 'zzz' } });
 
     expect(await screen.findByText('No documents found')).toBeInTheDocument();
+  });
+
+  describe('polling pending documents', () => {
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    async function countPolls(
+      status: 'connected' | 'disconnected',
+      documentStatus: 'queued' | 'ready',
+    ) {
+      vi.useFakeTimers({ shouldAdvanceTime: true });
+      mockApi('owner', () =>
+        apiData({
+          items: [buildDocument('a', { status: documentStatus, progress: 0 })],
+          nextCursor: null,
+        }),
+      );
+      renderList({ realtime: createFakeRealtime(status).value });
+      await screen.findByText('Document a');
+      const before = listCalls().length;
+
+      await vi.advanceTimersByTimeAsync(PENDING_POLL_INTERVAL_MS * 2);
+
+      return listCalls().length - before;
+    }
+
+    it('RF-DOC-07 refetches the list while disconnected and a document is pending', async () => {
+      expect(await countPolls('disconnected', 'queued')).toBeGreaterThan(0);
+    });
+
+    it('RF-DOC-07 does not poll while the socket is connected', async () => {
+      expect(await countPolls('connected', 'queued')).toBe(0);
+    });
+
+    it('RF-DOC-07 does not poll while disconnected when every document is settled', async () => {
+      expect(await countPolls('disconnected', 'ready')).toBe(0);
+    });
   });
 
   it('RF-UI-03 shows a loading skeleton and then an error with retry', async () => {

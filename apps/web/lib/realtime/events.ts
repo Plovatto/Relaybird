@@ -6,11 +6,21 @@ export const ORG_JOIN_EVENT = 'org:join';
 
 export const DOCUMENT_STATUS_VALUES = ['queued', 'processing', 'ready', 'failed'] as const;
 
+export const DOCUMENT_ERROR_CODE_VALUES = [
+  'DOCUMENT_NO_TEXT',
+  'DOCUMENT_ENCRYPTED',
+  'DOCUMENT_TOO_LARGE',
+  'URL_BLOCKED',
+  'URL_UNREACHABLE',
+  'PLAN_LIMIT_REACHED',
+  'PROCESSING_FAILED',
+] as const;
+
 const documentStatusSchema = z.object({
   documentId: z.string().min(1),
   status: z.enum(DOCUMENT_STATUS_VALUES),
   progress: z.number().int().min(0).max(100),
-  errorCode: z.string().nullable(),
+  errorCode: z.enum(DOCUMENT_ERROR_CODE_VALUES).nullable(),
 });
 
 const memberRemovedSchema = z.object({ orgId: z.string().min(1) });

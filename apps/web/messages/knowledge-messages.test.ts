@@ -29,6 +29,8 @@ const errorCodes: Record<DocumentErrorCode, true> = {
   PROCESSING_FAILED: true,
 };
 
+const planResources = ['documents', 'storageBytes', 'chunks', 'faqEntries'];
+
 describe.each([
   ['en', en],
   ['pt', pt],
@@ -48,6 +50,12 @@ describe.each([
   it('RF-DOC-14 has a text for every document failure code', () => {
     for (const code of Object.keys(errorCodes)) {
       expect(messages.Knowledge.errors).toHaveProperty(code);
+    }
+  });
+
+  it('RF-DOC-01 has a text for every plan limit resource', () => {
+    for (const resource of planResources) {
+      expect(messages.Knowledge.upload.resources).toHaveProperty(resource);
     }
   });
 });

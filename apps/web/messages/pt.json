@@ -301,6 +301,30 @@
     "emptyAgentDescription": "Os documentos adicionados por donos e administradores aparecerão aqui.",
     "noResultsTitle": "Nenhum documento encontrado",
     "noResultsDescription": "Nenhum título de documento corresponde à sua busca.",
+    "upload": {
+      "title": "Adicionar documentos",
+      "dropText": "Arraste arquivos até aqui ou",
+      "choose": "Escolher arquivos",
+      "dropActive": "Solte os arquivos para enviá-los",
+      "hint": "Arquivos PDF, Word, texto e Markdown.",
+      "queueLabel": "Envios",
+      "waiting": "Aguardando",
+      "uploading": "Enviando",
+      "queued": "Na fila para processamento",
+      "viewExisting": "Ver documento existente",
+      "clearFinished": "Limpar concluídos",
+      "planLimit": "Limite do plano atingido para {resource}: {used} de {limit} em uso.",
+      "resources": {
+        "documents": "documentos",
+        "storageBytes": "armazenamento",
+        "chunks": "trechos",
+        "faqEntries": "perguntas frequentes"
+      }
+    },
+    "announcements": {
+      "ready": "{title} está pronto.",
+      "failed": "{title} falhou no processamento."
+    },
     "usage": {
       "label": "Uso da base de conhecimento",
       "documents": "Documentos",

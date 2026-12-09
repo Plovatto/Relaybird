@@ -35,6 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Knowledge base page at `/app/knowledge` with a document list (type, size, status with progress and translated failure code, chunk count, date and uploader), debounced title search, load more, a plan usage summary for documents, storage and chunks, and Documents and FAQ tabs (#47).
 - Document detail page at `/app/knowledge/[documentId]` with metadata, status, the extracted chunks with load more, a note when a failed document still has its previous version in use, and a not found state; owners and admins can rename the document and turn it on or off for the assistant with a switch (#48).
 - FAQ tab in the knowledge base where owners and admins add, edit and delete question and answer pairs with live character counters (300 and 3,000), a confirmation before deleting, plan limits shown by resource and a form pre-filled from the `question` query string; agents see the pairs without controls (#50).
+- Document upload on the knowledge base page for owners and admins: a drop target and a "Choose files" button, files uploaded one request at a time with a row per file, errors by code (unsupported type, too large, duplicate with a link to the existing document, plan limit with the resource, used and limit, rate limit), live status through `document:status` events that update the list and detail and announce ready and failed documents, and a 5 second refresh of pending documents while the socket is disconnected (#49).
 
 ### Fixed
 

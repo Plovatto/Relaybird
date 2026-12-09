@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useCallback } from 'react';
 import { ApiError } from './api-error';
 import { isKnownErrorCode, NETWORK_ERROR_CODE, UNKNOWN_ERROR_CODE } from './error-codes';
+import { readPlanLimit } from './plan-limit';
 
 const SECONDS_PER_MINUTE = 60;
 const RETRY_CODES = ['ACCOUNT_LOCKED', 'RATE_LIMITED'] as const;
@@ -16,25 +17,22 @@ function getRetryCode(error: ApiError): (typeof RETRY_CODES)[number] | undefined
   return RETRY_CODES.find((code) => code === error.code);
 }
 
-const PLAN_LIMIT_RESOURCES = ['documents', 'faqEntries'] as const;
+const PLAN_LIMIT_MESSAGE_KEYS = ['documents', 'faqEntries'] as const;
 
-type PlanLimitKey = 'PLAN_LIMIT_REACHED' | (typeof PLAN_LIMIT_RESOURCES)[number];
+type PlanLimitKey = 'PLAN_LIMIT_REACHED' | (typeof PLAN_LIMIT_MESSAGE_KEYS)[number];
 
 function getPlanLimit(
   error: ApiError,
 ): { key: PlanLimitKey; used: number; limit: number } | undefined {
-  const { used, limit, resource } = error.details;
-  if (
-    error.code !== 'PLAN_LIMIT_REACHED' ||
-    typeof used !== 'number' ||
-    typeof limit !== 'number'
-  ) {
+  const planLimit = readPlanLimit(error);
+  if (planLimit === undefined) {
     return undefined;
   }
+  const { resource, used, limit } = planLimit;
   if (resource === undefined) {
     return { key: 'PLAN_LIMIT_REACHED', used, limit };
   }
-  const key = PLAN_LIMIT_RESOURCES.find((known) => known === resource);
+  const key = PLAN_LIMIT_MESSAGE_KEYS.find((known) => known === resource);
   return key ? { key, used, limit } : undefined;
 }
 
