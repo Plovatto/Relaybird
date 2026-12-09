@@ -28,6 +28,8 @@
   "overrides": {
     "engine.io-client": {
       "ws": "^8.23.1"
-    }
+    },
+    "playwright": "1.66.0-alpha-2026-12-08",
+    "playwright-core": "1.66.0-alpha-2026-12-08"
   }
 }
