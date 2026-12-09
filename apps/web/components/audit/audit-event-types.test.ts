@@ -2,7 +2,7 @@ import en from '@/messages/en.json';
 import pt from '@/messages/pt.json';
 import { AUDIT_EVENT_LABEL_KEYS, AUDIT_EVENT_TYPES } from './audit-event-types';
 
-const PHASE_1_TYPES = [
+const EVENT_TYPES = [
   'auth.login',
   'auth.login_failed',
   'invite.created',
@@ -12,11 +12,14 @@ const PHASE_1_TYPES = [
   'member.removed',
   'member.left',
   'org.ownership_transferred',
+  'document.created',
+  'document.replaced',
+  'document.deleted',
 ];
 
 describe('audit event types', () => {
-  it('RF-ORG-11 covers every Phase 1 event type', () => {
-    expect([...AUDIT_EVENT_TYPES].sort()).toEqual([...PHASE_1_TYPES].sort());
+  it('RF-ORG-11 covers every audit event type', () => {
+    expect([...AUDIT_EVENT_TYPES].sort()).toEqual([...EVENT_TYPES].sort());
   });
 
   it.each(AUDIT_EVENT_TYPES)('RF-ORG-11 %s has a pt and an en label', (type) => {
