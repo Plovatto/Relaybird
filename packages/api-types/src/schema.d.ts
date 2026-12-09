@@ -2979,6 +2979,86 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/orgs/{orgId}/assistant/playground": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    orgId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["AssistantPlaygroundBody"];
+                };
+            };
+            responses: {
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AssistantPlaygroundResponse"];
+                    };
+                };
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -3319,6 +3399,51 @@ export interface components {
             similarityThreshold: number;
             handoffEnabled: boolean;
             extraInstructions: string;
+        };
+        AssistantPlaygroundBody: {
+            question: string;
+            locale: "pt" | "en";
+            history: {
+                role: "user" | "assistant";
+                content: string;
+            }[];
+        };
+        AssistantPlaygroundResponse: {
+            outcome: "answered" | "cached" | "no_match" | "fallback" | "quota_exceeded" | "ai_unavailable" | "handoff_requested";
+            answer: string;
+            handoff: boolean;
+            standaloneQuestion: string;
+            chunks: {
+                ordinal: number;
+                chunkId: string;
+                documentId: string;
+                documentTitle: string;
+                sourceUrl: string | null;
+                content: string;
+                score: number;
+                passedThreshold: boolean;
+            }[];
+            citations: {
+                ordinal: number;
+                chunkId: string;
+                documentId: string;
+                title: string;
+                sourceUrl: string | null;
+                snippet: string;
+                score: number;
+            }[];
+            threshold: number;
+            timings: {
+                rewriteMs: number;
+                searchMs: number;
+                generationMs: number;
+                totalMs: number;
+            };
+            model: string | null;
+            quota: {
+                used: number;
+                limit: number;
+            };
         };
     };
     responses: never;
