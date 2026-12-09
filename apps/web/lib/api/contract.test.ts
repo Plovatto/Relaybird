@@ -11,7 +11,7 @@ describe('api contract types', () => {
   });
 
   it('types the health response from the generated document', () => {
-    const body: HealthResponse = { status: 'ok', checks: { database: 'up' } };
+    const body: HealthResponse = { status: 'ok', checks: { database: 'up', storage: 'up' } };
 
     expect(body.checks.database).toBe('up');
   });

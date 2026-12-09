@@ -215,7 +215,10 @@
       "memberRoleChanged": "Member role changed",
       "memberRemoved": "Member removed",
       "memberLeft": "Member left",
-      "orgOwnershipTransferred": "Ownership transferred"
+      "orgOwnershipTransferred": "Ownership transferred",
+      "documentCreated": "Document added",
+      "documentReplaced": "Document file replaced",
+      "documentDeleted": "Document deleted"
     },
     "tableLabel": "Audit events",
     "unknownActor": "Deleted user",
@@ -249,6 +252,84 @@
     "removeConfirm": "Remove member",
     "emptyTitle": "No members yet",
     "emptyDescription": "Members of the organization will appear here."
+  },
+  "Knowledge": {
+    "title": "Knowledge base",
+    "tabs": "Knowledge base sections",
+    "tabDocuments": "Documents",
+    "tabFaq": "FAQ",
+    "faqPlaceholderTitle": "FAQ is coming soon",
+    "faqPlaceholderDescription": "Question and answer pairs will be managed here.",
+    "searchLabel": "Search documents",
+    "searchPlaceholder": "Search by title",
+    "caption": "Documents of the knowledge base",
+    "columns": {
+      "title": "Title",
+      "type": "Type",
+      "size": "Size",
+      "status": "Status",
+      "chunks": "Chunks",
+      "added": "Added",
+      "uploader": "Added by"
+    },
+    "exMember": "Ex-member",
+    "progress": "{progress}%",
+    "inactive": "Inactive",
+    "loadMore": "Load more",
+    "loadingMore": "Loading more",
+    "emptyTitle": "No documents yet",
+    "emptyWriterDescription": "Add documents so the assistant can answer from your content.",
+    "emptyAgentDescription": "Documents added by owners and admins will appear here.",
+    "noResultsTitle": "No documents found",
+    "noResultsDescription": "No document title matches your search.",
+    "usage": {
+      "label": "Knowledge base usage",
+      "documents": "Documents",
+      "storage": "Storage",
+      "chunks": "Chunks",
+      "value": "{used} of {limit}"
+    },
+    "statuses": {
+      "queued": "Queued",
+      "processing": "Processing",
+      "ready": "Ready",
+      "failed": "Failed"
+    },
+    "sourceTypes": {
+      "pdf": "PDF",
+      "docx": "Word",
+      "txt": "Text",
+      "md": "Markdown",
+      "url": "Web page",
+      "csv": "FAQ CSV",
+      "faq": "FAQ"
+    },
+    "errors": {
+      "DOCUMENT_NO_TEXT": "No readable text was found in this document.",
+      "DOCUMENT_ENCRYPTED": "This document is password protected.",
+      "DOCUMENT_TOO_LARGE": "This document is too large to process.",
+      "URL_BLOCKED": "This address cannot be imported.",
+      "URL_UNREACHABLE": "The page could not be reached.",
+      "PLAN_LIMIT_REACHED": "The plan limit was reached while processing.",
+      "PROCESSING_FAILED": "Processing failed. Try again later."
+    }
+  },
+  "DocumentDetail": {
+    "back": "Back to the knowledge base",
+    "notFoundTitle": "Document not found",
+    "notFoundDescription": "This document does not exist or was removed.",
+    "detailsLabel": "Document details",
+    "source": "Source",
+    "version": "Version",
+    "previousVersionNote": "The previous version of this document is still in use by the assistant.",
+    "renameLabel": "Title",
+    "renameSave": "Save title",
+    "activeLabel": "Use in answers",
+    "activeDescription": "When off, the assistant stops using this document. Its content is kept.",
+    "chunksTitle": "Extracted content",
+    "chunksEmpty": "No content was extracted yet.",
+    "chunkPosition": "Chunk {position}",
+    "chunkTokens": "{count} tokens"
   },
   "PlanLimit": {
     "PLAN_LIMIT_REACHED": "Plan limit reached: {used} of {limit} seats are used by members and pending invitations."

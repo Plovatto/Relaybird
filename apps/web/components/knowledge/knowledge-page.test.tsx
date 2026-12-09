@@ -1,0 +1,114 @@
+import { fireEvent, screen } from '@testing-library/react';
+import { apiClient } from '@/lib/api/client';
+import { apiData } from '@/test-utils/api-result';
+import { buildMe, buildMembership } from '@/test-utils/me-fixture';
+import { renderInSession } from '@/test-utils/render-in-session';
+import { KnowledgePage } from './knowledge-page';
+
+vi.mock('@/lib/api/client', () => ({
+  apiClient: { GET: vi.fn() },
+}));
+
+const navigation = vi.hoisted(() => ({
+  tab: null as string | null,
+  replace: vi.fn(),
+}));
+
+vi.mock('@/i18n/navigation', async () => {
+  const { navigationMock } = await import('@/test-utils/navigation-mock');
+  return {
+    ...navigationMock,
+    usePathname: () => '/app/knowledge',
+    useRouter: () => ({ push: vi.fn(), replace: navigation.replace }),
+  };
+});
+
+vi.mock('next/navigation', () => ({
+  useSearchParams: () => new URLSearchParams(navigation.tab ? { tab: navigation.tab } : {}),
+}));
+
+const get = vi.mocked(apiClient.GET) as unknown as ReturnType<typeof vi.fn>;
+
+const usage = {
+  documents: { used: 3, limit: 10 },
+  storageBytes: { used: 5 * 1024 * 1024, limit: 20 * 1024 * 1024 },
+  chunks: { used: 1200, limit: 5000 },
+};
+
+function mockApi(role: 'owner' | 'agent') {
+  get.mockImplementation(async (path: string) => {
+    if (path === '/api/me') {
+      return apiData(buildMe([buildMembership(role)]));
+    }
+    if (path === '/api/orgs/{orgId}/documents/usage') {
+      return apiData(usage);
+    }
+    return apiData({ items: [], nextCursor: null });
+  });
+}
+
+describe('KnowledgePage', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    get.mockReset();
+    navigation.tab = null;
+    navigation.replace.mockReset();
+  });
+
+  it('RF-DOC-13 shows the usage bars with used and limit values', async () => {
+    mockApi('owner');
+    renderInSession(<KnowledgePage />);
+
+    const region = await screen.findByRole('region', { name: 'Knowledge base usage' });
+
+    expect(region).toHaveTextContent('3 of 10');
+    expect(region).toHaveTextContent('5 MB of 20 MB');
+    expect(region).toHaveTextContent('1,200 of 5,000');
+    expect(screen.getByLabelText('Storage', { selector: 'progress' })).toHaveAttribute(
+      'value',
+      String(5 * 1024 * 1024),
+    );
+  });
+
+  it('RF-UI-02 opens on the documents tab and the agent sees the explanation', async () => {
+    mockApi('agent');
+    renderInSession(<KnowledgePage />);
+
+    expect(await screen.findByRole('tab', { name: 'Documents' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    expect(
+      await screen.findByText('Documents added by owners and admins will appear here.'),
+    ).toBeInTheDocument();
+  });
+
+  it('RF-UI-03 the FAQ tab is chosen by the query string and shows its placeholder', async () => {
+    mockApi('owner');
+    navigation.tab = 'faq';
+    renderInSession(<KnowledgePage />);
+
+    expect(await screen.findByRole('tab', { name: 'FAQ' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    expect(screen.getByText('FAQ is coming soon')).toBeInTheDocument();
+    expect(screen.getByRole('tabpanel')).toBeInTheDocument();
+  });
+
+  it('RF-UI-03 clicking a tab and pressing the arrow keys update the tab in the URL', async () => {
+    mockApi('owner');
+    renderInSession(<KnowledgePage />);
+
+    fireEvent.click(await screen.findByRole('tab', { name: 'FAQ' }));
+    expect(navigation.replace).toHaveBeenLastCalledWith('/app/knowledge?tab=faq');
+
+    navigation.replace.mockClear();
+    fireEvent.keyDown(screen.getByRole('tab', { name: 'Documents' }), { key: 'ArrowRight' });
+    expect(navigation.replace).toHaveBeenLastCalledWith('/app/knowledge?tab=faq');
+
+    navigation.replace.mockClear();
+    fireEvent.keyDown(screen.getByRole('tab', { name: 'Documents' }), { key: 'ArrowLeft' });
+    expect(navigation.replace).toHaveBeenLastCalledWith('/app/knowledge?tab=faq');
+  });
+});

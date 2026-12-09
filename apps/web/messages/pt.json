@@ -215,7 +215,10 @@
       "memberRoleChanged": "Papel do membro alterado",
       "memberRemoved": "Membro removido",
       "memberLeft": "Membro saiu",
-      "orgOwnershipTransferred": "Propriedade transferida"
+      "orgOwnershipTransferred": "Propriedade transferida",
+      "documentCreated": "Documento adicionado",
+      "documentReplaced": "Arquivo do documento substituído",
+      "documentDeleted": "Documento excluído"
     },
     "tableLabel": "Eventos de auditoria",
     "unknownActor": "Usuário excluído",
@@ -249,6 +252,84 @@
     "removeConfirm": "Remover membro",
     "emptyTitle": "Nenhum membro ainda",
     "emptyDescription": "Os membros da organização aparecerão aqui."
+  },
+  "Knowledge": {
+    "title": "Base de conhecimento",
+    "tabs": "Seções da base de conhecimento",
+    "tabDocuments": "Documentos",
+    "tabFaq": "Perguntas frequentes",
+    "faqPlaceholderTitle": "Perguntas frequentes em breve",
+    "faqPlaceholderDescription": "Os pares de pergunta e resposta serão gerenciados aqui.",
+    "searchLabel": "Buscar documentos",
+    "searchPlaceholder": "Buscar pelo título",
+    "caption": "Documentos da base de conhecimento",
+    "columns": {
+      "title": "Título",
+      "type": "Tipo",
+      "size": "Tamanho",
+      "status": "Situação",
+      "chunks": "Trechos",
+      "added": "Adicionado em",
+      "uploader": "Adicionado por"
+    },
+    "exMember": "Ex-membro",
+    "progress": "{progress}%",
+    "inactive": "Inativo",
+    "loadMore": "Carregar mais",
+    "loadingMore": "Carregando mais",
+    "emptyTitle": "Nenhum documento ainda",
+    "emptyWriterDescription": "Adicione documentos para o assistente responder com base no seu conteúdo.",
+    "emptyAgentDescription": "Os documentos adicionados por donos e administradores aparecerão aqui.",
+    "noResultsTitle": "Nenhum documento encontrado",
+    "noResultsDescription": "Nenhum título de documento corresponde à sua busca.",
+    "usage": {
+      "label": "Uso da base de conhecimento",
+      "documents": "Documentos",
+      "storage": "Armazenamento",
+      "chunks": "Trechos",
+      "value": "{used} de {limit}"
+    },
+    "statuses": {
+      "queued": "Na fila",
+      "processing": "Processando",
+      "ready": "Pronto",
+      "failed": "Falhou"
+    },
+    "sourceTypes": {
+      "pdf": "PDF",
+      "docx": "Word",
+      "txt": "Texto",
+      "md": "Markdown",
+      "url": "Página web",
+      "csv": "CSV de perguntas",
+      "faq": "Perguntas frequentes"
+    },
+    "errors": {
+      "DOCUMENT_NO_TEXT": "Não encontramos texto legível neste documento.",
+      "DOCUMENT_ENCRYPTED": "Este documento é protegido por senha.",
+      "DOCUMENT_TOO_LARGE": "Este documento é grande demais para ser processado.",
+      "URL_BLOCKED": "Este endereço não pode ser importado.",
+      "URL_UNREACHABLE": "Não foi possível acessar a página.",
+      "PLAN_LIMIT_REACHED": "O limite do plano foi atingido durante o processamento.",
+      "PROCESSING_FAILED": "O processamento falhou. Tente novamente mais tarde."
+    }
+  },
+  "DocumentDetail": {
+    "back": "Voltar para a base de conhecimento",
+    "notFoundTitle": "Documento não encontrado",
+    "notFoundDescription": "Este documento não existe ou foi removido.",
+    "detailsLabel": "Detalhes do documento",
+    "source": "Origem",
+    "version": "Versão",
+    "previousVersionNote": "A versão anterior deste documento continua em uso pelo assistente.",
+    "renameLabel": "Título",
+    "renameSave": "Salvar título",
+    "activeLabel": "Usar nas respostas",
+    "activeDescription": "Quando desligado, o assistente deixa de usar este documento. O conteúdo é mantido.",
+    "chunksTitle": "Conteúdo extraído",
+    "chunksEmpty": "Nenhum conteúdo foi extraído ainda.",
+    "chunkPosition": "Trecho {position}",
+    "chunkTokens": "{count} tokens"
   },
   "PlanLimit": {
     "PLAN_LIMIT_REACHED": "Limite do plano atingido: {used} de {limit} vagas estão ocupadas por membros e convites pendentes."
