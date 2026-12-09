@@ -260,6 +260,16 @@
     "tabFaq": "Perguntas frequentes",
     "faq": {
       "listLabel": "Perguntas frequentes",
+      "add": "Adicionar pergunta",
+      "edit": "Editar",
+      "editLabel": "Editar pergunta: {question}",
+      "createFormLabel": "Adicionar pergunta frequente",
+      "editFormLabel": "Editar pergunta frequente",
+      "question": "Pergunta",
+      "answer": "Resposta",
+      "counter": "{count} de {max} caracteres",
+      "save": "Salvar",
+      "cancel": "Cancelar",
       "emptyTitle": "Nenhuma pergunta frequente ainda",
       "emptyWriterDescription": "Adicione perguntas comuns com as respostas para o assistente responder sempre do mesmo jeito.",
       "emptyAgentDescription": "As perguntas frequentes adicionadas por donos e administradores aparecerão aqui."

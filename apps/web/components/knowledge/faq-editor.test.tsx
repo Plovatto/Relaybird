@@ -10,7 +10,16 @@ vi.mock('@/lib/api/client', () => ({
   apiClient: { GET: vi.fn(), POST: vi.fn(), PATCH: vi.fn(), DELETE: vi.fn() },
 }));
 
+const navigation = vi.hoisted(() => ({ question: null as string | null }));
+
+vi.mock('next/navigation', () => ({
+  useSearchParams: () =>
+    new URLSearchParams(navigation.question === null ? {} : { question: navigation.question }),
+}));
+
 const get = vi.mocked(apiClient.GET) as unknown as ReturnType<typeof vi.fn>;
+const post = vi.mocked(apiClient.POST) as unknown as ReturnType<typeof vi.fn>;
+const patch = vi.mocked(apiClient.PATCH) as unknown as ReturnType<typeof vi.fn>;
 
 function buildEntry(id: string, overrides: Partial<FaqEntry> = {}): FaqEntry {
   return {
@@ -46,11 +55,16 @@ function renderEditor() {
   return renderInSession(<FaqEditor organization={buildMembership('owner').organization} />);
 }
 
+function resetMocks() {
+  localStorage.clear();
+  get.mockReset();
+  post.mockReset();
+  patch.mockReset();
+  navigation.question = null;
+}
+
 describe('FaqEditor list', () => {
-  beforeEach(() => {
-    localStorage.clear();
-    get.mockReset();
-  });
+  beforeEach(resetMocks);
 
   it('RF-DOC-04 lists the pairs in the order the API returns them', async () => {
     mockApi('owner', () =>
@@ -121,5 +135,208 @@ describe('FaqEditor list', () => {
 
     expect(await screen.findByText('Question a')).toBeInTheDocument();
     await waitFor(() => expect(listCalls()).toHaveLength(2));
+  });
+});
+
+const QUESTION_LIMIT = 300;
+const ANSWER_LIMIT = 3000;
+
+function typeInto(label: string, value: string) {
+  fireEvent.change(screen.getByLabelText(label), { target: { value } });
+}
+
+async function openCreateForm() {
+  fireEvent.click(await screen.findByRole('button', { name: 'Add question' }));
+  return screen.getByRole('form', { name: 'Add FAQ pair' });
+}
+
+describe('FaqEditor form', () => {
+  beforeEach(resetMocks);
+
+  it('RF-DOC-04 the counters follow what is typed against the API limits', async () => {
+    mockApi('owner', () => apiData({ items: [], nextCursor: null }));
+    renderEditor();
+    await openCreateForm();
+
+    expect(screen.getByText('0 of 300 characters')).toBeInTheDocument();
+    expect(screen.getByText('0 of 3,000 characters')).toBeInTheDocument();
+
+    typeInto('Question', '  Where is my order?  ');
+    typeInto('Answer', 'Check the tracking link.');
+
+    expect(screen.getByText('18 of 300 characters')).toBeInTheDocument();
+    expect(screen.getByText('24 of 3,000 characters')).toBeInTheDocument();
+  });
+
+  it('RF-DOC-04 refuses a question over 300 and an answer over 3000 characters', async () => {
+    mockApi('owner', () => apiData({ items: [], nextCursor: null }));
+    renderEditor();
+    const form = await openCreateForm();
+
+    typeInto('Question', 'q'.repeat(QUESTION_LIMIT + 1));
+    typeInto('Answer', 'a'.repeat(ANSWER_LIMIT + 1));
+    fireEvent.click(within(form).getByRole('button', { name: 'Save' }));
+
+    expect(await within(form).findByText('Use at most 300 characters.')).toBeInTheDocument();
+    expect(within(form).getByText('Use at most 3000 characters.')).toBeInTheDocument();
+    expect(post).not.toHaveBeenCalled();
+  });
+
+  it('RF-DOC-04 requires both fields', async () => {
+    mockApi('owner', () => apiData({ items: [], nextCursor: null }));
+    renderEditor();
+    const form = await openCreateForm();
+
+    fireEvent.click(within(form).getByRole('button', { name: 'Save' }));
+
+    expect(await within(form).findAllByText('This field is required.')).toHaveLength(2);
+    expect(post).not.toHaveBeenCalled();
+  });
+
+  it('RF-DOC-04 sends a pair at the exact limits and closes the form', async () => {
+    mockApi('owner', () => apiData({ items: [], nextCursor: null }));
+    post.mockResolvedValue(apiData(buildEntry('new'), 201));
+    renderEditor();
+    const form = await openCreateForm();
+
+    typeInto('Question', 'q'.repeat(QUESTION_LIMIT));
+    typeInto('Answer', 'a'.repeat(ANSWER_LIMIT));
+    fireEvent.click(within(form).getByRole('button', { name: 'Save' }));
+
+    await waitFor(() => expect(screen.queryByRole('form')).not.toBeInTheDocument());
+    expect(post).toHaveBeenCalledWith('/api/orgs/{orgId}/faq', {
+      params: { path: { orgId: 'org-1' } },
+      body: { question: 'q'.repeat(QUESTION_LIMIT), answer: 'a'.repeat(ANSWER_LIMIT) },
+    });
+    expect(screen.getByRole('button', { name: 'Add question' })).toHaveFocus();
+  });
+
+  it('RF-DOC-04 shows the new pair after saving', async () => {
+    let created = false;
+    mockApi('owner', () =>
+      apiData({ items: created ? [buildEntry('new')] : [], nextCursor: null }),
+    );
+    post.mockImplementation(async () => {
+      created = true;
+      return apiData(buildEntry('new'), 201);
+    });
+    renderEditor();
+    await openCreateForm();
+
+    typeInto('Question', 'Question new');
+    typeInto('Answer', 'Answer new');
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+    expect(await screen.findByRole('list', { name: 'FAQ pairs' })).toHaveTextContent(
+      'Question new',
+    );
+  });
+
+  it('RN-07 shows the FAQ pair limit by code when the plan is full', async () => {
+    mockApi('owner', () => apiData({ items: [], nextCursor: null }));
+    post.mockResolvedValue(
+      apiFailure(422, 'PLAN_LIMIT_REACHED', { resource: 'faqEntries', limit: 1000, used: 1000 }),
+    );
+    renderEditor();
+    await openCreateForm();
+
+    typeInto('Question', 'One more?');
+    typeInto('Answer', 'Yes.');
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Plan limit reached: 1000 of 1000 FAQ pairs are in use.',
+    );
+    expect(screen.getByRole('form', { name: 'Add FAQ pair' })).toBeInTheDocument();
+  });
+
+  it('RN-07 shows the document limit by code when the first pair cannot create the document', async () => {
+    mockApi('owner', () => apiData({ items: [], nextCursor: null }));
+    post.mockResolvedValue(
+      apiFailure(422, 'PLAN_LIMIT_REACHED', { resource: 'documents', limit: 5, used: 5 }),
+    );
+    renderEditor();
+    await openCreateForm();
+
+    typeInto('Question', 'First?');
+    typeInto('Answer', 'Yes.');
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('5 of 5 documents are in use');
+  });
+
+  it('RF-DOC-04 cancel closes the form without calling the API', async () => {
+    mockApi('owner', () => apiData({ items: [], nextCursor: null }));
+    renderEditor();
+    const form = await openCreateForm();
+
+    fireEvent.click(within(form).getByRole('button', { name: 'Cancel' }));
+
+    expect(screen.queryByRole('form')).not.toBeInTheDocument();
+    expect(post).not.toHaveBeenCalled();
+  });
+
+  it('RF-DOC-04 the question in the query string opens the form pre-filled', async () => {
+    navigation.question = 'Do you ship abroad?';
+    mockApi('owner', () => apiData({ items: [buildEntry('a')], nextCursor: null }));
+    renderEditor();
+
+    const form = await screen.findByRole('form', { name: 'Add FAQ pair' });
+
+    expect(within(form).getByLabelText('Question')).toHaveValue('Do you ship abroad?');
+    expect(within(form).getByLabelText('Question')).toHaveFocus();
+    expect(within(form).getByLabelText('Answer')).toHaveValue('');
+    expect(screen.getByText('19 of 300 characters')).toBeInTheDocument();
+  });
+
+  it('RF-UI-02 an agent does not get the form from the query string', async () => {
+    navigation.question = 'Do you ship abroad?';
+    mockApi('agent', () => apiData({ items: [buildEntry('a')], nextCursor: null }));
+    renderEditor();
+
+    expect(await screen.findByText('Question a')).toBeInTheDocument();
+    expect(screen.queryByRole('form')).not.toBeInTheDocument();
+  });
+
+  it('RF-UI-02 an agent sees the pairs without controls', async () => {
+    mockApi('agent', () => apiData({ items: [buildEntry('a')], nextCursor: null }));
+    renderEditor();
+
+    expect(await screen.findByText('Question a')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Add question' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Edit/ })).not.toBeInTheDocument();
+  });
+
+  it('RF-DOC-04 editing sends only the changed field and updates the list', async () => {
+    mockApi('owner', () => apiData({ items: [buildEntry('a')], nextCursor: null }));
+    patch.mockResolvedValue(apiData(buildEntry('a', { answer: 'Updated answer' })));
+    renderEditor();
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Edit question: Question a' }));
+    const form = screen.getByRole('form', { name: 'Edit FAQ pair' });
+    expect(within(form).getByLabelText('Question')).toHaveValue('Question a');
+    expect(within(form).getByLabelText('Answer')).toHaveValue('Answer a');
+    typeInto('Answer', 'Updated answer');
+    fireEvent.click(within(form).getByRole('button', { name: 'Save' }));
+
+    expect(await screen.findByText('Updated answer')).toBeInTheDocument();
+    expect(patch).toHaveBeenCalledWith('/api/orgs/{orgId}/faq/{id}', {
+      params: { path: { orgId: 'org-1', id: 'a' } },
+      body: { answer: 'Updated answer' },
+    });
+    expect(screen.queryByRole('form')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Edit question: Question a' })).toHaveFocus();
+    expect(listCalls()).toHaveLength(1);
+  });
+
+  it('RF-DOC-04 saving without changes closes the form without a request', async () => {
+    mockApi('owner', () => apiData({ items: [buildEntry('a')], nextCursor: null }));
+    renderEditor();
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Edit question: Question a' }));
+    fireEvent.click(within(screen.getByRole('form')).getByRole('button', { name: 'Save' }));
+
+    await waitFor(() => expect(screen.queryByRole('form')).not.toBeInTheDocument());
+    expect(patch).not.toHaveBeenCalled();
   });
 });

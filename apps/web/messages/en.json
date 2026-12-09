@@ -260,6 +260,16 @@
     "tabFaq": "FAQ",
     "faq": {
       "listLabel": "FAQ pairs",
+      "add": "Add question",
+      "edit": "Edit",
+      "editLabel": "Edit question: {question}",
+      "createFormLabel": "Add FAQ pair",
+      "editFormLabel": "Edit FAQ pair",
+      "question": "Question",
+      "answer": "Answer",
+      "counter": "{count} of {max} characters",
+      "save": "Save",
+      "cancel": "Cancel",
       "emptyTitle": "No FAQ pairs yet",
       "emptyWriterDescription": "Add common questions with their answers so the assistant replies consistently.",
       "emptyAgentDescription": "FAQ pairs added by owners and admins will appear here."
