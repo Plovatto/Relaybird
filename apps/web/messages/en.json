@@ -314,6 +314,23 @@
       "PROCESSING_FAILED": "Processing failed. Try again later."
     }
   },
+  "DocumentDetail": {
+    "back": "Back to the knowledge base",
+    "notFoundTitle": "Document not found",
+    "notFoundDescription": "This document does not exist or was removed.",
+    "detailsLabel": "Document details",
+    "source": "Source",
+    "version": "Version",
+    "previousVersionNote": "The previous version of this document is still in use by the assistant.",
+    "renameLabel": "Title",
+    "renameSave": "Save title",
+    "activeLabel": "Use in answers",
+    "activeDescription": "When off, the assistant stops using this document. Its content is kept.",
+    "chunksTitle": "Extracted content",
+    "chunksEmpty": "No content was extracted yet.",
+    "chunkPosition": "Chunk {position}",
+    "chunkTokens": "{count} tokens"
+  },
   "PlanLimit": {
     "PLAN_LIMIT_REACHED": "Plan limit reached: {used} of {limit} seats are used by members and pending invitations."
   },
