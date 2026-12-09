@@ -1031,7 +1031,7 @@ export interface paths {
                 query?: {
                     limit?: number;
                     cursor?: string;
-                    type?: "auth.login" | "auth.login_failed" | "invite.created" | "invite.revoked" | "invite.accepted" | "member.role_changed" | "member.removed" | "member.left" | "org.ownership_transferred" | "document.created" | "document.replaced" | "document.deleted" | "assistant.updated";
+                    type?: "auth.login" | "auth.login_failed" | "invite.created" | "invite.revoked" | "invite.accepted" | "member.role_changed" | "member.removed" | "member.left" | "org.ownership_transferred" | "document.created" | "document.replaced" | "document.deleted" | "assistant.updated" | "widget.updated" | "widget.key_rotated";
                     from?: string;
                     to?: string;
                 };
@@ -3207,7 +3207,7 @@ export interface components {
         AuditListResponse: {
             items: {
                 id: string;
-                type: "auth.login" | "auth.login_failed" | "invite.created" | "invite.revoked" | "invite.accepted" | "member.role_changed" | "member.removed" | "member.left" | "org.ownership_transferred" | "document.created" | "document.replaced" | "document.deleted" | "assistant.updated";
+                type: "auth.login" | "auth.login_failed" | "invite.created" | "invite.revoked" | "invite.accepted" | "member.role_changed" | "member.removed" | "member.left" | "org.ownership_transferred" | "document.created" | "document.replaced" | "document.deleted" | "assistant.updated" | "widget.updated" | "widget.key_rotated";
                 actor: {
                     id: string;
                     name: string;
@@ -3293,6 +3293,7 @@ export interface components {
             progress: number;
             errorCode: "DOCUMENT_NO_TEXT" | "DOCUMENT_ENCRYPTED" | "DOCUMENT_TOO_LARGE" | "URL_BLOCKED" | "URL_UNREACHABLE" | "PLAN_LIMIT_REACHED" | "PROCESSING_FAILED" | null;
             chunkCount: number;
+            citationCount: number;
             isActive: boolean;
             version: number;
             createdAt: string;
@@ -3312,6 +3313,7 @@ export interface components {
                 progress: number;
                 errorCode: "DOCUMENT_NO_TEXT" | "DOCUMENT_ENCRYPTED" | "DOCUMENT_TOO_LARGE" | "URL_BLOCKED" | "URL_UNREACHABLE" | "PLAN_LIMIT_REACHED" | "PROCESSING_FAILED" | null;
                 chunkCount: number;
+                citationCount: number;
                 isActive: boolean;
                 version: number;
                 createdAt: string;
