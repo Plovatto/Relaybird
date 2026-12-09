@@ -14,5 +14,6 @@ export default defineConfig([
     'playwright-report/**',
     'blob-report/**',
     'next-env.d.ts',
+    'public/widget.js',
   ]),
 ]);
