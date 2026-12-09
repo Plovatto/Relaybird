@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Safe Markdown renderer for assistant answers: a linear-time parser and a `SafeMarkdown` component that render paragraphs, line breaks, bold, italic, ordered and unordered lists, `https` links (new tab, `noopener noreferrer nofollow`) and `[n]` citation markers through a callback, while raw HTML, `javascript:` and `http:` links and any other syntax stay plain text (#69).
+
 ## [0.2.0] - 2026-12-09
 
 ### Added
