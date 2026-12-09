@@ -11,6 +11,7 @@ import { Link } from '@/i18n/navigation';
 import { type DocumentSummary, useDocuments } from '@/lib/api/documents';
 import { useApiErrorMessage } from '@/lib/api/use-api-error-message';
 import { useDebouncedValue } from '@/lib/use-debounced-value';
+import { DocumentActions } from './document-actions';
 import { DocumentStatusBadge } from './document-status-badge';
 import { DocumentUpload } from './document-upload';
 import { LoadMoreButton } from './load-more-button';
@@ -29,6 +30,7 @@ function DocumentsTable({ organization, documents }: DocumentsTableProps) {
   const t = useTranslations('Knowledge');
   const format = useFormatter();
   const formatBytes = useFormatBytes();
+  const canWrite = useCan('documents:write');
 
   return (
     <div className="border-border overflow-x-auto rounded-xl border">
@@ -57,6 +59,11 @@ function DocumentsTable({ organization, documents }: DocumentsTableProps) {
             <th scope="col" className={cellClassName}>
               {t('columns.uploader')}
             </th>
+            {canWrite ? (
+              <th scope="col" className={cellClassName}>
+                <span className="sr-only">{t('actions.column')}</span>
+              </th>
+            ) : null}
           </tr>
         </thead>
         <tbody>
@@ -92,6 +99,11 @@ function DocumentsTable({ organization, documents }: DocumentsTableProps) {
                 })}
               </td>
               <td className={cellClassName}>{document.createdBy?.name ?? t('exMember')}</td>
+              {canWrite ? (
+                <td className={cellClassName}>
+                  <DocumentActions orgId={organization.id} document={document} />
+                </td>
+              ) : null}
             </tr>
           ))}
         </tbody>

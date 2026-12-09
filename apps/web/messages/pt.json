@@ -321,6 +321,12 @@
         "faqEntries": "perguntas frequentes"
       }
     },
+    "actions": {
+      "column": "Ações",
+      "menu": "Ações para {title}",
+      "reprocess": "Reprocessar",
+      "refresh": "Atualizar"
+    },
     "announcements": {
       "ready": "{title} está pronto.",
       "failed": "{title} falhou no processamento."

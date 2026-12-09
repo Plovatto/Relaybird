@@ -12,6 +12,7 @@ import { Link } from '@/i18n/navigation';
 import { ApiError } from '@/lib/api/api-error';
 import { type DocumentDetail, useDocument } from '@/lib/api/documents';
 import { useApiErrorMessage } from '@/lib/api/use-api-error-message';
+import { DocumentActions } from './document-actions';
 import { DocumentActiveSwitch } from './document-active-switch';
 import { DocumentChunks } from './document-chunks';
 import { DocumentRenameForm } from './document-rename-form';
@@ -106,6 +107,11 @@ function DocumentDetailContent({ organization, document }: DocumentDetailContent
             {t('inactive')}
           </span>
         )}
+        {canWrite ? (
+          <div className="ml-auto">
+            <DocumentActions orgId={organization.id} document={document} />
+          </div>
+        ) : null}
       </div>
       <Metadata organization={organization} document={document} />
       {showPreviousVersionNote ? (

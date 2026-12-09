@@ -321,6 +321,12 @@
         "faqEntries": "FAQ entries"
       }
     },
+    "actions": {
+      "column": "Actions",
+      "menu": "Actions for {title}",
+      "reprocess": "Reprocess",
+      "refresh": "Refresh"
+    },
     "announcements": {
       "ready": "{title} is ready.",
       "failed": "{title} failed to process."

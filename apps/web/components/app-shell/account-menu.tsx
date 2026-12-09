@@ -8,12 +8,10 @@ import { Link, useRouter } from '@/i18n/navigation';
 import { apiClient } from '@/lib/api/client';
 import { unwrapEmpty } from '@/lib/api/unwrap';
 import { useApiErrorMessage } from '@/lib/api/use-api-error-message';
+import { menuItemClassName } from './menu-item-class-name';
 import { usePopupMenu } from './use-popup-menu';
 
 const ITEM_SELECTOR = '[role="menuitem"]';
-
-const itemClass =
-  'hover:bg-muted focus-visible:bg-muted flex min-h-11 w-full items-center rounded-md px-3 text-left text-sm focus-visible:outline-none';
 
 export function AccountMenu() {
   const t = useTranslations('AppShell');
@@ -73,7 +71,7 @@ export function AccountMenu() {
             role="menuitem"
             tabIndex={-1}
             onClick={() => close(false)}
-            className={itemClass}
+            className={menuItemClassName}
           >
             {t('accountLink')}
           </Link>
@@ -83,7 +81,7 @@ export function AccountMenu() {
             tabIndex={-1}
             disabled={logout.isPending}
             onClick={() => logout.mutate()}
-            className={itemClass}
+            className={menuItemClassName}
           >
             {t('logout')}
           </button>
