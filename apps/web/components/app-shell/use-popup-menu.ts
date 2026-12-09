@@ -2,13 +2,16 @@ import { type KeyboardEvent, useCallback, useEffect, useId, useRef, useState } f
 
 const SELECTED_SELECTOR = '[aria-selected="true"]';
 
-export function usePopupMenu(itemSelector: string) {
+export function usePopupMenu<
+  TRoot extends HTMLElement = HTMLDivElement,
+  TMenu extends HTMLElement = HTMLDivElement,
+>(itemSelector: string) {
   const menuId = useId();
   const [open, setOpen] = useState(false);
   const [focusLast, setFocusLast] = useState(false);
-  const rootRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<TRoot>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const menuRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<TMenu>(null);
 
   const getItems = useCallback(
     () => Array.from(menuRef.current?.querySelectorAll<HTMLElement>(itemSelector) ?? []),
@@ -52,7 +55,7 @@ export function usePopupMenu(itemSelector: string) {
     }
   };
 
-  const onMenuKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+  const onMenuKeyDown = (event: KeyboardEvent<TMenu>) => {
     const items = getItems();
     const index = items.findIndex((item) => item === document.activeElement);
     const move = (target: number) => {
