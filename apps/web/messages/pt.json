@@ -258,8 +258,12 @@
     "tabs": "Seções da base de conhecimento",
     "tabDocuments": "Documentos",
     "tabFaq": "Perguntas frequentes",
-    "faqPlaceholderTitle": "Perguntas frequentes em breve",
-    "faqPlaceholderDescription": "Os pares de pergunta e resposta serão gerenciados aqui.",
+    "faq": {
+      "listLabel": "Perguntas frequentes",
+      "emptyTitle": "Nenhuma pergunta frequente ainda",
+      "emptyWriterDescription": "Adicione perguntas comuns com as respostas para o assistente responder sempre do mesmo jeito.",
+      "emptyAgentDescription": "As perguntas frequentes adicionadas por donos e administradores aparecerão aqui."
+    },
     "searchLabel": "Buscar documentos",
     "searchPlaceholder": "Buscar pelo título",
     "caption": "Documentos da base de conhecimento",

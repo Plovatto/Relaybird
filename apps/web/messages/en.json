@@ -258,8 +258,12 @@
     "tabs": "Knowledge base sections",
     "tabDocuments": "Documents",
     "tabFaq": "FAQ",
-    "faqPlaceholderTitle": "FAQ is coming soon",
-    "faqPlaceholderDescription": "Question and answer pairs will be managed here.",
+    "faq": {
+      "listLabel": "FAQ pairs",
+      "emptyTitle": "No FAQ pairs yet",
+      "emptyWriterDescription": "Add common questions with their answers so the assistant replies consistently.",
+      "emptyAgentDescription": "FAQ pairs added by owners and admins will appear here."
+    },
     "searchLabel": "Search documents",
     "searchPlaceholder": "Search by title",
     "caption": "Documents of the knowledge base",

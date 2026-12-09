@@ -83,7 +83,7 @@ describe('KnowledgePage', () => {
     ).toBeInTheDocument();
   });
 
-  it('RF-UI-03 the FAQ tab is chosen by the query string and shows its placeholder', async () => {
+  it('RF-UI-03 the FAQ tab is chosen by the query string and shows its list', async () => {
     mockApi('owner');
     navigation.tab = 'faq';
     renderInSession(<KnowledgePage />);
@@ -92,7 +92,7 @@ describe('KnowledgePage', () => {
       'aria-selected',
       'true',
     );
-    expect(screen.getByText('FAQ is coming soon')).toBeInTheDocument();
+    expect(await screen.findByText('No FAQ pairs yet')).toBeInTheDocument();
     expect(screen.getByRole('tabpanel')).toBeInTheDocument();
   });
 
