@@ -169,6 +169,21 @@ describe('AppShell', () => {
     expect(screen.getByRole('link', { name: 'Account' })).toBeInTheDocument();
   });
 
+  it('RF-ORG-10 a user without an organization sees the empty state instead of the page', () => {
+    render(shell(buildMe([])));
+
+    expect(screen.getByText('You do not belong to any organization')).toBeInTheDocument();
+    expect(screen.queryByText('Page content')).not.toBeInTheDocument();
+  });
+
+  it('RF-AUTH-10 a user without an organization can still open the account page', () => {
+    setMockPathname('/app/account');
+    render(shell(buildMe([])));
+
+    expect(screen.getByText('Page content')).toBeInTheDocument();
+    expect(screen.queryByText('You do not belong to any organization')).not.toBeInTheDocument();
+  });
+
   it('RF-ORG-02 nav follows the permissions of the current organization after switching', () => {
     localStorage.setItem(CURRENT_ORG_STORAGE_KEY, 'org-1');
     render(
