@@ -325,7 +325,11 @@
       "column": "Actions",
       "menu": "Actions for {title}",
       "reprocess": "Reprocess",
-      "refresh": "Refresh"
+      "refresh": "Refresh",
+      "delete": "Delete",
+      "deleteTitle": "Delete document",
+      "deleteDescription": "The assistant will stop using “{title}” and its file and content will be removed. This cannot be undone.",
+      "deleteConfirm": "Delete document"
     },
     "announcements": {
       "ready": "{title} is ready.",

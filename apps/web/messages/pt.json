@@ -325,7 +325,11 @@
       "column": "Ações",
       "menu": "Ações para {title}",
       "reprocess": "Reprocessar",
-      "refresh": "Atualizar"
+      "refresh": "Atualizar",
+      "delete": "Excluir",
+      "deleteTitle": "Excluir documento",
+      "deleteDescription": "O assistente deixará de usar “{title}” e o arquivo e o conteúdo serão removidos. Esta ação não pode ser desfeita.",
+      "deleteConfirm": "Excluir documento"
     },
     "announcements": {
       "ready": "{title} está pronto.",

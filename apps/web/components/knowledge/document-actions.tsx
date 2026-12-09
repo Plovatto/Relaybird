@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { useState } from 'react';
 import { LuEllipsisVertical } from 'react-icons/lu';
 import { menuItemClassName } from '@/components/app-shell/menu-item-class-name';
 import { usePopupMenu } from '@/components/app-shell/use-popup-menu';
@@ -10,6 +11,8 @@ import {
   useReprocessDocument,
 } from '@/lib/api/documents';
 import { useApiErrorMessage } from '@/lib/api/use-api-error-message';
+import { cn } from '@/lib/cn';
+import { DeleteDocumentDialog } from './delete-document-dialog';
 import { useFixedMenuAnchor } from './use-fixed-menu-anchor';
 
 const ITEM_SELECTOR = '[role="menuitem"]';
@@ -17,12 +20,14 @@ const ITEM_SELECTOR = '[role="menuitem"]';
 type DocumentActionsProps = Readonly<{
   orgId: string;
   document: Pick<DocumentSummary, 'id' | 'title' | 'sourceType' | 'status'>;
+  onDeleted?: () => void;
 }>;
 
-export function DocumentActions({ orgId, document }: DocumentActionsProps) {
+export function DocumentActions({ orgId, document, onDeleted }: DocumentActionsProps) {
   const t = useTranslations('Knowledge.actions');
   const getMessage = useApiErrorMessage();
   const reprocess = useReprocessDocument(orgId);
+  const [deleting, setDeleting] = useState(false);
   const {
     menuId,
     open,
@@ -35,11 +40,6 @@ export function DocumentActions({ orgId, document }: DocumentActionsProps) {
     onMenuKeyDown,
   } = usePopupMenu(ITEM_SELECTOR);
   const { style, measure } = useFixedMenuAnchor(buttonRef, open, () => close(false));
-  const canReprocess = canReprocessDocument(document);
-
-  if (!canReprocess) {
-    return null;
-  }
 
   return (
     <div ref={rootRef} className="flex flex-col items-start gap-1">
@@ -74,17 +74,31 @@ export function DocumentActions({ orgId, document }: DocumentActionsProps) {
           style={style}
           className="border-border bg-card fixed z-30 flex w-48 flex-col gap-1 rounded-md border p-1 shadow-md"
         >
+          {canReprocessDocument(document) ? (
+            <button
+              type="button"
+              role="menuitem"
+              tabIndex={-1}
+              onClick={() => {
+                close(true);
+                reprocess.mutate(document.id);
+              }}
+              className={menuItemClassName}
+            >
+              {t(document.sourceType === 'url' ? 'refresh' : 'reprocess')}
+            </button>
+          ) : null}
           <button
             type="button"
             role="menuitem"
             tabIndex={-1}
             onClick={() => {
               close(true);
-              reprocess.mutate(document.id);
+              setDeleting(true);
             }}
-            className={menuItemClassName}
+            className={cn(menuItemClassName, 'text-red-700 dark:text-red-300')}
           >
-            {t(document.sourceType === 'url' ? 'refresh' : 'reprocess')}
+            {t('delete')}
           </button>
         </div>
       ) : null}
@@ -92,6 +106,14 @@ export function DocumentActions({ orgId, document }: DocumentActionsProps) {
         <p role="alert" className="text-xs text-red-700 dark:text-red-300">
           {getMessage(reprocess.error)}
         </p>
+      ) : null}
+      {deleting ? (
+        <DeleteDocumentDialog
+          orgId={orgId}
+          document={document}
+          onDeleted={onDeleted}
+          onClose={() => setDeleting(false)}
+        />
       ) : null}
     </div>
   );
