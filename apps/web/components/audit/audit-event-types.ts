@@ -14,6 +14,8 @@ export const AUDIT_EVENT_LABEL_KEYS = {
   'document.replaced': 'documentReplaced',
   'document.deleted': 'documentDeleted',
   'assistant.updated': 'assistantUpdated',
+  'widget.updated': 'widgetUpdated',
+  'widget.key_rotated': 'widgetKeyRotated',
 } as const satisfies Record<AuditEventType, string>;
 
 export const AUDIT_EVENT_TYPES = Object.keys(AUDIT_EVENT_LABEL_KEYS) as AuditEventType[];

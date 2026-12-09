@@ -36,6 +36,7 @@ function buildDocument(overrides: Partial<DocumentDetail> = {}): DocumentDetail 
     progress: 100,
     errorCode: null,
     chunkCount: 2,
+    citationCount: 0,
     isActive: true,
     version: 1,
     createdAt: '2026-03-04T12:00:00.000Z',

@@ -33,6 +33,7 @@ const IMPORTED: DocumentDetail = {
   progress: 0,
   errorCode: null,
   chunkCount: 0,
+  citationCount: 0,
   isActive: true,
   version: 0,
   createdAt: '2026-03-04T12:00:00.000Z',
