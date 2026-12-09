@@ -34,6 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Realtime connection for the dashboard: one authenticated Socket.IO connection to the API `/staff` namespace that joins the current organization (and again on switch or reconnect), disconnects when the session ends, validates every incoming event against a Zod mirror of the catalog, and exposes `useRealtimeEvent` and `useRealtimeStatus`; the CSP `connect-src` now includes the API `ws`/`wss` origin (#46).
 - Knowledge base page at `/app/knowledge` with a document list (type, size, status with progress and translated failure code, chunk count, date and uploader), debounced title search, load more, a plan usage summary for documents, storage and chunks, and Documents and FAQ tabs (#47).
 - Document detail page at `/app/knowledge/[documentId]` with metadata, status, the extracted chunks with load more, a note when a failed document still has its previous version in use, and a not found state; owners and admins can rename the document and turn it on or off for the assistant with a switch (#48).
+- FAQ tab in the knowledge base where owners and admins add, edit and delete question and answer pairs with live character counters (300 and 3,000), a confirmation before deleting, plan limits shown by resource and a form pre-filled from the `question` query string; agents see the pairs without controls (#50).
 
 ### Fixed
 
