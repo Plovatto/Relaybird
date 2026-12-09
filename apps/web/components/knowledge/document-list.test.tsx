@@ -94,18 +94,18 @@ describe('DocumentList', () => {
     mockApi('owner', () =>
       apiData({
         items: [
-          buildDocument('a', { title: 'Cited never', citationCount: 0 }),
-          buildDocument('b', { title: 'Cited once', citationCount: 1 }),
-          buildDocument('c', { title: 'Cited often', citationCount: 1234 }),
+          buildDocument('a', { title: 'Alpha guide', citationCount: 0 }),
+          buildDocument('b', { title: 'Beta guide', citationCount: 1 }),
+          buildDocument('c', { title: 'Gamma guide', citationCount: 1234 }),
         ],
         nextCursor: null,
       }),
     );
     renderList();
 
-    const never = await screen.findByRole('row', { name: /Cited never/ });
-    const once = screen.getByRole('row', { name: /Cited once/ });
-    const often = screen.getByRole('row', { name: /Cited often/ });
+    const never = await screen.findByRole('row', { name: /Alpha guide/ });
+    const once = screen.getByRole('row', { name: /Beta guide/ });
+    const often = screen.getByRole('row', { name: /Gamma guide/ });
 
     expect(screen.getByRole('columnheader', { name: 'Citations' })).toHaveClass('text-right');
     expect(within(never).getByText('Not cited yet')).toHaveClass('text-right', 'tabular-nums');
