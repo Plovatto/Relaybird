@@ -3,6 +3,7 @@ out/
 dist/
 coverage/
 next-env.d.ts
+apps/web/public/widget.js
 package-lock.json
 test-results/
 playwright-report/

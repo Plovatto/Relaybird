@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Widget loader script served as `/widget.js`: a minified bundle of at most 5 KB gzipped, built by `packages/loader` and generated into `apps/web/public/widget.js` by the web `prebuild`, that reads `data-key`, fetches the public widget config from the API (`data-api` or the build-time `NEXT_PUBLIC_API_URL`) and draws nothing for a disabled key or a host outside the allowed domains; otherwise it shows an accessible launcher in a closed shadow root with the configured label, color and side, creates the chat iframe only at the first open, exposes `window.Relaybird.open()`, `.close()` and `.toggle()`, shows an unread badge, returns focus to the launcher on close or Escape, and exchanges origin-checked `postMessage` messages with the iframe through guards shared as `@relaybird/loader/protocol` (#78).
+
 ## [0.3.0] - 2026-12-09
 
 ### Added

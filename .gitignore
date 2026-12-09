@@ -11,6 +11,7 @@ blob-report/
 .turbo/
 *.tsbuildinfo
 next-env.d.ts
+apps/web/public/widget.js
 
 .env
 .env.*

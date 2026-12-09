@@ -8,7 +8,9 @@
     "node": "^22.22.2 || ^24.15.0"
   },
   "scripts": {
+    "predev": "node ../../packages/loader/scripts/build.mjs public/widget.js",
     "dev": "next dev",
+    "prebuild": "node ../../packages/loader/scripts/build.mjs public/widget.js",
     "build": "next build",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",

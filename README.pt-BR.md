@@ -20,7 +20,7 @@ O app web é publicado na Vercel (plano Hobby) a partir da `main`. O repositóri
 | Framework Preset | Next.js |
 | Versão do Node.js | Vem de `engines.node` em `apps/web/package.json` (`^22.22.2 \|\| ^24.15.0`, o mesmo intervalo do `package.json` da raiz; o `.nvmrc` fixa 22.22.2 no desenvolvimento local) |
 | Install Command | Padrão (`npm install`, executado a partir da raiz do monorepo porque o lockfile do workspace fica lá) |
-| Build Command | Padrão (`next build`) |
+| Build Command | `npm run build` (o passo `prebuild` gera o `public/widget.js`, então defina explicitamente) |
 | Output Directory | Padrão |
 
 Variáveis de ambiente (Production e Preview):
@@ -35,6 +35,21 @@ Variáveis de ambiente (Production e Preview):
 Passos manuais, feitos uma vez e fora deste repositório: importar o repositório na Vercel, aplicar as configurações acima e adicionar o domínio próprio `relaybird.plovatto.dev`.
 
 Os cabeçalhos de segurança são definidos no próprio app (`next.config.ts` e `proxy.ts`), então os deploys de preview enviam exatamente os mesmos cabeçalhos da produção.
+
+## Widget
+
+O `packages/loader` compila o widget de chat em um único script minificado, de no máximo 5 KB com gzip, que o app web serve como `/widget.js`. Os passos `prebuild` e `predev` do `apps/web` geram o `apps/web/public/widget.js` (ignorado pelo git) e gravam nele a origem da API vinda de `NEXT_PUBLIC_API_URL` (padrão `http://localhost:3001`).
+
+Para instalar o widget, cole este trecho antes do `</body>` do site:
+
+```html
+<script src="https://relaybird.plovatto.dev/widget.js" data-key="pk_live_xxxxxxxxxxxxxxxxxxxxxxxx" async></script>
+```
+
+- `data-key` é a chave pública do widget da organização. O script não desenha nada quando a chave está desativada ou foi trocada, ou quando o domínio da página não está na lista de domínios permitidos (o controle de verdade é o CSP da página do chat).
+- `data-api` é opcional e substitui a origem da API de onde a configuração é lida.
+- `window.Relaybird.open()`, `.close()` e `.toggle()` controlam o painel a partir da página.
+- O iframe do chat só é criado na primeira abertura, e seu endereço vem do `src` da tag do script.
 
 ## Testes de ponta a ponta
 
