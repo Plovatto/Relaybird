@@ -30,6 +30,7 @@ function buildDocument(overrides: Partial<DocumentDetail> = {}): DocumentDetail 
     progress: 100,
     errorCode: null,
     chunkCount: 2,
+    citationCount: 0,
     isActive: true,
     version: 1,
     createdAt: '2026-03-04T12:00:00.000Z',
@@ -110,6 +111,18 @@ describe('DocumentDetailPage', () => {
     expect(within(chunks[0] as HTMLElement).getByText('Chunk 1')).toBeInTheDocument();
     expect(within(chunks[0] as HTMLElement).getByText('41 tokens')).toBeInTheDocument();
     expect(within(chunks[0] as HTMLElement).getByText('Content of chunk 1')).toBeInTheDocument();
+  });
+
+  it.each([
+    [0, 'Not cited yet'],
+    [1, 'Cited once'],
+    [5, 'Cited 5 times'],
+  ])('RF-DOC-13 the detail shows %i citations as "%s"', async (citationCount, label) => {
+    mockApi({ document: buildDocument({ citationCount }) });
+    renderDetail();
+
+    expect(await screen.findByText('Citations')).toBeInTheDocument();
+    expect(screen.getByText(label)).toBeInTheDocument();
   });
 
   it('RF-DOC-13 loads more chunks on demand', async () => {

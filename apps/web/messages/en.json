@@ -313,7 +313,9 @@
       "documentCreated": "Document added",
       "documentReplaced": "Document file replaced",
       "documentDeleted": "Document deleted",
-      "assistantUpdated": "Assistant settings updated"
+      "assistantUpdated": "Assistant settings updated",
+      "widgetUpdated": "Widget settings updated",
+      "widgetKeyRotated": "Widget key rotated"
     },
     "tableLabel": "Audit events",
     "unknownActor": "Deleted user",
@@ -383,9 +385,11 @@
       "size": "Size",
       "status": "Status",
       "chunks": "Chunks",
+      "citations": "Citations",
       "added": "Added",
       "uploader": "Added by"
     },
+    "citationCount": "{count, plural, =0 {Not cited yet} one {Cited once} other {Cited # times}}",
     "exMember": "Ex-member",
     "progress": "{progress}%",
     "inactive": "Inactive",

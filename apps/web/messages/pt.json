@@ -313,7 +313,9 @@
       "documentCreated": "Documento adicionado",
       "documentReplaced": "Arquivo do documento substituído",
       "documentDeleted": "Documento excluído",
-      "assistantUpdated": "Configurações do assistente atualizadas"
+      "assistantUpdated": "Configurações do assistente atualizadas",
+      "widgetUpdated": "Configurações do widget atualizadas",
+      "widgetKeyRotated": "Chave do widget rotacionada"
     },
     "tableLabel": "Eventos de auditoria",
     "unknownActor": "Usuário excluído",
@@ -383,9 +385,11 @@
       "size": "Tamanho",
       "status": "Situação",
       "chunks": "Trechos",
+      "citations": "Citações",
       "added": "Adicionado em",
       "uploader": "Adicionado por"
     },
+    "citationCount": "{count, plural, =0 {Ainda não citado} one {Citado 1 vez} other {Citado # vezes}}",
     "exMember": "Ex-membro",
     "progress": "{progress}%",
     "inactive": "Inativo",

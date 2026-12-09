@@ -16,6 +16,8 @@ const EVENT_TYPES = [
   'document.replaced',
   'document.deleted',
   'assistant.updated',
+  'widget.updated',
+  'widget.key_rotated',
 ];
 
 describe('audit event types', () => {

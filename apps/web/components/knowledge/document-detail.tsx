@@ -60,6 +60,7 @@ function Metadata({ organization, document }: MetadataProps) {
       ),
     },
     { label: t('columns.chunks'), value: format.number(document.chunkCount) },
+    { label: t('columns.citations'), value: t('citationCount', { count: document.citationCount }) },
     { label: tDetail('version'), value: format.number(document.version) },
     {
       label: t('columns.added'),

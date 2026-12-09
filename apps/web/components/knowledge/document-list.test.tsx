@@ -29,6 +29,7 @@ function buildDocument(id: string, overrides: Partial<DocumentSummary> = {}): Do
     progress: 100,
     errorCode: null,
     chunkCount: 12,
+    citationCount: 0,
     isActive: true,
     version: 1,
     createdAt: '2026-03-04T12:00:00.000Z',
@@ -87,6 +88,29 @@ describe('DocumentList', () => {
     expect(within(row).getByText('12')).toBeInTheDocument();
     expect(within(row).getByText('Mar 4, 2026')).toBeInTheDocument();
     expect(within(row).getByText('Ana Souza')).toBeInTheDocument();
+  });
+
+  it('RF-DOC-13 the list shows the citation count in a numeric column', async () => {
+    mockApi('owner', () =>
+      apiData({
+        items: [
+          buildDocument('a', { title: 'Cited never', citationCount: 0 }),
+          buildDocument('b', { title: 'Cited once', citationCount: 1 }),
+          buildDocument('c', { title: 'Cited often', citationCount: 1234 }),
+        ],
+        nextCursor: null,
+      }),
+    );
+    renderList();
+
+    const never = await screen.findByRole('row', { name: /Cited never/ });
+    const once = screen.getByRole('row', { name: /Cited once/ });
+    const often = screen.getByRole('row', { name: /Cited often/ });
+
+    expect(screen.getByRole('columnheader', { name: 'Citations' })).toHaveClass('text-right');
+    expect(within(never).getByText('Not cited yet')).toHaveClass('text-right', 'tabular-nums');
+    expect(within(once).getByText('Cited once')).toBeInTheDocument();
+    expect(within(often).getByText('Cited 1,234 times')).toBeInTheDocument();
   });
 
   it('RF-DOC-14 shows progress while processing and the translated failure code', async () => {

@@ -20,6 +20,7 @@ import { useFormatBytes } from './use-format-bytes';
 const SEARCH_DEBOUNCE_MS = 300;
 
 const cellClassName = 'px-3 py-2 text-left align-middle';
+const numericCellClassName = 'px-3 py-2 text-right align-middle tabular-nums';
 
 type DocumentsTableProps = Readonly<{
   organization: Membership['organization'];
@@ -52,6 +53,9 @@ function DocumentsTable({ organization, documents }: DocumentsTableProps) {
             </th>
             <th scope="col" className={cellClassName}>
               {t('columns.chunks')}
+            </th>
+            <th scope="col" className={numericCellClassName}>
+              {t('columns.citations')}
             </th>
             <th scope="col" className={cellClassName}>
               {t('columns.added')}
@@ -92,6 +96,9 @@ function DocumentsTable({ organization, documents }: DocumentsTableProps) {
                 />
               </td>
               <td className={cellClassName}>{format.number(document.chunkCount)}</td>
+              <td className={numericCellClassName}>
+                {t('citationCount', { count: document.citationCount })}
+              </td>
               <td className={cellClassName}>
                 {format.dateTime(new Date(document.createdAt), {
                   dateStyle: 'medium',
