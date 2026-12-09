@@ -11,7 +11,9 @@ function apiOrigin(apiUrl: string | undefined): string[] {
   if (!apiUrl || !URL.canParse(apiUrl)) {
     return [];
   }
-  return [new URL(apiUrl).origin];
+  const { origin, host, protocol } = new URL(apiUrl);
+  const socketScheme = protocol === 'https:' ? 'wss' : 'ws';
+  return [origin, `${socketScheme}://${host}`];
 }
 
 export function buildCsp({ nonce, isDev, secure = false, apiUrl }: CspOptions): string {
