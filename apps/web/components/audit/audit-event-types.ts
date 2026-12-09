@@ -10,6 +10,9 @@ export const AUDIT_EVENT_LABEL_KEYS = {
   'member.removed': 'memberRemoved',
   'member.left': 'memberLeft',
   'org.ownership_transferred': 'orgOwnershipTransferred',
+  'document.created': 'documentCreated',
+  'document.replaced': 'documentReplaced',
+  'document.deleted': 'documentDeleted',
 } as const satisfies Record<AuditEventType, string>;
 
 export const AUDIT_EVENT_TYPES = Object.keys(AUDIT_EVENT_LABEL_KEYS) as AuditEventType[];

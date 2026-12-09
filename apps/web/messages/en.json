@@ -215,7 +215,10 @@
       "memberRoleChanged": "Member role changed",
       "memberRemoved": "Member removed",
       "memberLeft": "Member left",
-      "orgOwnershipTransferred": "Ownership transferred"
+      "orgOwnershipTransferred": "Ownership transferred",
+      "documentCreated": "Document added",
+      "documentReplaced": "Document file replaced",
+      "documentDeleted": "Document deleted"
     },
     "tableLabel": "Audit events",
     "unknownActor": "Deleted user",
