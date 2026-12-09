@@ -492,5 +492,30 @@
   },
   "ConfirmDialog": {
     "cancel": "Cancelar"
+  },
+  "Account": {
+    "title": "Minha conta",
+    "profile": {
+      "title": "Perfil",
+      "name": "Nome",
+      "email": "E-mail",
+      "locale": "Idioma",
+      "locales": {
+        "pt": "Português (Brasil)",
+        "en": "Inglês"
+      },
+      "save": "Salvar alterações",
+      "saved": "Alterações salvas."
+    },
+    "password": {
+      "title": "Senha",
+      "current": "Senha atual",
+      "new": "Nova senha",
+      "hint": "Entre 10 e 128 caracteres.",
+      "confirm": "Confirmar nova senha",
+      "mismatch": "As senhas não coincidem.",
+      "submit": "Alterar senha",
+      "saved": "Senha alterada. Suas outras sessões foram encerradas."
+    }
   }
 }
