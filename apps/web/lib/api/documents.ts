@@ -150,9 +150,17 @@ export function useUpdateDocument(orgId: string, documentId: string) {
   });
 }
 
-export function useUploadDocument(orgId: string) {
+function useRefreshAfterImport(orgId: string) {
   const queryClient = useQueryClient();
 
+  return () =>
+    Promise.all([
+      queryClient.invalidateQueries({ queryKey: documentListsKey(orgId) }),
+      queryClient.invalidateQueries({ queryKey: documentUsageKey(orgId) }),
+    ]);
+}
+
+export function useUploadDocument(orgId: string) {
   return useMutation({
     mutationFn: async (file: File) =>
       unwrap(
@@ -161,11 +169,33 @@ export function useUploadDocument(orgId: string) {
           ...multipartFile(file),
         }),
       ),
-    onSuccess: () =>
-      Promise.all([
-        queryClient.invalidateQueries({ queryKey: documentListsKey(orgId) }),
-        queryClient.invalidateQueries({ queryKey: documentUsageKey(orgId) }),
-      ]),
+    onSuccess: useRefreshAfterImport(orgId),
+  });
+}
+
+export function useImportFaqCsv(orgId: string) {
+  return useMutation({
+    mutationFn: async (file: File) =>
+      unwrap(
+        await apiClient.POST('/api/orgs/{orgId}/documents/faq-csv', {
+          params: { path: { orgId } },
+          ...multipartFile(file),
+        }),
+      ),
+    onSuccess: useRefreshAfterImport(orgId),
+  });
+}
+
+export function useImportUrl(orgId: string) {
+  return useMutation({
+    mutationFn: async (url: string) =>
+      unwrap(
+        await apiClient.POST('/api/orgs/{orgId}/documents/url', {
+          params: { path: { orgId } },
+          body: { url },
+        }),
+      ),
+    onSuccess: useRefreshAfterImport(orgId),
   });
 }
 

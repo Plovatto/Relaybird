@@ -2,42 +2,9 @@
 
 import { useTranslations } from 'next-intl';
 import { controlClassName } from '@/components/team/control-class-name';
-import { Link } from '@/i18n/navigation';
-import { ApiError } from '@/lib/api/api-error';
+import { UploadError } from './upload-error';
 import { useFormatBytes } from './use-format-bytes';
-import { useUploadErrorMessage } from './use-upload-error-message';
 import type { UploadEntry } from './use-upload-queue';
-
-function getExistingDocumentId(error: unknown): string | undefined {
-  if (!(error instanceof ApiError) || error.code !== 'DOCUMENT_DUPLICATE') {
-    return undefined;
-  }
-  const { documentId } = error.details;
-  return typeof documentId === 'string' ? documentId : undefined;
-}
-
-export function UploadError({ error }: Readonly<{ error: unknown }>) {
-  const t = useTranslations('Knowledge.upload');
-  const getMessage = useUploadErrorMessage();
-  const existingId = getExistingDocumentId(error);
-
-  return (
-    <div
-      role="alert"
-      className="flex flex-wrap items-center gap-x-2 text-xs text-red-700 dark:text-red-300"
-    >
-      <span>{getMessage(error)}</span>
-      {existingId ? (
-        <Link
-          href={`/app/knowledge/${existingId}`}
-          className="focus-visible:ring-ring rounded-sm font-medium underline underline-offset-2 focus-visible:ring-2 focus-visible:outline-none"
-        >
-          {t('viewExisting')}
-        </Link>
-      ) : null}
-    </div>
-  );
-}
 
 function UploadRow({ entry }: Readonly<{ entry: UploadEntry }>) {
   const t = useTranslations('Knowledge.upload');
