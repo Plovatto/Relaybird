@@ -222,3 +222,21 @@ export async function openSecondSession(browser: Browser, account: Account) {
   await loginViaApi(context.request, account);
   return context;
 }
+
+export async function deleteOwnedOrganizations(request: APIRequestContext, account: Account) {
+  const me = await request.get(`${API_URL}/api/me`);
+  expect(me.status()).toBe(200);
+  const { memberships } = (await me.json()) as {
+    memberships: { role: string; organization: { id: string; name: string } }[];
+  };
+  for (const { role, organization } of memberships) {
+    if (role !== 'owner') {
+      continue;
+    }
+    const response = await request.delete(`${API_URL}/api/orgs/${organization.id}`, {
+      headers: { Origin: WEB_ORIGIN },
+      data: { name: organization.name, password: account.password },
+    });
+    expect(response.status()).toBe(204);
+  }
+}
