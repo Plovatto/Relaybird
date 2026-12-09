@@ -1031,7 +1031,7 @@ export interface paths {
                 query?: {
                     limit?: number;
                     cursor?: string;
-                    type?: "auth.login" | "auth.login_failed" | "invite.created" | "invite.revoked" | "invite.accepted" | "member.role_changed" | "member.removed" | "member.left" | "org.ownership_transferred" | "document.created" | "document.replaced" | "document.deleted";
+                    type?: "auth.login" | "auth.login_failed" | "invite.created" | "invite.revoked" | "invite.accepted" | "member.role_changed" | "member.removed" | "member.left" | "org.ownership_transferred" | "document.created" | "document.replaced" | "document.deleted" | "assistant.updated";
                     from?: string;
                     to?: string;
                 };
@@ -2847,6 +2847,138 @@ export interface paths {
         };
         trace?: never;
     };
+    "/api/orgs/{orgId}/assistant": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    orgId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AssistantSettings"];
+                    };
+                };
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    orgId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["AssistantSettings"];
+                };
+            };
+            responses: {
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AssistantSettings"];
+                    };
+                };
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -2995,7 +3127,7 @@ export interface components {
         AuditListResponse: {
             items: {
                 id: string;
-                type: "auth.login" | "auth.login_failed" | "invite.created" | "invite.revoked" | "invite.accepted" | "member.role_changed" | "member.removed" | "member.left" | "org.ownership_transferred" | "document.created" | "document.replaced" | "document.deleted";
+                type: "auth.login" | "auth.login_failed" | "invite.created" | "invite.revoked" | "invite.accepted" | "member.role_changed" | "member.removed" | "member.left" | "org.ownership_transferred" | "document.created" | "document.replaced" | "document.deleted" | "assistant.updated";
                 actor: {
                     id: string;
                     name: string;
@@ -3172,6 +3304,21 @@ export interface components {
         UpdateFaqEntryBody: {
             question?: string;
             answer?: string;
+        };
+        AssistantSettings: {
+            name: string;
+            tone: "friendly" | "neutral" | "formal";
+            welcome: {
+                pt: string;
+                en: string;
+            };
+            fallback: {
+                pt: string;
+                en: string;
+            };
+            similarityThreshold: number;
+            handoffEnabled: boolean;
+            extraInstructions: string;
         };
     };
     responses: never;
