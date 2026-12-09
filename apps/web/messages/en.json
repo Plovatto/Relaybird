@@ -342,12 +342,35 @@
     },
     "import": {
       "openUrl": "Import URL",
+      "openCsv": "Import FAQ CSV",
       "cancel": "Cancel",
       "submit": "Import",
       "url": {
         "title": "Import URL",
         "label": "Page address",
         "hint": "A public page that starts with http:// or https://."
+      },
+      "csv": {
+        "title": "Import FAQ CSV",
+        "label": "CSV file",
+        "hint": "Use the columns question and answer, one pair per row.",
+        "template": "Download the template",
+        "rowsTitle": "The file has errors. Fix them and import it again.",
+        "rowError": "Row {row}, {column}: {reason}",
+        "moreRows": "And {count} more.",
+        "columns": {
+          "question": "question",
+          "answer": "answer",
+          "file": "file"
+        },
+        "reasons": {
+          "missing_column": "column not found in the header",
+          "empty": "cannot be empty",
+          "too_long": "is too long",
+          "too_many_rows": "has too many rows",
+          "no_rows": "has no rows to import",
+          "malformed": "could not be read as CSV"
+        }
       }
     },
     "announcements": {

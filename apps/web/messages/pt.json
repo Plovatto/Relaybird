@@ -342,12 +342,35 @@
     },
     "import": {
       "openUrl": "Importar URL",
+      "openCsv": "Importar CSV de FAQ",
       "cancel": "Cancelar",
       "submit": "Importar",
       "url": {
         "title": "Importar URL",
         "label": "Endereço da página",
         "hint": "Uma página pública que comece com http:// ou https://."
+      },
+      "csv": {
+        "title": "Importar CSV de FAQ",
+        "label": "Arquivo CSV",
+        "hint": "Use as colunas question e answer, um par por linha.",
+        "template": "Baixar o modelo",
+        "rowsTitle": "O arquivo tem erros. Corrija e importe de novo.",
+        "rowError": "Linha {row}, {column}: {reason}",
+        "moreRows": "E mais {count}.",
+        "columns": {
+          "question": "question",
+          "answer": "answer",
+          "file": "arquivo"
+        },
+        "reasons": {
+          "missing_column": "coluna não encontrada no cabeçalho",
+          "empty": "não pode ficar vazio",
+          "too_long": "é longo demais",
+          "too_many_rows": "tem linhas demais",
+          "no_rows": "não tem linhas para importar",
+          "malformed": "não pôde ser lido como CSV"
+        }
       }
     },
     "announcements": {
