@@ -20,7 +20,7 @@ The web app is deployed on Vercel (Hobby plan) from `main`. The repository ships
 | Framework Preset | Next.js |
 | Node.js version | Taken from `engines.node` in `apps/web/package.json` (`^22.22.2 \|\| ^24.15.0`, the same range as the root `package.json`; `.nvmrc` pins 22.22.2 for local development) |
 | Install Command | Default (`npm install`, run from the monorepo root because the workspace lockfile lives there) |
-| Build Command | Default (`next build`) |
+| Build Command | `npm run build` (its `prebuild` step writes `public/widget.js`, so set it explicitly) |
 | Output Directory | Default |
 
 Environment variables (Production and Preview):
@@ -35,6 +35,21 @@ Environment variables (Production and Preview):
 Manual steps, done once and outside this repository: import the repository in Vercel, apply the settings above, and add the custom domain `relaybird.plovatto.dev`.
 
 The security headers are defined in the app itself (`next.config.ts` and `proxy.ts`), so preview deployments send exactly the same headers as production.
+
+## Widget
+
+`packages/loader` builds the chat widget into one minified script, at most 5 KB gzipped, that the web app serves as `/widget.js`. The `prebuild` and `predev` steps of `apps/web` generate `apps/web/public/widget.js` (git-ignored) and bake the API origin from `NEXT_PUBLIC_API_URL` into it (default `http://localhost:3001`).
+
+To install the widget, paste this snippet before `</body>` on the site:
+
+```html
+<script src="https://relaybird.plovatto.dev/widget.js" data-key="pk_live_xxxxxxxxxxxxxxxxxxxxxxxx" async></script>
+```
+
+- `data-key` is the organization's public widget key. The script draws nothing when the key is disabled or rotated, or when the page host is not in the allowed domains (the CSP of the chat page is the real control).
+- `data-api` is optional and overrides the API origin that the config is read from.
+- `window.Relaybird.open()`, `.close()` and `.toggle()` drive the panel from the page.
+- The chat iframe is created only at the first open, and its address is derived from the `src` of the script tag.
 
 ## End-to-end tests
 
