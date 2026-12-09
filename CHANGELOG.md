@@ -7,20 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-09
+
 ### Added
 
-- Repository setup: license, bilingual README, contribution guide, security policy, code of conduct, issue and pull request templates, Dependabot configuration.
-- npm workspaces scaffold: Next.js 16 app (`apps/web`) with React 19 and strict TypeScript 6, ESLint, Prettier, Vitest with Testing Library, and placeholder `packages/loader` and `packages/api-types` (#1).
-- GitHub Actions: CI (format, lint, typecheck, unit tests, build, `npm audit`), CodeQL, PR title check and weekly OpenSSF Scorecard, all actions pinned by commit SHA with least-privilege permissions (#2).
-- Internationalization with `next-intl`: `/pt` and `/en` routes, `proxy.ts` redirecting `/` by `Accept-Language` (default en), and message files for both locales (#3).
-- Security headers for the web app: nonce-based `Content-Security-Policy` with `frame-ancestors 'none'` set by `proxy.ts`, plus HSTS, `Permissions-Policy`, `Referrer-Policy` and `X-Content-Type-Options` on every route; pages now render dynamically (#5).
-- Theming: Tailwind CSS 4 with light and dark design tokens, Figtree font, `tailwind-merge` and a light, dark and system theme switcher (`next-themes`) stored locally until the profile exists (#4).
-- Layouts: public layout with locale and theme switchers and an empty landing, dashboard shell at `/app` with a collapsible sidebar, mobile drawer and placeholders for the organization switcher, presence and account menu, plus shared skeleton, empty and error state components (#6).
-- End-to-end tests with Playwright (Chromium, Firefox, WebKit and a mobile project) and axe: serious accessibility violations on the landing and `/app` shell in pt and en, light and dark, per-request CSP nonce on every script, `frame-ancestors 'none'`, shell drawer and sidebar behavior, locale redirect, and an `e2e.yml` workflow (#8).
+- Realtime connection for the dashboard: one authenticated Socket.IO connection to the API `/staff` namespace that joins the current organization (and again on switch or reconnect), disconnects when the session ends, validates every incoming event against a Zod mirror of the catalog, and exposes `useRealtimeEvent` and `useRealtimeStatus`; the CSP `connect-src` now includes the API `ws`/`wss` origin (#46).
+- Knowledge base page at `/app/knowledge` with a document list (type, size, status with progress and translated failure code, chunk count, date and uploader), debounced title search, load more, a plan usage summary for documents, storage and chunks, and Documents and FAQ tabs (#47).
+- Document detail page at `/app/knowledge/[documentId]` with metadata, status, the extracted chunks with load more, a note when a failed document still has its previous version in use, and a not found state; owners and admins can rename the document and turn it on or off for the assistant with a switch (#48).
+- FAQ tab in the knowledge base where owners and admins add, edit and delete question and answer pairs with live character counters (300 and 3,000), a confirmation before deleting, plan limits shown by resource and a form pre-filled from the `question` query string; agents see the pairs without controls (#50).
+- Document upload on the knowledge base page for owners and admins: a drop target and a "Choose files" button, files uploaded one request at a time with a row per file, errors by code (unsupported type, too large, duplicate with a link to the existing document, plan limit with the resource, used and limit, rate limit), live status through `document:status` events that update the list and detail and announce ready and failed documents, and a 5 second refresh of pending documents while the socket is disconnected (#49).
+- Document actions for owners and admins in an actions menu on each row and on the detail page: delete with a confirmation naming the document (the detail page returns to the list), reprocess for failed documents and refresh for ready or failed web pages, and replace file for PDF, Word, text and Markdown documents through a single file drop dialog, with errors shown by code and the row moving to queued (#51).
+- URL and FAQ CSV import on the knowledge base page for owners and admins: an "Import URL" dialog that checks the address format before sending and shows blocked and duplicate addresses by code, and an "Import FAQ CSV" dialog that lists each rejected row as row, column and reason and offers a downloadable `faq-template.csv` with the `question,answer` header (#52).
+
+## [0.1.0] - 2026-12-09
+
+### Added
+
 - End-to-end CI now runs against a real API: the workflow checks out API-Relaybird, starts it on a pgvector Postgres service with generated throwaway keys and the fake LLM provider, and points the web app at it; README documents running `npm run e2e` against a local API (#23).
-- Typed API client: `openapi-typescript` types committed in `@relaybird/api-types`, a fetch client with credentials included and `ApiError`, translated messages for every stable error code with a generic fallback, and a TanStack Query provider with a `useHealth` hook (#7).
 - Access page foundation: an `(auth)` layout with the brand header, locale and theme switchers and a centered card, plus accessible form components (`TextField`, `PasswordField` with a show/hide toggle, `FormError`, `SubmitButton`) and a `useApiForm` hook built on `react-hook-form` and `zod` that maps API field errors onto inputs (#22).
-- Vercel deployment baseline: `engines.node` in `apps/web` and a bilingual README deploy section covering the project settings, environment variables and the custom domain (#9).
 - Sign-up page at `/signup` with name, email, password and organization name (hidden for invite links), client validation, and a one-time recovery codes screen with copy, download and an acknowledgement before continuing; the `RecoveryCodes` component is reusable (#24).
 - Login page at `/login` with a safe `next` redirect (`safeNext`), generic invalid credentials message, retry time for locked and rate limited requests, and an account menu with the user name, an account link and log out in the app shell (#25).
 - Session guard for the dashboard: `/app` loads `GET /api/me` behind a skeleton, error state with retry or the app, any `UNAUTHENTICATED` response sends the user to `/login` with a safe `next`, the organization switcher replaces the placeholder and changes the current organization everywhere, navigation items are hidden without the permission they need (settings for agents) and `/app/settings` redirects to the first settings page the role can see (#26).
@@ -31,18 +35,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Invitations on the team page: an "Invite member" dialog that shows the link once with a copy button, a pending invitations list with confirmed revocation, and plan limit errors that show used and limit (#33)
 - Organization danger zone on the settings page, visible to the owner only: transfer ownership to an admin chosen from the members, and delete the organization by typing its exact name, both confirming the password; after the last organization is deleted the shell offers to create a new one (#35).
 - Invitation acceptance page at `/invite/[token]`: shows the organization, role and label, sends signed-out visitors to log in or sign up and back, accepts for signed-in users and makes the new organization current, with clear invalid and already-member states (#34)
-- Realtime connection for the dashboard: one authenticated Socket.IO connection to the API `/staff` namespace that joins the current organization (and again on switch or reconnect), disconnects when the session ends, validates every incoming event against a Zod mirror of the catalog, and exposes `useRealtimeEvent` and `useRealtimeStatus`; the CSP `connect-src` now includes the API `ws`/`wss` origin (#46).
-- Knowledge base page at `/app/knowledge` with a document list (type, size, status with progress and translated failure code, chunk count, date and uploader), debounced title search, load more, a plan usage summary for documents, storage and chunks, and Documents and FAQ tabs (#47).
-- Document detail page at `/app/knowledge/[documentId]` with metadata, status, the extracted chunks with load more, a note when a failed document still has its previous version in use, and a not found state; owners and admins can rename the document and turn it on or off for the assistant with a switch (#48).
-- FAQ tab in the knowledge base where owners and admins add, edit and delete question and answer pairs with live character counters (300 and 3,000), a confirmation before deleting, plan limits shown by resource and a form pre-filled from the `question` query string; agents see the pairs without controls (#50).
-- Document upload on the knowledge base page for owners and admins: a drop target and a "Choose files" button, files uploaded one request at a time with a row per file, errors by code (unsupported type, too large, duplicate with a link to the existing document, plan limit with the resource, used and limit, rate limit), live status through `document:status` events that update the list and detail and announce ready and failed documents, and a 5 second refresh of pending documents while the socket is disconnected (#49).
-- Document actions for owners and admins in an actions menu on each row and on the detail page: delete with a confirmation naming the document (the detail page returns to the list), reprocess for failed documents and refresh for ready or failed web pages, and replace file for PDF, Word, text and Markdown documents through a single file drop dialog, with errors shown by code and the row moving to queued (#51).
-- URL and FAQ CSV import on the knowledge base page for owners and admins: an "Import URL" dialog that checks the address format before sending and shows blocked and duplicate addresses by code, and an "Import FAQ CSV" dialog that lists each rejected row as row, column and reason and offers a downloadable `faq-template.csv` with the `question,answer` header (#52).
 - Account page at `/app/account` with a profile section (name, language, theme) and a password section; the profile theme is applied after the session loads and the theme switcher saves it, a language change moves to the same path in the new locale, and changing the password reports that other sessions were signed out (#28).
 - Sessions and recovery codes on the account page: the sessions list shows browser and system, approximate IP, last use and a "This device" badge, one session or all the others can be ended after confirmation, and recovery codes can be regenerated with the password and shown once (#29).
 - Account deletion on the account page: a danger zone that asks for the password in a confirmation dialog, lists the organizations the user still owns with links to their settings when the API answers `OWNER_REQUIRED`, and on success clears the cache and returns to the landing page (#30).
+
+## [0.0.0] - 2026-12-08
+
+### Added
+
+- Repository setup: license, bilingual README, contribution guide, security policy, code of conduct, issue and pull request templates, Dependabot configuration.
+- npm workspaces scaffold: Next.js 16 app (`apps/web`) with React 19 and strict TypeScript 6, ESLint, Prettier, Vitest with Testing Library, and placeholder `packages/loader` and `packages/api-types` (#1).
+- GitHub Actions: CI (format, lint, typecheck, unit tests, build, `npm audit`), CodeQL, PR title check and weekly OpenSSF Scorecard, all actions pinned by commit SHA with least-privilege permissions (#2).
+- Internationalization with `next-intl`: `/pt` and `/en` routes, `proxy.ts` redirecting `/` by `Accept-Language` (default en), and message files for both locales (#3).
+- Security headers for the web app: nonce-based `Content-Security-Policy` with `frame-ancestors 'none'` set by `proxy.ts`, plus HSTS, `Permissions-Policy`, `Referrer-Policy` and `X-Content-Type-Options` on every route; pages now render dynamically (#5).
+- Theming: Tailwind CSS 4 with light and dark design tokens, Figtree font, `tailwind-merge` and a light, dark and system theme switcher (`next-themes`) stored locally until the profile exists (#4).
+- Layouts: public layout with locale and theme switchers and an empty landing, dashboard shell at `/app` with a collapsible sidebar, mobile drawer and placeholders for the organization switcher, presence and account menu, plus shared skeleton, empty and error state components (#6).
+- End-to-end tests with Playwright (Chromium, Firefox, WebKit and a mobile project) and axe: serious accessibility violations on the landing and `/app` shell in pt and en, light and dark, per-request CSP nonce on every script, `frame-ancestors 'none'`, shell drawer and sidebar behavior, locale redirect, and an `e2e.yml` workflow (#8).
+- Typed API client: `openapi-typescript` types committed in `@relaybird/api-types`, a fetch client with credentials included and `ApiError`, translated messages for every stable error code with a generic fallback, and a TanStack Query provider with a `useHealth` hook (#7).
+- Vercel deployment baseline: `engines.node` in `apps/web` and a bilingual README deploy section covering the project settings, environment variables and the custom domain (#9).
 
 ### Fixed
 
 - The CSP sends `upgrade-insecure-requests` only for pages served over https; WebKit applied it to `http://localhost` and loaded no stylesheet (#8).
 - The mobile drawer becomes visible before focus moves into it, so the close button receives focus in real browsers (#8).
+
+[Unreleased]: https://github.com/Plovatto/Relaybird/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/Plovatto/Relaybird/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/Plovatto/Relaybird/compare/v0.0.0...v0.1.0
+[0.0.0]: https://github.com/Plovatto/Relaybird/releases/tag/v0.0.0
