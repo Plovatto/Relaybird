@@ -16,7 +16,7 @@ function getExistingDocumentId(error: unknown): string | undefined {
   return typeof documentId === 'string' ? documentId : undefined;
 }
 
-function UploadError({ error }: Readonly<{ error: unknown }>) {
+export function UploadError({ error }: Readonly<{ error: unknown }>) {
   const t = useTranslations('Knowledge.upload');
   const getMessage = useUploadErrorMessage();
   const existingId = getExistingDocumentId(error);

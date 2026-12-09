@@ -306,6 +306,10 @@
       "dropText": "Arraste arquivos até aqui ou",
       "choose": "Escolher arquivos",
       "dropActive": "Solte os arquivos para enviá-los",
+      "titleSingle": "Novo arquivo",
+      "dropTextSingle": "Arraste um arquivo até aqui ou",
+      "chooseSingle": "Escolher arquivo",
+      "dropActiveSingle": "Solte o arquivo para enviá-lo",
       "hint": "Arquivos PDF, Word, texto e Markdown.",
       "queueLabel": "Envios",
       "waiting": "Aguardando",
@@ -320,6 +324,20 @@
         "chunks": "trechos",
         "faqEntries": "perguntas frequentes"
       }
+    },
+    "actions": {
+      "column": "Ações",
+      "menu": "Ações para {title}",
+      "reprocess": "Reprocessar",
+      "refresh": "Atualizar",
+      "replace": "Substituir arquivo",
+      "replaceTitle": "Substituir arquivo",
+      "replaceDescription": "Envie uma nova versão de “{title}”. O assistente continua usando a versão atual até a nova ficar pronta.",
+      "replaceUploading": "Enviando {name}",
+      "delete": "Excluir",
+      "deleteTitle": "Excluir documento",
+      "deleteDescription": "O assistente deixará de usar “{title}” e o arquivo e o conteúdo serão removidos. Esta ação não pode ser desfeita.",
+      "deleteConfirm": "Excluir documento"
     },
     "announcements": {
       "ready": "{title} está pronto.",

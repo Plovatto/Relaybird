@@ -306,6 +306,10 @@
       "dropText": "Drag files here or",
       "choose": "Choose files",
       "dropActive": "Drop the files to upload them",
+      "titleSingle": "New file",
+      "dropTextSingle": "Drag a file here or",
+      "chooseSingle": "Choose file",
+      "dropActiveSingle": "Drop the file to upload it",
       "hint": "PDF, Word, text and Markdown files.",
       "queueLabel": "Uploads",
       "waiting": "Waiting",
@@ -320,6 +324,20 @@
         "chunks": "chunks",
         "faqEntries": "FAQ entries"
       }
+    },
+    "actions": {
+      "column": "Actions",
+      "menu": "Actions for {title}",
+      "reprocess": "Reprocess",
+      "refresh": "Refresh",
+      "replace": "Replace file",
+      "replaceTitle": "Replace file",
+      "replaceDescription": "Upload a new version of “{title}”. The assistant keeps using the current version until the new one is ready.",
+      "replaceUploading": "Uploading {name}",
+      "delete": "Delete",
+      "deleteTitle": "Delete document",
+      "deleteDescription": "The assistant will stop using “{title}” and its file and content will be removed. This cannot be undone.",
+      "deleteConfirm": "Delete document"
     },
     "announcements": {
       "ready": "{title} is ready.",

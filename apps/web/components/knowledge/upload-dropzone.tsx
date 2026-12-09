@@ -8,18 +8,36 @@ import { cn } from '@/lib/cn';
 
 const ACCEPTED_EXTENSIONS = '.pdf,.docx,.txt,.md';
 
+const MESSAGE_KEYS = {
+  multiple: {
+    title: 'title',
+    dropText: 'dropText',
+    dropActive: 'dropActive',
+    choose: 'choose',
+  },
+  single: {
+    title: 'titleSingle',
+    dropText: 'dropTextSingle',
+    dropActive: 'dropActiveSingle',
+    choose: 'chooseSingle',
+  },
+} as const;
+
 type UploadDropzoneProps = Readonly<{
   onFiles: (files: File[]) => void;
+  single?: boolean;
+  disabled?: boolean;
 }>;
 
-export function UploadDropzone({ onFiles }: UploadDropzoneProps) {
+export function UploadDropzone({ onFiles, single = false, disabled = false }: UploadDropzoneProps) {
   const t = useTranslations('Knowledge.upload');
+  const keys = MESSAGE_KEYS[single ? 'single' : 'multiple'];
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
 
   function submit(list: FileList | null) {
-    const files = Array.from(list ?? []);
-    if (files.length > 0) {
+    const files = Array.from(list ?? []).slice(0, single ? 1 : undefined);
+    if (files.length > 0 && !disabled) {
       onFiles(files);
     }
   }
@@ -31,7 +49,7 @@ export function UploadDropzone({ onFiles }: UploadDropzoneProps) {
 
   function handleDragOver(event: DragEvent<HTMLDivElement>) {
     event.preventDefault();
-    setDragging(true);
+    setDragging(!disabled);
   }
 
   function handleDragLeave(event: DragEvent<HTMLDivElement>) {
@@ -50,7 +68,7 @@ export function UploadDropzone({ onFiles }: UploadDropzoneProps) {
   return (
     <div
       role="group"
-      aria-label={t('title')}
+      aria-label={t(keys.title)}
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
@@ -60,23 +78,25 @@ export function UploadDropzone({ onFiles }: UploadDropzoneProps) {
       )}
     >
       <LuUpload aria-hidden="true" className="text-muted-foreground size-6" />
-      <p className="text-sm">{dragging ? t('dropActive') : t('dropText')}</p>
+      <p className="text-sm">{dragging ? t(keys.dropActive) : t(keys.dropText)}</p>
       <button
         type="button"
+        disabled={disabled}
         onClick={() => inputRef.current?.click()}
-        className={`${controlClassName} px-4 font-medium`}
+        className={`${controlClassName} px-4 font-medium disabled:opacity-60`}
       >
-        {t('choose')}
+        {t(keys.choose)}
       </button>
       <p className="text-muted-foreground text-xs">{t('hint')}</p>
       <input
         ref={inputRef}
         type="file"
-        multiple
+        multiple={!single}
         hidden
         tabIndex={-1}
+        disabled={disabled}
         accept={ACCEPTED_EXTENSIONS}
-        aria-label={t('choose')}
+        aria-label={t(keys.choose)}
         onChange={handleChange}
       />
     </div>

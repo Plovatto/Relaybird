@@ -8,10 +8,11 @@ import { type Membership, useCan, useCurrentOrg } from '@/components/session/ses
 import { EmptyState } from '@/components/states/empty-state';
 import { ErrorState } from '@/components/states/error-state';
 import { Skeleton } from '@/components/states/skeleton';
-import { Link } from '@/i18n/navigation';
+import { Link, useRouter } from '@/i18n/navigation';
 import { ApiError } from '@/lib/api/api-error';
 import { type DocumentDetail, useDocument } from '@/lib/api/documents';
 import { useApiErrorMessage } from '@/lib/api/use-api-error-message';
+import { DocumentActions } from './document-actions';
 import { DocumentActiveSwitch } from './document-active-switch';
 import { DocumentChunks } from './document-chunks';
 import { DocumentRenameForm } from './document-rename-form';
@@ -95,6 +96,7 @@ function DocumentDetailContent({ organization, document }: DocumentDetailContent
   const t = useTranslations('Knowledge');
   const tDetail = useTranslations('DocumentDetail');
   const canWrite = useCan('documents:write');
+  const router = useRouter();
   const showPreviousVersionNote = document.status === 'failed' && document.version > 0;
 
   return (
@@ -106,6 +108,15 @@ function DocumentDetailContent({ organization, document }: DocumentDetailContent
             {t('inactive')}
           </span>
         )}
+        {canWrite ? (
+          <div className="ml-auto">
+            <DocumentActions
+              orgId={organization.id}
+              document={document}
+              onDeleted={() => router.push(KNOWLEDGE_HREF)}
+            />
+          </div>
+        ) : null}
       </div>
       <Metadata organization={organization} document={document} />
       {showPreviousVersionNote ? (

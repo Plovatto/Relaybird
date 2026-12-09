@@ -12,7 +12,7 @@ import {
 import type { RealtimeEventPayload } from '@/lib/realtime/events';
 import { useRealtimeStatus } from '@/lib/realtime/use-realtime';
 import { apiClient } from './client';
-import { unwrap } from './unwrap';
+import { unwrap, unwrapEmpty } from './unwrap';
 
 type DocumentList = components['schemas']['DocumentListResponse'];
 
@@ -32,9 +32,25 @@ export const CHUNK_PAGE_SIZE = 20;
 export const PENDING_POLL_INTERVAL_MS = 5000;
 
 const PENDING_STATUSES: readonly DocumentStatus[] = ['queued', 'processing'];
+const REPLACEABLE_SOURCE_TYPES: readonly DocumentSourceType[] = ['pdf', 'docx', 'txt', 'md'];
 
 const isPending = ({ status }: Pick<DocumentSummary, 'status'>) =>
   PENDING_STATUSES.includes(status);
+
+export const canReprocessDocument = ({
+  status,
+  sourceType,
+}: Pick<DocumentSummary, 'status' | 'sourceType'>) =>
+  status === 'failed' || (status === 'ready' && sourceType === 'url');
+
+export const canReplaceDocument = ({ sourceType }: Pick<DocumentSummary, 'sourceType'>) =>
+  REPLACEABLE_SOURCE_TYPES.includes(sourceType);
+
+function multipartFile(file: File) {
+  const form = new FormData();
+  form.append('file', file);
+  return { body: { file: file.name }, bodySerializer: () => form };
+}
 
 export const documentsKey = (orgId: string) => [orgId, 'documents'] as const;
 export const documentListsKey = (orgId: string) => [...documentsKey(orgId), 'list'] as const;
@@ -138,17 +154,13 @@ export function useUploadDocument(orgId: string) {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (file: File) => {
-      const form = new FormData();
-      form.append('file', file);
-      return unwrap(
+    mutationFn: async (file: File) =>
+      unwrap(
         await apiClient.POST('/api/orgs/{orgId}/documents', {
           params: { path: { orgId } },
-          body: { file: file.name },
-          bodySerializer: () => form,
+          ...multipartFile(file),
         }),
-      );
-    },
+      ),
     onSuccess: () =>
       Promise.all([
         queryClient.invalidateQueries({ queryKey: documentListsKey(orgId) }),
@@ -157,8 +169,61 @@ export function useUploadDocument(orgId: string) {
   });
 }
 
+export function useReprocessDocument(orgId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (documentId: string) =>
+      unwrap(
+        await apiClient.POST('/api/orgs/{orgId}/documents/{id}/reprocess', {
+          params: { path: { orgId, id: documentId } },
+        }),
+      ),
+    onSuccess: (document) => applyQueuedDocument(queryClient, orgId, document),
+  });
+}
+
+export function useReplaceDocumentFile(orgId: string, documentId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (file: File) =>
+      unwrap(
+        await apiClient.PUT('/api/orgs/{orgId}/documents/{id}/file', {
+          params: { path: { orgId, id: documentId } },
+          ...multipartFile(file),
+        }),
+      ),
+    onSuccess: (document) => {
+      applyQueuedDocument(queryClient, orgId, document);
+      return queryClient.invalidateQueries({ queryKey: documentUsageKey(orgId) });
+    },
+  });
+}
+
+export function useDeleteDocument(orgId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (documentId: string) =>
+      unwrapEmpty(
+        await apiClient.DELETE('/api/orgs/{orgId}/documents/{id}', {
+          params: { path: { orgId, id: documentId } },
+        }),
+      ),
+    onSuccess: (_result, documentId) => {
+      removeDocumentFromLists(queryClient, orgId, documentId);
+      queryClient.removeQueries({ queryKey: documentKey(orgId, documentId) });
+      return queryClient.invalidateQueries({ queryKey: documentUsageKey(orgId) });
+    },
+  });
+}
+
 type DocumentListPatch = Partial<
-  Pick<DocumentSummary, 'title' | 'isActive' | 'status' | 'progress' | 'errorCode'>
+  Pick<
+    DocumentSummary,
+    'title' | 'isActive' | 'status' | 'progress' | 'errorCode' | 'sizeBytes' | 'sourceType'
+  >
 >;
 
 function listedDocuments(queryClient: QueryClient, orgId: string): DocumentSummary[] {
@@ -190,6 +255,31 @@ function patchDocumentInLists(
     );
   }
   return listed;
+}
+
+function removeDocumentFromLists(queryClient: QueryClient, orgId: string, documentId: string) {
+  queryClient.setQueriesData<InfiniteData<DocumentList>>(
+    { queryKey: documentListsKey(orgId) },
+    (data) =>
+      data && {
+        ...data,
+        pages: data.pages.map((page) => ({
+          ...page,
+          items: page.items.filter((item) => item.id !== documentId),
+        })),
+      },
+  );
+}
+
+function applyQueuedDocument(queryClient: QueryClient, orgId: string, document: DocumentDetail) {
+  queryClient.setQueryData(documentKey(orgId, document.id), document);
+  patchDocumentInLists(queryClient, orgId, document.id, {
+    status: document.status,
+    progress: document.progress,
+    errorCode: document.errorCode,
+    sizeBytes: document.sizeBytes,
+    sourceType: document.sourceType,
+  });
 }
 
 export function findCachedDocumentTitle(
