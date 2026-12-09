@@ -17,6 +17,13 @@ export type NavItem = Readonly<{
   permission?: PermissionKey;
 }>;
 
+const accountItem: NavItem = {
+  key: 'account',
+  href: '/app/account',
+  matchPrefix: '/app/account',
+  icon: LuCircleUser,
+};
+
 export const navItems: readonly NavItem[] = [
   {
     key: 'inbox',
@@ -53,9 +60,13 @@ export const navItems: readonly NavItem[] = [
     icon: LuSettings,
     permission: 'org:read',
   },
-  { key: 'account', href: '/app/account', matchPrefix: '/app/account', icon: LuCircleUser },
+  accountItem,
 ];
 
 export function isNavItemActive(item: NavItem, pathname: string): boolean {
   return pathname === item.matchPrefix || pathname.startsWith(`${item.matchPrefix}/`);
+}
+
+export function isAccountPage(pathname: string): boolean {
+  return isNavItemActive(accountItem, pathname);
 }
