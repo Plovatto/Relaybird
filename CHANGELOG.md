@@ -32,6 +32,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Organization danger zone on the settings page, visible to the owner only: transfer ownership to an admin chosen from the members, and delete the organization by typing its exact name, both confirming the password; after the last organization is deleted the shell offers to create a new one (#35).
 - Invitation acceptance page at `/invite/[token]`: shows the organization, role and label, sends signed-out visitors to log in or sign up and back, accepts for signed-in users and makes the new organization current, with clear invalid and already-member states (#34)
 - Knowledge base page at `/app/knowledge` with a document list (type, size, status with progress and translated failure code, chunk count, date and uploader), debounced title search, load more, a plan usage summary for documents, storage and chunks, and Documents and FAQ tabs (#47).
+- Document detail page at `/app/knowledge/[documentId]` with metadata, status, the extracted chunks with load more, a note when a failed document still has its previous version in use, and a not found state; owners and admins can rename the document and turn it on or off for the assistant with a switch (#48).
 
 ### Fixed
 

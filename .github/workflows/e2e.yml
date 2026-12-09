@@ -73,6 +73,7 @@ jobs:
           R2_ACCESS_KEY_ID: e2e
           R2_SECRET_ACCESS_KEY: e2e
           R2_BUCKET_NAME: e2e
+          STORAGE_DRIVER: memory
           LLM_PROVIDER: fake
           PLATFORM_DAILY_LLM_LIMIT: 1000
           PLATFORM_DAILY_EMBED_LIMIT: 5000

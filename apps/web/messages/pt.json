@@ -314,6 +314,23 @@
       "PROCESSING_FAILED": "O processamento falhou. Tente novamente mais tarde."
     }
   },
+  "DocumentDetail": {
+    "back": "Voltar para a base de conhecimento",
+    "notFoundTitle": "Documento não encontrado",
+    "notFoundDescription": "Este documento não existe ou foi removido.",
+    "detailsLabel": "Detalhes do documento",
+    "source": "Origem",
+    "version": "Versão",
+    "previousVersionNote": "A versão anterior deste documento continua em uso pelo assistente.",
+    "renameLabel": "Título",
+    "renameSave": "Salvar título",
+    "activeLabel": "Usar nas respostas",
+    "activeDescription": "Quando desligado, o assistente deixa de usar este documento. O conteúdo é mantido.",
+    "chunksTitle": "Conteúdo extraído",
+    "chunksEmpty": "Nenhum conteúdo foi extraído ainda.",
+    "chunkPosition": "Trecho {position}",
+    "chunkTokens": "{count} tokens"
+  },
   "PlanLimit": {
     "PLAN_LIMIT_REACHED": "Limite do plano atingido: {used} de {limit} vagas estão ocupadas por membros e convites pendentes."
   },

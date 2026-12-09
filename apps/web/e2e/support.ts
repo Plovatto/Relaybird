@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import {
   type APIRequestContext,
@@ -72,6 +74,44 @@ export async function createInvite(
 export async function acceptInvite(request: APIRequestContext, token: string) {
   const response = await postJson(request, `/api/invites/${token}/accept`);
   expect(response.status()).toBe(200);
+}
+
+export function readFixture(name: string): Buffer {
+  return readFileSync(path.resolve('e2e', 'fixtures', name));
+}
+
+export type UploadedDocument = Readonly<{ id: string; organizationId: string }>;
+
+export async function uploadDocument(
+  request: APIRequestContext,
+  file: Readonly<{ name: string; mimeType: string; buffer: Buffer }>,
+): Promise<UploadedDocument> {
+  const organizationId = await currentOrganizationId(request);
+  const response = await request.post(`${API_URL}/api/orgs/${organizationId}/documents`, {
+    headers: { Origin: WEB_ORIGIN },
+    multipart: { file },
+  });
+  expect(response.status()).toBe(202);
+  const { id } = (await response.json()) as { id: string };
+  return { id, organizationId };
+}
+
+export async function waitForDocumentStatus(
+  request: APIRequestContext,
+  document: UploadedDocument,
+  status: 'ready' | 'failed',
+) {
+  await expect
+    .poll(
+      async () => {
+        const response = await request.get(
+          `${API_URL}/api/orgs/${document.organizationId}/documents/${document.id}`,
+        );
+        return ((await response.json()) as { status: string }).status;
+      },
+      { timeout: 30_000 },
+    )
+    .toBe(status);
 }
 
 export async function addMember(
