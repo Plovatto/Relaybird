@@ -120,9 +120,8 @@ describe('PlaygroundPage', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Ask' }));
 
-    expect(
-      await screen.findByText('Orders ship within two business days. [1]'),
-    ).toBeInTheDocument();
+    expect(await screen.findByText(/^Orders ship within two business days\./)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Source: handbook.txt/ })).toBeInTheDocument();
     expect(screen.getByText('When do orders ship?')).toBeInTheDocument();
     const chunks = within(screen.getByRole('region', { name: 'Retrieved chunks' }));
     expect(chunks.getByText('Similarity threshold: 0.65')).toBeInTheDocument();

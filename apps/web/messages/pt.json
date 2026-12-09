@@ -233,8 +233,17 @@
     },
     "ask": "Perguntar",
     "asking": "Consultando o assistente",
+    "clear": "Limpar conversa",
+    "thread": "Conversa",
     "answerTitle": "Resposta",
     "askedQuestion": "Sua pergunta",
+    "rewrittenAs": "Buscada como: {question}",
+    "announcement": "{outcome}. {answer}",
+    "citation": {
+      "label": "Fonte: {title}",
+      "openSource": "Abrir fonte",
+      "newTab": "(abre em uma nova aba)"
+    },
     "outcomes": {
       "answered": "Respondida",
       "cached": "Em cache",
