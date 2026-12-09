@@ -221,6 +221,62 @@
     "save": "Salvar alterações",
     "saved": "Alterações salvas."
   },
+  "Playground": {
+    "title": "Testar assistente",
+    "description": "Faça uma pergunta ao assistente e veja quais trechos da sua base de conhecimento ele usou. Perguntas respondidas contam nas respostas de IA do mês.",
+    "question": "Pergunta",
+    "questionHint": "{count} de {max} caracteres. Pressione Enter para enviar e Shift+Enter para quebrar a linha.",
+    "locale": "Idioma da resposta",
+    "locales": {
+      "pt": "Português",
+      "en": "Inglês"
+    },
+    "ask": "Perguntar",
+    "asking": "Consultando o assistente",
+    "answerTitle": "Resposta",
+    "askedQuestion": "Sua pergunta",
+    "outcomes": {
+      "answered": "Respondida",
+      "cached": "Em cache",
+      "no_match": "Sem correspondência",
+      "fallback": "Resposta alternativa",
+      "quota_exceeded": "Cota excedida",
+      "ai_unavailable": "IA indisponível",
+      "handoff_requested": "Transferência pedida"
+    },
+    "outcomeDescriptions": {
+      "answered": "A resposta foi escrita a partir dos trechos abaixo e suas citações foram conferidas.",
+      "cached": "Esta resposta veio do cache de respostas.",
+      "no_match": "Nenhum trecho atingiu o limiar de similaridade, então o assistente mostrou a mensagem alternativa sem chamar o modelo.",
+      "fallback": "A resposta do modelo não passou na validação, então o assistente mostrou a mensagem alternativa.",
+      "quota_exceeded": "O limite mensal de respostas de IA acabou, então o assistente mostrou a mensagem alternativa.",
+      "ai_unavailable": "O serviço de IA não conseguiu responder agora, então o assistente mostrou a mensagem alternativa.",
+      "handoff_requested": "A pergunta pede uma pessoa, então o assistente não chamou o modelo."
+    },
+    "handoffNote": "A transferência para uma pessoa está ligada: o visitante receberia a oferta de falar com alguém neste ponto.",
+    "chunks": {
+      "title": "Trechos recuperados",
+      "threshold": "Limiar de similaridade: {threshold}",
+      "empty": "Nenhum trecho foi recuperado para esta pergunta.",
+      "position": "Trecho {ordinal}",
+      "score": "Pontuação {score}",
+      "passed": "Acima do limiar",
+      "below": "Abaixo do limiar"
+    },
+    "details": {
+      "title": "Detalhes da execução",
+      "rewrite": "Reescrita da pergunta",
+      "search": "Busca",
+      "generation": "Geração",
+      "total": "Total",
+      "model": "Modelo",
+      "milliseconds": "{count} ms"
+    },
+    "quota": {
+      "label": "Respostas de IA neste mês",
+      "value": "{used} de {limit}"
+    }
+  },
   "AuditLog": {
     "title": "Registro de auditoria",
     "filters": {

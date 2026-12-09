@@ -119,6 +119,28 @@ describe('AssistantSettings', () => {
     );
   });
 
+  it('RF-UI-04 VALIDATION_FAILED fields map onto inputs', async () => {
+    mockApi('owner');
+    put.mockResolvedValue(
+      apiFailure(400, 'VALIDATION_FAILED', {
+        fields: { name: ['Name is not allowed.'], 'welcome.pt': ['Message is not allowed.'] },
+      }),
+    );
+    renderInSession(<AssistantSettings />);
+    fireEvent.change(await screen.findByLabelText('Assistant name'), { target: { value: 'Bad' } });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Save changes' }));
+
+    expect(await screen.findByText('Name is not allowed.')).toBeInTheDocument();
+    expect(screen.getByText('Message is not allowed.')).toBeInTheDocument();
+    expect(screen.getByLabelText('Assistant name')).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByLabelText('Welcome message (Portuguese)')).toHaveAttribute(
+      'aria-invalid',
+      'true',
+    );
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
   it('RF-UI-02 an agent sees a no-access state and the settings are never requested', async () => {
     mockApi('agent');
     renderInSession(<AssistantSettings />);

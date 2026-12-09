@@ -221,6 +221,62 @@
     "save": "Save changes",
     "saved": "Changes saved."
   },
+  "Playground": {
+    "title": "Playground",
+    "description": "Ask the assistant a question and see which passages of your knowledge base it used. Answered questions count toward your monthly AI replies.",
+    "question": "Question",
+    "questionHint": "{count} of {max} characters. Press Enter to send and Shift+Enter for a new line.",
+    "locale": "Answer language",
+    "locales": {
+      "pt": "Portuguese",
+      "en": "English"
+    },
+    "ask": "Ask",
+    "asking": "Asking the assistant",
+    "answerTitle": "Answer",
+    "askedQuestion": "Your question",
+    "outcomes": {
+      "answered": "Answered",
+      "cached": "Cached",
+      "no_match": "No match",
+      "fallback": "Fallback",
+      "quota_exceeded": "Quota exceeded",
+      "ai_unavailable": "AI unavailable",
+      "handoff_requested": "Handoff requested"
+    },
+    "outcomeDescriptions": {
+      "answered": "The answer was written from the passages below and its citations were checked.",
+      "cached": "This answer was served from the answer cache.",
+      "no_match": "No passage reached the similarity threshold, so the assistant showed its fallback message without calling the model.",
+      "fallback": "The model's reply did not pass validation, so the assistant showed its fallback message.",
+      "quota_exceeded": "The monthly limit of AI replies is used up, so the assistant showed its fallback message.",
+      "ai_unavailable": "The AI service could not answer right now, so the assistant showed its fallback message.",
+      "handoff_requested": "The question asks for a person, so the assistant skipped the model."
+    },
+    "handoffNote": "Human handoff is on: a visitor would be offered a person at this point.",
+    "chunks": {
+      "title": "Retrieved chunks",
+      "threshold": "Similarity threshold: {threshold}",
+      "empty": "No chunks were retrieved for this question.",
+      "position": "Chunk {ordinal}",
+      "score": "Score {score}",
+      "passed": "Above threshold",
+      "below": "Below threshold"
+    },
+    "details": {
+      "title": "Run details",
+      "rewrite": "Question rewrite",
+      "search": "Search",
+      "generation": "Generation",
+      "total": "Total",
+      "model": "Model",
+      "milliseconds": "{count} ms"
+    },
+    "quota": {
+      "label": "AI replies this month",
+      "value": "{used} of {limit}"
+    }
+  },
   "AuditLog": {
     "title": "Audit log",
     "filters": {
