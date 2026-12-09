@@ -6,6 +6,7 @@ import { LuEllipsisVertical } from 'react-icons/lu';
 import { menuItemClassName } from '@/components/app-shell/menu-item-class-name';
 import { usePopupMenu } from '@/components/app-shell/use-popup-menu';
 import {
+  canReplaceDocument,
   canReprocessDocument,
   type DocumentSummary,
   useReprocessDocument,
@@ -13,9 +14,12 @@ import {
 import { useApiErrorMessage } from '@/lib/api/use-api-error-message';
 import { cn } from '@/lib/cn';
 import { DeleteDocumentDialog } from './delete-document-dialog';
+import { ReplaceDocumentDialog } from './replace-document-dialog';
 import { useFixedMenuAnchor } from './use-fixed-menu-anchor';
 
 const ITEM_SELECTOR = '[role="menuitem"]';
+
+type ActionDialog = 'replace' | 'delete';
 
 type DocumentActionsProps = Readonly<{
   orgId: string;
@@ -27,7 +31,7 @@ export function DocumentActions({ orgId, document, onDeleted }: DocumentActionsP
   const t = useTranslations('Knowledge.actions');
   const getMessage = useApiErrorMessage();
   const reprocess = useReprocessDocument(orgId);
-  const [deleting, setDeleting] = useState(false);
+  const [dialog, setDialog] = useState<ActionDialog>();
   const {
     menuId,
     open,
@@ -88,13 +92,27 @@ export function DocumentActions({ orgId, document, onDeleted }: DocumentActionsP
               {t(document.sourceType === 'url' ? 'refresh' : 'reprocess')}
             </button>
           ) : null}
+          {canReplaceDocument(document) ? (
+            <button
+              type="button"
+              role="menuitem"
+              tabIndex={-1}
+              onClick={() => {
+                close(true);
+                setDialog('replace');
+              }}
+              className={menuItemClassName}
+            >
+              {t('replace')}
+            </button>
+          ) : null}
           <button
             type="button"
             role="menuitem"
             tabIndex={-1}
             onClick={() => {
               close(true);
-              setDeleting(true);
+              setDialog('delete');
             }}
             className={cn(menuItemClassName, 'text-red-700 dark:text-red-300')}
           >
@@ -107,12 +125,19 @@ export function DocumentActions({ orgId, document, onDeleted }: DocumentActionsP
           {getMessage(reprocess.error)}
         </p>
       ) : null}
-      {deleting ? (
+      {dialog === 'replace' ? (
+        <ReplaceDocumentDialog
+          orgId={orgId}
+          document={document}
+          onClose={() => setDialog(undefined)}
+        />
+      ) : null}
+      {dialog === 'delete' ? (
         <DeleteDocumentDialog
           orgId={orgId}
           document={document}
           onDeleted={onDeleted}
-          onClose={() => setDeleting(false)}
+          onClose={() => setDialog(undefined)}
         />
       ) : null}
     </div>
