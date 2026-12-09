@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { LuEllipsisVertical } from 'react-icons/lu';
 import { menuItemClassName } from '@/components/app-shell/menu-item-class-name';
 import { usePopupMenu } from '@/components/app-shell/use-popup-menu';
@@ -44,6 +44,16 @@ export function DocumentActions({ orgId, document, onDeleted }: DocumentActionsP
     onMenuKeyDown,
   } = usePopupMenu(ITEM_SELECTOR);
   const { style, measure } = useFixedMenuAnchor(buttonRef, open, () => close(false));
+  const dialogWasOpen = useRef(false);
+
+  useEffect(() => {
+    if (dialog !== undefined) {
+      dialogWasOpen.current = true;
+    } else if (dialogWasOpen.current) {
+      dialogWasOpen.current = false;
+      buttonRef.current?.focus();
+    }
+  }, [dialog, buttonRef]);
 
   return (
     <div ref={rootRef} className="flex flex-col items-start gap-1">
