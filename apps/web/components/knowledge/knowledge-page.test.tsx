@@ -128,4 +128,12 @@ describe('KnowledgePage', () => {
     fireEvent.keyDown(screen.getByRole('tab', { name: 'Documents' }), { key: 'ArrowLeft' });
     expect(navigation.replace).toHaveBeenLastCalledWith('/app/knowledge?tab=faq');
   });
+
+  it('RF-UI-02 owners see the upload controls on the documents tab', async () => {
+    mockApi('owner');
+    renderInSession(<KnowledgePage />);
+
+    expect(await screen.findByRole('group', { name: 'Add documents' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Choose files' })).toBeInTheDocument();
+  });
 });

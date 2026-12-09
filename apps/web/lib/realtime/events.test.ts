@@ -20,6 +20,17 @@ describe('realtime events', () => {
     expect(parseRealtimeEvent('member:removed', null)).toBeUndefined();
   });
 
+  it('RF-DOC-14 accepts a document failure code and drops an unknown one', () => {
+    const failed = { documentId: 'doc-1', status: 'failed', progress: 40 };
+
+    expect(
+      parseRealtimeEvent('document:status', { ...failed, errorCode: 'DOCUMENT_ENCRYPTED' }),
+    ).toEqual({ ...failed, errorCode: 'DOCUMENT_ENCRYPTED' });
+    expect(
+      parseRealtimeEvent('document:status', { ...failed, errorCode: 'SOMETHING_ELSE' }),
+    ).toBeUndefined();
+  });
+
   it('parses member:removed', () => {
     expect(parseRealtimeEvent('member:removed', { orgId: 'org-1' })).toEqual({ orgId: 'org-1' });
   });
