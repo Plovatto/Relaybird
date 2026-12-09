@@ -14,6 +14,8 @@ const AGENT_PERMISSIONS: PermissionKey[] = [
 const ADMIN_PERMISSIONS: PermissionKey[] = [
   ...AGENT_PERMISSIONS,
   'documents:write',
+  'assistant:read',
+  'assistant:write',
   'org:read',
   'org:write',
   'members:read',

@@ -15,6 +15,7 @@ const EVENT_TYPES = [
   'document.created',
   'document.replaced',
   'document.deleted',
+  'assistant.updated',
 ];
 
 describe('audit event types', () => {

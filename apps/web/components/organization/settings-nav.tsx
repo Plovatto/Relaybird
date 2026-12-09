@@ -10,13 +10,14 @@ import { Link, usePathname } from '@/i18n/navigation';
 import { cn } from '@/lib/cn';
 
 type SettingsNavItem = Readonly<{
-  key: 'organization' | 'team';
+  key: 'organization' | 'assistant' | 'team';
   href: string;
   permission: PermissionKey;
 }>;
 
 const settingsNavItems: readonly SettingsNavItem[] = [
   { key: 'organization', href: '/app/settings/organization', permission: 'org:read' },
+  { key: 'assistant', href: '/app/settings/assistant', permission: 'assistant:read' },
   { key: 'team', href: '/app/settings/team', permission: 'members:read' },
 ];
 
