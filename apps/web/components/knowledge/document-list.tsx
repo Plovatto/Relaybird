@@ -12,6 +12,7 @@ import { type DocumentSummary, useDocuments } from '@/lib/api/documents';
 import { useApiErrorMessage } from '@/lib/api/use-api-error-message';
 import { useDebouncedValue } from '@/lib/use-debounced-value';
 import { DocumentStatusBadge } from './document-status-badge';
+import { LoadMoreButton } from './load-more-button';
 import { useFormatBytes } from './use-format-bytes';
 
 const SEARCH_DEBOUNCE_MS = 300;
@@ -130,16 +131,11 @@ function DocumentResults({ organization, search }: DocumentResultsProps) {
     return (
       <>
         <DocumentsTable organization={organization} documents={documents} />
-        {hasNextPage ? (
-          <button
-            type="button"
-            onClick={() => void fetchNextPage()}
-            disabled={isFetchingNextPage}
-            className={`${controlClassName} self-center px-4 font-medium`}
-          >
-            {isFetchingNextPage ? t('loadingMore') : t('loadMore')}
-          </button>
-        ) : null}
+        <LoadMoreButton
+          hasNextPage={hasNextPage}
+          loading={isFetchingNextPage}
+          onClick={() => void fetchNextPage()}
+        />
       </>
     );
   }

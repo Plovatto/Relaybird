@@ -11,6 +11,7 @@ vi.mock('@/lib/api/client', () => ({
 
 const navigation = vi.hoisted(() => ({
   tab: null as string | null,
+  question: null as string | null,
   replace: vi.fn(),
 }));
 
@@ -24,7 +25,11 @@ vi.mock('@/i18n/navigation', async () => {
 });
 
 vi.mock('next/navigation', () => ({
-  useSearchParams: () => new URLSearchParams(navigation.tab ? { tab: navigation.tab } : {}),
+  useSearchParams: () =>
+    new URLSearchParams({
+      ...(navigation.tab ? { tab: navigation.tab } : {}),
+      ...(navigation.question === null ? {} : { question: navigation.question }),
+    }),
 }));
 
 const get = vi.mocked(apiClient.GET) as unknown as ReturnType<typeof vi.fn>;
@@ -52,6 +57,7 @@ describe('KnowledgePage', () => {
     localStorage.clear();
     get.mockReset();
     navigation.tab = null;
+    navigation.question = null;
     navigation.replace.mockReset();
   });
 
@@ -83,7 +89,7 @@ describe('KnowledgePage', () => {
     ).toBeInTheDocument();
   });
 
-  it('RF-UI-03 the FAQ tab is chosen by the query string and shows its placeholder', async () => {
+  it('RF-UI-03 the FAQ tab is chosen by the query string and shows its list', async () => {
     mockApi('owner');
     navigation.tab = 'faq';
     renderInSession(<KnowledgePage />);
@@ -92,8 +98,19 @@ describe('KnowledgePage', () => {
       'aria-selected',
       'true',
     );
-    expect(screen.getByText('FAQ is coming soon')).toBeInTheDocument();
+    expect(await screen.findByText('No FAQ pairs yet')).toBeInTheDocument();
     expect(screen.getByRole('tabpanel')).toBeInTheDocument();
+  });
+
+  it('RF-DOC-04 the question in the query string opens the FAQ form pre-filled', async () => {
+    mockApi('owner');
+    navigation.tab = 'faq';
+    navigation.question = 'Do you ship abroad?';
+    renderInSession(<KnowledgePage />);
+
+    expect(await screen.findByLabelText('Question', { selector: 'input' })).toHaveValue(
+      'Do you ship abroad?',
+    );
   });
 
   it('RF-UI-03 clicking a tab and pressing the arrow keys update the tab in the URL', async () => {

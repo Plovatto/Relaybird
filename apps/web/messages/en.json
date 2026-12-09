@@ -258,8 +258,27 @@
     "tabs": "Knowledge base sections",
     "tabDocuments": "Documents",
     "tabFaq": "FAQ",
-    "faqPlaceholderTitle": "FAQ is coming soon",
-    "faqPlaceholderDescription": "Question and answer pairs will be managed here.",
+    "faq": {
+      "listLabel": "FAQ pairs",
+      "add": "Add question",
+      "edit": "Edit",
+      "editLabel": "Edit question: {question}",
+      "delete": "Delete",
+      "deleteLabel": "Delete question: {question}",
+      "deleteTitle": "Delete FAQ pair",
+      "deleteDescription": "The assistant will stop using “{question}”. This cannot be undone.",
+      "deleteConfirm": "Delete pair",
+      "createFormLabel": "Add FAQ pair",
+      "editFormLabel": "Edit FAQ pair",
+      "question": "Question",
+      "answer": "Answer",
+      "counter": "{count} of {max} characters",
+      "save": "Save",
+      "cancel": "Cancel",
+      "emptyTitle": "No FAQ pairs yet",
+      "emptyWriterDescription": "Add common questions with their answers so the assistant replies consistently.",
+      "emptyAgentDescription": "FAQ pairs added by owners and admins will appear here."
+    },
     "searchLabel": "Search documents",
     "searchPlaceholder": "Search by title",
     "caption": "Documents of the knowledge base",
@@ -332,7 +351,9 @@
     "chunkTokens": "{count} tokens"
   },
   "PlanLimit": {
-    "PLAN_LIMIT_REACHED": "Plan limit reached: {used} of {limit} seats are used by members and pending invitations."
+    "PLAN_LIMIT_REACHED": "Plan limit reached: {used} of {limit} seats are used by members and pending invitations.",
+    "documents": "Plan limit reached: {used} of {limit} documents are in use. Delete a document to add another.",
+    "faqEntries": "Plan limit reached: {used} of {limit} FAQ pairs are in use. Delete a pair to add another."
   },
   "Invites": {
     "inviteMember": "Invite member",

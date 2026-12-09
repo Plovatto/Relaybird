@@ -258,8 +258,27 @@
     "tabs": "Seções da base de conhecimento",
     "tabDocuments": "Documentos",
     "tabFaq": "Perguntas frequentes",
-    "faqPlaceholderTitle": "Perguntas frequentes em breve",
-    "faqPlaceholderDescription": "Os pares de pergunta e resposta serão gerenciados aqui.",
+    "faq": {
+      "listLabel": "Perguntas frequentes",
+      "add": "Adicionar pergunta",
+      "edit": "Editar",
+      "editLabel": "Editar pergunta: {question}",
+      "delete": "Excluir",
+      "deleteLabel": "Excluir pergunta: {question}",
+      "deleteTitle": "Excluir pergunta frequente",
+      "deleteDescription": "O assistente deixará de usar “{question}”. Esta ação não pode ser desfeita.",
+      "deleteConfirm": "Excluir pergunta",
+      "createFormLabel": "Adicionar pergunta frequente",
+      "editFormLabel": "Editar pergunta frequente",
+      "question": "Pergunta",
+      "answer": "Resposta",
+      "counter": "{count} de {max} caracteres",
+      "save": "Salvar",
+      "cancel": "Cancelar",
+      "emptyTitle": "Nenhuma pergunta frequente ainda",
+      "emptyWriterDescription": "Adicione perguntas comuns com as respostas para o assistente responder sempre do mesmo jeito.",
+      "emptyAgentDescription": "As perguntas frequentes adicionadas por donos e administradores aparecerão aqui."
+    },
     "searchLabel": "Buscar documentos",
     "searchPlaceholder": "Buscar pelo título",
     "caption": "Documentos da base de conhecimento",
@@ -332,7 +351,9 @@
     "chunkTokens": "{count} tokens"
   },
   "PlanLimit": {
-    "PLAN_LIMIT_REACHED": "Limite do plano atingido: {used} de {limit} vagas estão ocupadas por membros e convites pendentes."
+    "PLAN_LIMIT_REACHED": "Limite do plano atingido: {used} de {limit} vagas estão ocupadas por membros e convites pendentes.",
+    "documents": "Limite do plano atingido: {used} de {limit} documentos em uso. Exclua um documento para adicionar outro.",
+    "faqEntries": "Limite do plano atingido: {used} de {limit} perguntas frequentes em uso. Exclua uma pergunta para adicionar outra."
   },
   "Invites": {
     "inviteMember": "Convidar membro",

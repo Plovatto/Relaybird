@@ -5,10 +5,10 @@ import { useTranslations } from 'next-intl';
 import type { KeyboardEvent } from 'react';
 import { RequirePermission } from '@/components/session/require-permission';
 import { useCurrentOrg } from '@/components/session/session-context';
-import { EmptyState } from '@/components/states/empty-state';
 import { usePathname, useRouter } from '@/i18n/navigation';
 import { cn } from '@/lib/cn';
 import { DocumentList } from './document-list';
+import { FaqEditor } from './faq-editor';
 import { UsageSummary } from './usage-summary';
 
 const TABS = ['documents', 'faq'] as const;
@@ -81,11 +81,8 @@ export function KnowledgePage() {
           })}
         </div>
         <div role="tabpanel" id={panelId(activeTab)} aria-labelledby={tabId(activeTab)}>
-          {activeTab === 'faq' ? (
-            <EmptyState
-              title={t('faqPlaceholderTitle')}
-              description={t('faqPlaceholderDescription')}
-            />
+          {activeTab === 'faq' && currentOrg ? (
+            <FaqEditor organization={currentOrg.organization} />
           ) : null}
           {activeTab === 'documents' && currentOrg ? (
             <DocumentList organization={currentOrg.organization} />

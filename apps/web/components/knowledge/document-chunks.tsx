@@ -4,9 +4,9 @@ import { useFormatter, useTranslations } from 'next-intl';
 import { EmptyState } from '@/components/states/empty-state';
 import { ErrorState } from '@/components/states/error-state';
 import { Skeleton } from '@/components/states/skeleton';
-import { controlClassName } from '@/components/team/control-class-name';
 import { useDocumentChunks } from '@/lib/api/documents';
 import { useApiErrorMessage } from '@/lib/api/use-api-error-message';
+import { LoadMoreButton } from './load-more-button';
 
 type DocumentChunksProps = Readonly<{
   orgId: string;
@@ -15,7 +15,6 @@ type DocumentChunksProps = Readonly<{
 
 function ChunkList({ orgId, documentId }: DocumentChunksProps) {
   const t = useTranslations('DocumentDetail');
-  const tList = useTranslations('Knowledge');
   const format = useFormatter();
   const getMessage = useApiErrorMessage();
   const { data, error, refetch, hasNextPage, isFetchingNextPage, fetchNextPage } =
@@ -43,16 +42,11 @@ function ChunkList({ orgId, documentId }: DocumentChunksProps) {
             </li>
           ))}
         </ol>
-        {hasNextPage ? (
-          <button
-            type="button"
-            onClick={() => void fetchNextPage()}
-            disabled={isFetchingNextPage}
-            className={`${controlClassName} self-center px-4 font-medium`}
-          >
-            {isFetchingNextPage ? tList('loadingMore') : tList('loadMore')}
-          </button>
-        ) : null}
+        <LoadMoreButton
+          hasNextPage={hasNextPage}
+          loading={isFetchingNextPage}
+          onClick={() => void fetchNextPage()}
+        />
       </>
     );
   }
