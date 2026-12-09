@@ -6,7 +6,7 @@ import { secondaryButtonClassName } from '@/components/forms/button-styles';
 import { type DocumentSummary, useReplaceDocumentFile } from '@/lib/api/documents';
 import { cn } from '@/lib/cn';
 import { UploadDropzone } from './upload-dropzone';
-import { UploadError } from './upload-queue';
+import { UploadError } from './upload-error';
 
 type ReplaceDocumentDialogProps = Readonly<{
   orgId: string;

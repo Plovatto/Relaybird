@@ -73,6 +73,7 @@
     "validation": {
       "required": "This field is required.",
       "email": "Enter a valid email address.",
+      "url": "Enter a valid address starting with http:// or https://.",
       "minLength": "Use at least {min} characters.",
       "maxLength": "Use at most {max} characters."
     }
@@ -338,6 +339,16 @@
       "deleteTitle": "Delete document",
       "deleteDescription": "The assistant will stop using “{title}” and its file and content will be removed. This cannot be undone.",
       "deleteConfirm": "Delete document"
+    },
+    "import": {
+      "openUrl": "Import URL",
+      "cancel": "Cancel",
+      "submit": "Import",
+      "url": {
+        "title": "Import URL",
+        "label": "Page address",
+        "hint": "A public page that starts with http:// or https://."
+      }
     },
     "announcements": {
       "ready": "{title} is ready.",

@@ -73,6 +73,7 @@
     "validation": {
       "required": "Este campo é obrigatório.",
       "email": "Informe um e-mail válido.",
+      "url": "Informe um endereço válido começando com http:// ou https://.",
       "minLength": "Use pelo menos {min} caracteres.",
       "maxLength": "Use no máximo {max} caracteres."
     }
@@ -338,6 +339,16 @@
       "deleteTitle": "Excluir documento",
       "deleteDescription": "O assistente deixará de usar “{title}” e o arquivo e o conteúdo serão removidos. Esta ação não pode ser desfeita.",
       "deleteConfirm": "Excluir documento"
+    },
+    "import": {
+      "openUrl": "Importar URL",
+      "cancel": "Cancelar",
+      "submit": "Importar",
+      "url": {
+        "title": "Importar URL",
+        "label": "Endereço da página",
+        "hint": "Uma página pública que comece com http:// ou https://."
+      }
     },
     "announcements": {
       "ready": "{title} está pronto.",
