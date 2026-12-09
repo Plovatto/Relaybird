@@ -12,6 +12,7 @@ import { type DocumentSummary, useDocuments } from '@/lib/api/documents';
 import { useApiErrorMessage } from '@/lib/api/use-api-error-message';
 import { useDebouncedValue } from '@/lib/use-debounced-value';
 import { DocumentStatusBadge } from './document-status-badge';
+import { DocumentUpload } from './document-upload';
 import { LoadMoreButton } from './load-more-button';
 import { useFormatBytes } from './use-format-bytes';
 
@@ -149,11 +150,13 @@ export function DocumentList({
   organization,
 }: Readonly<{ organization: Membership['organization'] }>) {
   const t = useTranslations('Knowledge');
+  const canWrite = useCan('documents:write');
   const [searchInput, setSearchInput] = useState('');
   const search = useDebouncedValue(searchInput.trim(), SEARCH_DEBOUNCE_MS);
 
   return (
     <div className="flex flex-col gap-4">
+      {canWrite ? <DocumentUpload orgId={organization.id} /> : null}
       <input
         type="search"
         aria-label={t('searchLabel')}
