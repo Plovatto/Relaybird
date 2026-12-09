@@ -48,6 +48,15 @@ describe('SettingsNav', () => {
     );
   });
 
+  it.each(['owner', 'admin'] as const)('RF-UI-02 %s sees the assistant section', (role) => {
+    renderNav(role);
+
+    expect(screen.getByRole('link', { name: 'Assistant' })).toHaveAttribute(
+      'href',
+      '/en/app/settings/assistant',
+    );
+  });
+
   it('RF-UI-02 an agent sees no settings sections', () => {
     renderNav('agent');
 

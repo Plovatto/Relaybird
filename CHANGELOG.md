@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Assistant settings page at `/app/settings/assistant` for owners and admins: name, tone, welcome and fallback messages in Portuguese and English with character counters, a similarity threshold slider with its value shown, a human handoff switch and extra instructions, saved through the assistant settings API (#70).
 - Safe Markdown renderer for assistant answers: a linear-time parser and a `SafeMarkdown` component that render paragraphs, line breaks, bold, italic, ordered and unordered lists, `https` links (new tab, `noopener noreferrer nofollow`) and `[n]` citation markers through a callback, while raw HTML, `javascript:` and `http:` links and any other syntax stay plain text (#69).
 
 ## [0.2.0] - 2026-12-09

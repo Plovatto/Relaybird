@@ -24,6 +24,7 @@ export function useFieldRules() {
 
     return {
       text,
+      optionalText: (max: number) => z.string().trim().max(max, t('maxLength', { max })),
       email: (max: number) =>
         z
           .string()
