@@ -85,6 +85,43 @@ describe('useApiErrorMessage', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('10 of 10 seats');
   });
 
+  it('RN-07 shows the used and limit values for the documents resource', () => {
+    renderMessage(
+      new ApiError({
+        status: 422,
+        code: 'PLAN_LIMIT_REACHED',
+        details: { resource: 'documents', limit: 10, used: 10 },
+      }),
+    );
+
+    expect(screen.getByRole('alert')).toHaveTextContent('10 of 10 documents');
+  });
+
+  it('RN-07 shows the used and limit values for the FAQ pairs resource in pt', () => {
+    renderMessage(
+      new ApiError({
+        status: 422,
+        code: 'PLAN_LIMIT_REACHED',
+        details: { resource: 'faqEntries', limit: 1000, used: 1000 },
+      }),
+      'pt',
+    );
+
+    expect(screen.getByRole('alert')).toHaveTextContent('1000 de 1000 perguntas frequentes');
+  });
+
+  it('RN-07 falls back to the generic message for a resource without its own text', () => {
+    renderMessage(
+      new ApiError({
+        status: 422,
+        code: 'PLAN_LIMIT_REACHED',
+        details: { resource: 'storageBytes', limit: 100, used: 100 },
+      }),
+    );
+
+    expect(screen.getByRole('alert')).toHaveTextContent(en.Errors.PLAN_LIMIT_REACHED);
+  });
+
   it('RN-06 falls back to the generic plan limit message without the values', () => {
     renderMessage(new ApiError({ status: 422, code: 'PLAN_LIMIT_REACHED' }));
 

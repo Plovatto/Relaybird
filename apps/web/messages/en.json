@@ -332,7 +332,9 @@
     "chunkTokens": "{count} tokens"
   },
   "PlanLimit": {
-    "PLAN_LIMIT_REACHED": "Plan limit reached: {used} of {limit} seats are used by members and pending invitations."
+    "PLAN_LIMIT_REACHED": "Plan limit reached: {used} of {limit} seats are used by members and pending invitations.",
+    "documents": "Plan limit reached: {used} of {limit} documents are in use. Delete a document to add another.",
+    "faqEntries": "Plan limit reached: {used} of {limit} FAQ pairs are in use. Delete a pair to add another."
   },
   "Invites": {
     "inviteMember": "Invite member",

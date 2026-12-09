@@ -16,8 +16,14 @@ function getRetryCode(error: ApiError): (typeof RETRY_CODES)[number] | undefined
   return RETRY_CODES.find((code) => code === error.code);
 }
 
-function getPlanLimit(error: ApiError): { used: number; limit: number } | undefined {
-  const { used, limit } = error.details;
+const PLAN_LIMIT_RESOURCES = ['documents', 'faqEntries'] as const;
+
+type PlanLimitKey = 'PLAN_LIMIT_REACHED' | (typeof PLAN_LIMIT_RESOURCES)[number];
+
+function getPlanLimit(
+  error: ApiError,
+): { key: PlanLimitKey; used: number; limit: number } | undefined {
+  const { used, limit, resource } = error.details;
   if (
     error.code !== 'PLAN_LIMIT_REACHED' ||
     typeof used !== 'number' ||
@@ -25,7 +31,11 @@ function getPlanLimit(error: ApiError): { used: number; limit: number } | undefi
   ) {
     return undefined;
   }
-  return { used, limit };
+  if (resource === undefined) {
+    return { key: 'PLAN_LIMIT_REACHED', used, limit };
+  }
+  const key = PLAN_LIMIT_RESOURCES.find((known) => known === resource);
+  return key ? { key, used, limit } : undefined;
 }
 
 export function useApiErrorMessage() {
@@ -43,7 +53,7 @@ export function useApiErrorMessage() {
         }
         const limits = getPlanLimit(error);
         if (limits) {
-          return planLimit('PLAN_LIMIT_REACHED', limits);
+          return planLimit(limits.key, { used: limits.used, limit: limits.limit });
         }
       }
       const code = error instanceof ApiError ? error.code : UNKNOWN_ERROR_CODE;
