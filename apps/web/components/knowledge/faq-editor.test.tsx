@@ -20,6 +20,7 @@ vi.mock('next/navigation', () => ({
 const get = vi.mocked(apiClient.GET) as unknown as ReturnType<typeof vi.fn>;
 const post = vi.mocked(apiClient.POST) as unknown as ReturnType<typeof vi.fn>;
 const patch = vi.mocked(apiClient.PATCH) as unknown as ReturnType<typeof vi.fn>;
+const del = vi.mocked(apiClient.DELETE) as unknown as ReturnType<typeof vi.fn>;
 
 function buildEntry(id: string, overrides: Partial<FaqEntry> = {}): FaqEntry {
   return {
@@ -60,6 +61,7 @@ function resetMocks() {
   get.mockReset();
   post.mockReset();
   patch.mockReset();
+  del.mockReset();
   navigation.question = null;
 }
 
@@ -338,5 +340,88 @@ describe('FaqEditor form', () => {
 
     await waitFor(() => expect(screen.queryByRole('form')).not.toBeInTheDocument());
     expect(patch).not.toHaveBeenCalled();
+  });
+});
+
+describe('FaqEditor delete', () => {
+  beforeEach(resetMocks);
+
+  const twoPairs = () =>
+    apiData({
+      items: [buildEntry('a', { position: 1 }), buildEntry('b', { position: 2 })],
+      nextCursor: null,
+    });
+
+  it('RF-DOC-04 deleting asks for confirmation naming the pair and then removes it', async () => {
+    mockApi('owner', twoPairs);
+    del.mockResolvedValue({ response: new Response(null, { status: 204 }) });
+    renderEditor();
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Delete question: Question a' }));
+    const dialog = screen.getByRole('dialog', { name: 'Delete FAQ pair' });
+    expect(dialog).toHaveTextContent('Question a');
+    expect(del).not.toHaveBeenCalled();
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Delete pair' }));
+
+    await waitFor(() => expect(screen.queryByText('Question a')).not.toBeInTheDocument());
+    expect(screen.getByText('Question b')).toBeInTheDocument();
+    expect(del).toHaveBeenCalledWith('/api/orgs/{orgId}/faq/{id}', {
+      params: { path: { orgId: 'org-1', id: 'a' } },
+    });
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Add question' })).toHaveFocus();
+    expect(listCalls()).toHaveLength(1);
+  });
+
+  it('RF-UI-03 Escape cancels the delete without calling the API', async () => {
+    mockApi('owner', twoPairs);
+    renderEditor();
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Delete question: Question a' }));
+    fireEvent(
+      screen.getByRole('dialog', { name: 'Delete FAQ pair' }),
+      new Event('cancel', { cancelable: true }),
+    );
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.getByText('Question a')).toBeInTheDocument();
+    expect(del).not.toHaveBeenCalled();
+  });
+
+  it('RF-UI-03 the cancel button keeps the pair', async () => {
+    mockApi('owner', twoPairs);
+    renderEditor();
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Delete question: Question b' }));
+    fireEvent.click(
+      within(screen.getByRole('dialog', { name: 'Delete FAQ pair' })).getByRole('button', {
+        name: 'Cancel',
+      }),
+    );
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.getByText('Question b')).toBeInTheDocument();
+    expect(del).not.toHaveBeenCalled();
+  });
+
+  it('RN-01 a pair that no longer exists shows the error inside the dialog', async () => {
+    mockApi('owner', twoPairs);
+    del.mockResolvedValue(apiFailure(404, 'NOT_FOUND'));
+    renderEditor();
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Delete question: Question a' }));
+    const dialog = screen.getByRole('dialog', { name: 'Delete FAQ pair' });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Delete pair' }));
+
+    expect(await within(dialog).findByRole('alert')).toBeInTheDocument();
+    expect(screen.getByText('Question b')).toBeInTheDocument();
+  });
+
+  it('RF-UI-02 an agent has no delete control', async () => {
+    mockApi('agent', twoPairs);
+    renderEditor();
+
+    expect(await screen.findByText('Question a')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Delete/ })).not.toBeInTheDocument();
   });
 });

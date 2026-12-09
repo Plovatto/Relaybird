@@ -3,12 +3,13 @@
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
+import { ConfirmDialog } from '@/components/dialog/confirm-dialog';
 import { secondaryButtonClassName } from '@/components/forms/button-styles';
 import { type Membership, useCan } from '@/components/session/session-context';
 import { EmptyState } from '@/components/states/empty-state';
 import { ErrorState } from '@/components/states/error-state';
 import { Skeleton } from '@/components/states/skeleton';
-import { type FaqEntry, useFaqEntries } from '@/lib/api/faq';
+import { type FaqEntry, useDeleteFaqEntry, useFaqEntries } from '@/lib/api/faq';
 import { useApiErrorMessage } from '@/lib/api/use-api-error-message';
 import { FaqCreateForm, FaqEditForm } from './faq-entry-form';
 import { LoadMoreButton } from './load-more-button';
@@ -28,9 +29,18 @@ type FaqEntriesProps = Readonly<{
   editingId: string | undefined;
   onEdit: (entryId: string) => void;
   onCloseEdit: (entryId: string) => void;
+  onDelete: (entry: FaqEntry) => void;
 }>;
 
-function FaqEntries({ orgId, entries, canWrite, editingId, onEdit, onCloseEdit }: FaqEntriesProps) {
+function FaqEntries({
+  orgId,
+  entries,
+  canWrite,
+  editingId,
+  onEdit,
+  onCloseEdit,
+  onDelete,
+}: FaqEntriesProps) {
   const t = useTranslations('Knowledge.faq');
 
   return (
@@ -60,6 +70,14 @@ function FaqEntries({ orgId, entries, canWrite, editingId, onEdit, onCloseEdit }
                   >
                     {t('edit')}
                   </button>
+                  <button
+                    type="button"
+                    aria-label={t('deleteLabel', { question: entry.question })}
+                    onClick={() => onDelete(entry)}
+                    className={secondaryButtonClassName}
+                  >
+                    {t('delete')}
+                  </button>
                 </div>
               ) : null}
             </div>
@@ -76,6 +94,7 @@ type FaqResultsProps = Readonly<{
   editingId: string | undefined;
   onEdit: (entryId: string) => void;
   onCloseEdit: (entryId: string) => void;
+  onDelete: (entry: FaqEntry) => void;
 }>;
 
 function FaqResults({ organization, canWrite, ...editing }: FaqResultsProps) {
@@ -123,6 +142,8 @@ export function FaqEditor({
   const [editor, setEditor] = useState<EditorState>(() =>
     canWrite && prefill !== null ? { mode: 'create', question: prefill } : undefined,
   );
+  const [deleting, setDeleting] = useState<FaqEntry | undefined>(undefined);
+  const deleteEntry = useDeleteFaqEntry(organization.id);
   const pendingFocusId = useRef<string | undefined>(undefined);
 
   useEffect(() => {
@@ -130,7 +151,12 @@ export function FaqEditor({
       document.getElementById(pendingFocusId.current)?.focus();
       pendingFocusId.current = undefined;
     }
-  }, [editor]);
+  }, [editor, deleting]);
+
+  const confirmDelete = async (entry: FaqEntry) => {
+    await deleteEntry.mutateAsync(entry.id);
+    pendingFocusId.current = ADD_BUTTON_ID;
+  };
 
   const closeEditor = (focusId: string) => {
     pendingFocusId.current = focusId;
@@ -162,7 +188,18 @@ export function FaqEditor({
         editingId={editor?.mode === 'edit' ? editor.entryId : undefined}
         onEdit={(entryId) => setEditor({ mode: 'edit', entryId })}
         onCloseEdit={(entryId) => closeEditor(editButtonId(entryId))}
+        onDelete={setDeleting}
       />
+      {deleting ? (
+        <ConfirmDialog
+          title={t('deleteTitle')}
+          description={t('deleteDescription', { question: deleting.question })}
+          confirmLabel={t('deleteConfirm')}
+          destructive
+          onConfirm={() => confirmDelete(deleting)}
+          onClose={() => setDeleting(undefined)}
+        />
+      ) : null}
     </div>
   );
 }
