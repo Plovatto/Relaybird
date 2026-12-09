@@ -181,6 +181,15 @@ export async function currentOrganizationId(request: APIRequestContext): Promise
   return membership.organization.id;
 }
 
+export async function createFaqEntry(
+  request: APIRequestContext,
+  entry: Readonly<{ question: string; answer: string }>,
+) {
+  const organizationId = await currentOrganizationId(request);
+  const response = await postJson(request, `/api/orgs/${organizationId}/faq`, entry);
+  expect(response.status()).toBe(201);
+}
+
 export async function loginViaApi(request: APIRequestContext, account: Account) {
   await postJson(request, '/api/auth/login', { email: account.email, password: account.password });
 }
