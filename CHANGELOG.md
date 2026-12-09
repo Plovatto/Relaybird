@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-09
+
 ### Added
 
 - Playground follow-ups and citation popovers: the playground keeps a thread of turns and sends the last six messages as history, shows the question as rewritten for the search when it changed, offers "Clear conversation", announces each answer in a polite live region, and renders every `[n]` marker as a button that opens an accessible popover with the document title, the snippet and a source link for `https` addresses only (Escape closes it and returns focus to the marker) (#72).
@@ -66,7 +68,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The CSP sends `upgrade-insecure-requests` only for pages served over https; WebKit applied it to `http://localhost` and loaded no stylesheet (#8).
 - The mobile drawer becomes visible before focus moves into it, so the close button receives focus in real browsers (#8).
 
-[Unreleased]: https://github.com/Plovatto/Relaybird/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/Plovatto/Relaybird/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/Plovatto/Relaybird/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/Plovatto/Relaybird/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/Plovatto/Relaybird/compare/v0.0.0...v0.1.0
 [0.0.0]: https://github.com/Plovatto/Relaybird/releases/tag/v0.0.0
