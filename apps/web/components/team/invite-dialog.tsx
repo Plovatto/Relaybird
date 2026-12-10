@@ -4,10 +4,10 @@ import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 import { z } from 'zod';
 import { Dialog } from '@/components/dialog/dialog';
+import { FormDialog } from '@/components/dialog/form-dialog';
 import { secondaryButtonClassName } from '@/components/forms/button-styles';
 import { FormError } from '@/components/forms/form-error';
 import { SelectField } from '@/components/forms/select-field';
-import { SubmitButton } from '@/components/forms/submit-button';
 import { TextField } from '@/components/forms/text-field';
 import { useApiForm } from '@/components/forms/use-api-form';
 import { useFieldRules } from '@/components/forms/use-field-rules';
@@ -61,32 +61,29 @@ export function InviteDialog({ orgId, roles, onClose }: InviteDialogProps) {
   }
 
   return (
-    <Dialog title={t('dialogTitle')} onClose={onClose}>
-      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
-        <SelectField label={t('role')} {...form.register('role')} error={errors.role?.message}>
-          {roles.map((role) => (
-            <option key={role} value={role}>
-              {tRoles(role)}
-            </option>
-          ))}
-        </SelectField>
-        <TextField
-          label={t('label')}
-          hint={t('labelHint')}
-          autoComplete="off"
-          {...form.register('label')}
-          error={errors.label?.message}
-        />
-        <FormError error={submitError} />
-        <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-          <button type="button" onClick={onClose} className={secondaryButtonClassName}>
-            {t('cancel')}
-          </button>
-          <SubmitButton pending={isSubmitting} className="sm:w-auto">
-            {t('submit')}
-          </SubmitButton>
-        </div>
-      </form>
-    </Dialog>
+    <FormDialog
+      title={t('dialogTitle')}
+      onClose={onClose}
+      onSubmit={onSubmit}
+      error={<FormError error={submitError} />}
+      pending={isSubmitting}
+      cancelLabel={t('cancel')}
+      submitLabel={t('submit')}
+    >
+      <SelectField label={t('role')} {...form.register('role')} error={errors.role?.message}>
+        {roles.map((role) => (
+          <option key={role} value={role}>
+            {tRoles(role)}
+          </option>
+        ))}
+      </SelectField>
+      <TextField
+        label={t('label')}
+        hint={t('labelHint')}
+        autoComplete="off"
+        {...form.register('label')}
+        error={errors.label?.message}
+      />
+    </FormDialog>
   );
 }
