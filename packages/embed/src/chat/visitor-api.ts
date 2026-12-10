@@ -12,7 +12,7 @@ import type {
 } from './types';
 import { NETWORK_ERROR, VisitorError } from './visitor-error';
 
-export const KEY_HEADER = 'X-Relaybird-Key';
+const KEY_HEADER = 'X-Relaybird-Key';
 
 type FetchLike = (input: string, init: RequestInit) => Promise<Response>;
 

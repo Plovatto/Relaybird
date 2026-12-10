@@ -38,6 +38,12 @@ jobs:
         run: npm run format:check
       - name: Lint
         run: npm run lint
+      - name: Check dead code
+        run: npm run check:dead
+      - name: Check copied code
+        run: npm run check:dupes
+      - name: Check architecture
+        run: npm run check:arch
       - name: Typecheck
         run: npm run typecheck
       - name: Unit and component tests

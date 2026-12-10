@@ -1,0 +1,23 @@
+{
+  "path": ["apps/web", "packages"],
+  "format": ["typescript", "tsx"],
+  "pattern": "**/*.{ts,tsx}",
+  "minLines": 6,
+  "minTokens": 50,
+  "threshold": 0,
+  "ignore": [
+    "**/node_modules/**",
+    "**/.next/**",
+    "**/dist/**",
+    "**/public/**",
+    "packages/api-types/src/schema.d.ts",
+    "apps/web/next-env.d.ts",
+    "**/*.test.{ts,tsx}",
+    "apps/web/e2e/*.spec.ts"
+  ],
+  "ignorePattern": ["import[\\s\\S]*?from\\s+'[^']+';"],
+  "reporters": ["console"],
+  "gitignore": true,
+  "absolute": false,
+  "silent": false
+}

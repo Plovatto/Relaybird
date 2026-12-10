@@ -9,13 +9,13 @@ import { cn } from '@/lib/cn';
 
 const options = ['light', 'dark', 'system'] as const;
 
-const optionIcons: Record<(typeof options)[number], IconType> = {
+type ThemeOption = (typeof options)[number];
+
+const optionIcons: Record<ThemeOption, IconType> = {
   light: LuSun,
   dark: LuMoon,
   system: LuMonitor,
 };
-
-export type ThemeOption = (typeof options)[number];
 
 const subscribe = () => () => {};
 

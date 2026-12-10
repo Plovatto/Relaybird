@@ -4,10 +4,8 @@ import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 import { z } from 'zod';
 import { SIGNUP_LIMITS } from '@/components/auth/signup-form';
-import { Dialog } from '@/components/dialog/dialog';
-import { secondaryButtonClassName } from '@/components/forms/button-styles';
+import { FormDialog } from '@/components/dialog/form-dialog';
 import { FormError } from '@/components/forms/form-error';
-import { SubmitButton } from '@/components/forms/submit-button';
 import { TextField } from '@/components/forms/text-field';
 import { useApiForm } from '@/components/forms/use-api-form';
 import { useFieldRules } from '@/components/forms/use-field-rules';
@@ -40,24 +38,21 @@ export function CreateOrganizationDialog({ onClose }: CreateOrganizationDialogPr
   });
 
   return (
-    <Dialog title={t('title')} onClose={onClose}>
-      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
-        <TextField
-          label={t('name')}
-          autoComplete="organization"
-          {...form.register('name')}
-          error={errors.name?.message}
-        />
-        <FormError error={submitError} />
-        <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-          <button type="button" onClick={onClose} className={secondaryButtonClassName}>
-            {t('cancel')}
-          </button>
-          <SubmitButton pending={isSubmitting} className="sm:w-auto">
-            {t('submit')}
-          </SubmitButton>
-        </div>
-      </form>
-    </Dialog>
+    <FormDialog
+      title={t('title')}
+      onClose={onClose}
+      onSubmit={onSubmit}
+      error={<FormError error={submitError} />}
+      pending={isSubmitting}
+      cancelLabel={t('cancel')}
+      submitLabel={t('submit')}
+    >
+      <TextField
+        label={t('name')}
+        autoComplete="organization"
+        {...form.register('name')}
+        error={errors.name?.message}
+      />
+    </FormDialog>
   );
 }

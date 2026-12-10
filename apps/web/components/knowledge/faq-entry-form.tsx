@@ -4,9 +4,8 @@ import { useFormatter, useTranslations } from 'next-intl';
 import { useEffect, useMemo } from 'react';
 import { useWatch } from 'react-hook-form';
 import { z } from 'zod';
-import { secondaryButtonClassName } from '@/components/forms/button-styles';
+import { CancelSubmitActions } from '@/components/forms/cancel-submit-actions';
 import { FormError } from '@/components/forms/form-error';
-import { SubmitButton } from '@/components/forms/submit-button';
 import { TextField } from '@/components/forms/text-field';
 import { TextAreaField } from '@/components/forms/textarea-field';
 import { useApiForm } from '@/components/forms/use-api-form';
@@ -85,14 +84,12 @@ function FaqEntryForm({ label, initialValues, onSubmit, onClose }: FaqEntryFormP
         error={errors.answer?.message}
       />
       <FormError error={submitError} />
-      <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-        <button type="button" onClick={onClose} className={secondaryButtonClassName}>
-          {t('cancel')}
-        </button>
-        <SubmitButton pending={isSubmitting} className="sm:w-auto">
-          {t('save')}
-        </SubmitButton>
-      </div>
+      <CancelSubmitActions
+        cancelLabel={t('cancel')}
+        submitLabel={t('save')}
+        pending={isSubmitting}
+        onCancel={onClose}
+      />
     </form>
   );
 }

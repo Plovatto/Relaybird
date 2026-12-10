@@ -1,8 +1,8 @@
 import { ApiError } from './api-error';
 
-export const PLAN_LIMIT_RESOURCES = ['documents', 'storageBytes', 'chunks', 'faqEntries'] as const;
+const PLAN_LIMIT_RESOURCES = ['documents', 'storageBytes', 'chunks', 'faqEntries'] as const;
 
-export type PlanLimitResource = (typeof PLAN_LIMIT_RESOURCES)[number];
+type PlanLimitResource = (typeof PLAN_LIMIT_RESOURCES)[number];
 
 export type PlanLimit = Readonly<{
   resource: PlanLimitResource | undefined;

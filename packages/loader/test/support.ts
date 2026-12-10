@@ -13,7 +13,7 @@ export const CUSTOMER_PAGE: PageLocation = {
   pathname: '/pricing',
 };
 
-export function mockConfigResponse(body: unknown, status = 200) {
+function mockConfigResponse(body: unknown, status = 200) {
   const fetchMock = vi.fn<typeof fetch>(
     async () => ({ ok: status >= 200 && status < 300, status, json: async () => body }) as Response,
   );
@@ -21,7 +21,7 @@ export function mockConfigResponse(body: unknown, status = 200) {
   return fetchMock;
 }
 
-export function mockConfigFailure() {
+function mockConfigFailure() {
   const fetchMock = vi.fn<typeof fetch>(async () => {
     throw new TypeError('Failed to fetch');
   });

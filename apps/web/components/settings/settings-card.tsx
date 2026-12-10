@@ -1,8 +1,7 @@
 import { type ReactNode, useId } from 'react';
 import { cn } from '@/lib/cn';
 
-export const settingsCardClassName =
-  'bg-card flex min-w-0 flex-col gap-4 rounded-xl border p-4 sm:p-6';
+const settingsCardClassName = 'bg-card flex min-w-0 flex-col gap-4 rounded-xl border p-4 sm:p-6';
 
 type SettingsCardProps = Readonly<{
   title?: string;

@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Quality gates in the required Verify job: `npm run check:dead` (knip) fails on unused files, exports, types and dependencies, `npm run check:dupes` (jscpd) fails on any copied block of 6 or more lines and 50 or more tokens outside tests, and `npm run check:arch` (dependency-cruiser) fails on circular imports, orphan files, runtime imports of dev dependencies, packages importing the web app, components importing route files and lib importing components; the code they flagged was fixed without behavior changes by making unused exports private, sharing a stored value hook, a query fallback, a form dialog, a locale select field and a document list helper, and moving the membership type out of a component (#102).
+
 - Knowledge base and playground screens refined: the document list turns into cards on narrow containers instead of stretching the page sideways, usage meters no longer overlap at tablet widths, the document detail keeps its actions beside the title on phones, FAQ entries and the playground composer stack with the primary action first, and status badges share one pill component (#100).
 
 - Settings and account screens: the organization, assistant, widget, team and account pages share one page header, card frame, save footer and danger styling, the section tabs scroll inside their own row on phones, the members table renders as cards below the sm breakpoint, the widget preview sits beside the forms from the xl breakpoint and stacks below it, and no screen scrolls horizontally at 375 px any more (#101).

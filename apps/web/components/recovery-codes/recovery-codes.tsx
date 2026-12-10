@@ -6,7 +6,7 @@ import { LuCheck, LuClipboardCopy, LuDownload } from 'react-icons/lu';
 import { cn } from '@/lib/cn';
 import { downloadTextFile } from './download-text-file';
 
-export const RECOVERY_CODES_FILENAME = 'relaybird-recovery-codes.txt';
+const RECOVERY_CODES_FILENAME = 'relaybird-recovery-codes.txt';
 
 const actionClassName =
   'border-border bg-background text-foreground hover:bg-muted focus-visible:ring-ring inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-md border px-4 text-sm font-medium focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none';

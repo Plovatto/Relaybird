@@ -2,10 +2,10 @@
 
 import { useQueryClient } from '@tanstack/react-query';
 import { createContext, type ReactNode, useCallback, useContext, useMemo } from 'react';
-import type { MeResponse } from '@/lib/api/use-me';
+import type { MeResponse, Membership } from '@/lib/api/use-me';
 import { useStoredOrgId } from './use-stored-org-id';
 
-export type Membership = MeResponse['memberships'][number];
+export type { Membership };
 export type PermissionKey = Membership['permissions'][number];
 
 type Session = Readonly<{

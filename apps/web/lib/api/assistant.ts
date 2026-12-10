@@ -9,7 +9,7 @@ export type AssistantSettings = components['schemas']['AssistantSettings'];
 export type PlaygroundBody = components['schemas']['AssistantPlaygroundBody'];
 export type PlaygroundResult = components['schemas']['AssistantPlaygroundResponse'];
 
-export const assistantKey = (orgId: string) => [orgId, 'assistant'] as const;
+const assistantKey = (orgId: string) => [orgId, 'assistant'] as const;
 
 export function useAssistantSettings(orgId: string) {
   return useQuery({

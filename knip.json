@@ -1,0 +1,24 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "workspaces": {
+    ".": {
+      "entry": [],
+      "project": []
+    },
+    "apps/web": {
+      "entry": ["e2e/**/*.spec.ts"],
+      "project": ["**/*.{ts,tsx,mjs,mts,css}", "!public/**", "!.next/**"]
+    },
+    "packages/loader": {
+      "entry": ["src/index.ts", "test/**/*.test.ts"],
+      "project": ["src/**/*.ts", "scripts/**/*.{mjs,mts}", "test/**/*.ts"]
+    },
+    "packages/embed": {
+      "entry": ["src/index.ts", "src/preview.tsx", "test/**/*.test.{ts,tsx}"],
+      "project": ["src/**/*.{ts,tsx}", "scripts/**/*.{mjs,mts}", "test/**/*.{ts,tsx}"]
+    },
+    "packages/api-types": {
+      "project": ["scripts/**/*.mjs", "src/**/*.ts"]
+    }
+  }
+}

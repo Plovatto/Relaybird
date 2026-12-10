@@ -11,7 +11,7 @@ import { useSyncProfileLocale } from './use-sync-profile-locale';
 
 const CONTINUE_PATH = '/app';
 const NEW_CODES_PATH = '/app/account';
-export const LOW_CODES_THRESHOLD = 2;
+const LOW_CODES_THRESHOLD = 2;
 
 type RecoverFlowProps = Readonly<{
   next?: string | undefined;

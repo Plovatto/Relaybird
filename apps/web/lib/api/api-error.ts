@@ -21,7 +21,7 @@ export class ApiError extends Error {
   }
 }
 
-export const UNAUTHENTICATED_CODE = 'UNAUTHENTICATED';
+const UNAUTHENTICATED_CODE = 'UNAUTHENTICATED';
 
 export function isUnauthenticatedError(error: unknown): boolean {
   return error instanceof ApiError && error.code === UNAUTHENTICATED_CODE;
