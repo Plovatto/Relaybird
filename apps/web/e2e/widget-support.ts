@@ -50,7 +50,7 @@ export function hostPageHtml(embedUrl: string, publicKey: string): string {
 <html lang="en">
 <head><meta charset="utf-8"><title>Customer site</title></head>
 <body>
-<iframe id="relaybird" title="Support chat" src="${embedUrl}" width="380" height="600"></iframe>
+<iframe id="relaybird" title="Support chat" src="${embedUrl}" allow="local-network-access" width="380" height="600"></iframe>
 <script>
 window.relaybirdMessages = [];
 const frame = document.getElementById('relaybird');
@@ -72,16 +72,16 @@ window.addEventListener('message', (event) => {
 </html>`;
 }
 
-async function allowLocalNetworkFrames(page: Page) {
+async function allowLocalNetworkFrames(page: Page, origin: string) {
   const context = page.context();
   if (context.browser()?.browserType().name() === 'chromium') {
-    await context.grantPermissions(['local-network-access']);
+    await context.grantPermissions(['local-network-access'], { origin });
   }
 }
 
 export async function serveHostPage(page: Page, origin: string, publicKey: string) {
   const embedUrl = `${WEB_ORIGIN}/embed/${publicKey}`;
-  await allowLocalNetworkFrames(page);
+  await allowLocalNetworkFrames(page, origin);
   await page.route(
     (url) => url.origin === origin,
     (route) => route.fulfill({ contentType: 'text/html', body: hostPageHtml(embedUrl, publicKey) }),
