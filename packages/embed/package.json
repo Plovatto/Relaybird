@@ -1,0 +1,42 @@
+{
+  "name": "@relaybird/embed",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Chat panel that runs inside the widget iframe (embed.js and embed.css).",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0"
+  },
+  "exports": {
+    "./bootstrap": "./src/bootstrap.ts",
+    "./config": "./src/config.ts",
+    "./dictionary": "./src/dictionary.ts",
+    "./markdown": "./src/markdown/parse.ts",
+    "./site-url": "./src/site-url.ts",
+    "./test-fixtures": "./test/fixtures.ts"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs dist",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@relaybird/loader": "*",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@relaybird/api-types": "*",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@types/node": "^22.20.7",
+    "eslint": "^9.39.5",
+    "fast-check": "^4.11.0",
+    "jsdom": "^31.0.1",
+    "rolldown": "^1.3.4",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}

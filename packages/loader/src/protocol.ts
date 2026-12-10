@@ -11,6 +11,7 @@ export type RelaybirdMessage =
   | { source: typeof PROTOCOL_SOURCE; type: 'resize'; mode: ResizeMode };
 
 export const MAX_PUBLIC_KEY_LENGTH = 64;
+export const PUBLIC_KEY_PATTERN = /^[A-Za-z0-9_]{1,64}$/;
 export const MAX_PAGE_URL_LENGTH = 2000;
 export const MAX_UNREAD_COUNT = 9999;
 

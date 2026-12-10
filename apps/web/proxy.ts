@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { routing } from './i18n/routing';
 import { buildCsp, CSP_HEADER } from './lib/security/csp';
 import { createNonce, NONCE_HEADER } from './lib/security/nonce';
+import { handleEmbedRequest, isEmbedPath } from './lib/widget/embed-proxy';
 
 const handleI18nRouting = createMiddleware(routing);
 
@@ -35,6 +36,10 @@ function withRequestHeaders(response: NextResponse, requestHeaders: Headers) {
 }
 
 export default function proxy(request: NextRequest) {
+  if (isEmbedPath(request.nextUrl.pathname)) {
+    return handleEmbedRequest(request);
+  }
+
   const nonce = createNonce();
   const csp = buildCsp({
     nonce,
@@ -57,5 +62,5 @@ export default function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: '/((?!_next|_vercel|.*\\..*).*)',
+  matcher: ['/((?!_next|_vercel|.*\\..*).*)', '/embed/:path*'],
 };

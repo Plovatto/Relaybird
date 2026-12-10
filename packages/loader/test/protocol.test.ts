@@ -6,6 +6,7 @@ import {
   MAX_PUBLIC_KEY_LENGTH,
   MAX_UNREAD_COUNT,
   PROTOCOL_SOURCE,
+  PUBLIC_KEY_PATTERN,
 } from '../src/protocol';
 
 const validMessage = fc.oneof(
@@ -156,5 +157,13 @@ describe('widget protocol guards', () => {
       false,
     );
     expect(isRelaybirdMessage(init(1, 'https://a.test/'))).toBe(false);
+  });
+
+  it('RF-WID-02 the public key pattern accepts keys and rejects path tricks', () => {
+    expect(PUBLIC_KEY_PATTERN.test('pk_live_Ab3dEfGhIjKlMnOpQrStUvWx')).toBe(true);
+    expect(PUBLIC_KEY_PATTERN.test('')).toBe(false);
+    expect(PUBLIC_KEY_PATTERN.test('pk/../config')).toBe(false);
+    expect(PUBLIC_KEY_PATTERN.test('pk live')).toBe(false);
+    expect(PUBLIC_KEY_PATTERN.test('k'.repeat(MAX_PUBLIC_KEY_LENGTH + 1))).toBe(false);
   });
 });

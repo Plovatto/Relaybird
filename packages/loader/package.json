@@ -9,7 +9,9 @@
     "node": "^22.22.2 || ^24.15.0"
   },
   "exports": {
-    "./protocol": "./src/protocol.ts"
+    "./protocol": "./src/protocol.ts",
+    "./config": "./src/config.ts",
+    "./text": "./src/text.ts"
   },
   "scripts": {
     "build": "node scripts/build.mjs dist/widget.js",

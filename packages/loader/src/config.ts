@@ -17,9 +17,9 @@ export interface HostLocation {
 }
 
 const COLOR_PATTERN = /^#[0-9a-f]{6}$/;
-const MAX_LABEL_LENGTH = 30;
-const MAX_ALLOWED_DOMAINS = 10;
-const LOCAL_HOSTNAMES = ['localhost', '127.0.0.1'];
+export const MAX_LABEL_LENGTH = 30;
+export const MAX_ALLOWED_DOMAINS = 10;
+export const LOCAL_HOSTNAMES = ['localhost', '127.0.0.1'];
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);

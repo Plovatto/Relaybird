@@ -20,7 +20,7 @@ The web app is deployed on Vercel (Hobby plan) from `main`. The repository ships
 | Framework Preset | Next.js |
 | Node.js version | Taken from `engines.node` in `apps/web/package.json` (`^22.22.2 \|\| ^24.15.0`, the same range as the root `package.json`; `.nvmrc` pins 22.22.2 for local development) |
 | Install Command | Default (`npm install`, run from the monorepo root because the workspace lockfile lives there) |
-| Build Command | `npm run build` (its `prebuild` step writes `public/widget.js`, so set it explicitly) |
+| Build Command | `npm run build` (its `prebuild` step writes `public/widget.js`, `public/embed.js` and `public/embed.css`, so set it explicitly) |
 | Output Directory | Default |
 
 Environment variables (Production and Preview):
@@ -40,6 +40,8 @@ The security headers are defined in the app itself (`next.config.ts` and `proxy.
 
 `packages/loader` builds the chat widget into one minified script, at most 5 KB gzipped, that the web app serves as `/widget.js`. The `prebuild` and `predev` steps of `apps/web` generate `apps/web/public/widget.js` (git-ignored) and bake the API origin from `NEXT_PUBLIC_API_URL` into it (default `http://localhost:3001`).
 
+`packages/embed` holds the chat panel that runs inside the iframe, written with [Preact](https://preactjs.com) so the first load of `/embed/<key>` stays under 100 KB of gzipped JavaScript. The same steps build it into `apps/web/public/embed.js` and `apps/web/public/embed.css` (git-ignored), and the `/embed/<key>` route handler answers a small HTML document that loads them.
+
 To install the widget, paste this snippet before `</body>` on the site:
 
 ```html
@@ -58,6 +60,8 @@ To install the widget, paste this snippet before `</body>` on the site:
 ```sh
 NEXT_PUBLIC_API_URL=http://localhost:3001 API_INTERNAL_URL=http://localhost:3001 npm run e2e
 ```
+
+The widget specs open a fake customer page at `http://customer.example`. Chromium blocks a public page from framing a local address, so in the Chromium project the setup serves that page on `127.0.0.1:3200` and maps the host there with `--host-resolver-rules`; Firefox and WebKit get the same page through request interception.
 
 In CI, `e2e.yml` checks out the API, starts it on a pgvector Postgres service with throwaway keys and runs the same command.
 

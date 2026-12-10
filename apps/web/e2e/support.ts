@@ -16,8 +16,8 @@ export type Theme = (typeof themes)[number];
 
 const THEME_STORAGE_KEY = 'theme';
 const SESSION_COOKIE_NAME = 'rb_session';
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001';
-const WEB_ORIGIN = 'http://localhost:3100';
+export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001';
+export const WEB_ORIGIN = 'http://localhost:3100';
 
 export const E2E_PASSWORD = 'correct-horse-battery-staple';
 

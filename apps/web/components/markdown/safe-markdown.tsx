@@ -1,6 +1,6 @@
+import { parseMarkdown, type InlineNode } from '@relaybird/embed/markdown';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
-import { parseMarkdown, type InlineNode } from '@/lib/markdown/parse';
 
 type SafeMarkdownProps = Readonly<{
   text: string;

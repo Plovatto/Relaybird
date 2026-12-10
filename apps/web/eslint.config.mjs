@@ -15,5 +15,6 @@ export default defineConfig([
     'blob-report/**',
     'next-env.d.ts',
     'public/widget.js',
+    'public/embed.js',
   ]),
 ]);

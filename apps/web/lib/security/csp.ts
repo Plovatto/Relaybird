@@ -5,7 +5,18 @@ type CspOptions = Readonly<{
   isDev: boolean;
   secure?: boolean;
   apiUrl?: string | undefined;
+  frameAncestors?: readonly string[];
 }>;
+
+const NO_FRAME_ANCESTORS = "'none'";
+const FRAME_ANCESTOR_SOURCE =
+  /^(?:\*|'none'|(?:https?:\/\/)?(?:\*\.)?[a-z0-9][a-z0-9.-]*(?::(?:\d{1,5}|\*))?)$/;
+
+function frameAncestorSources(sources: readonly string[]): string[] {
+  const safe = sources.filter((source) => FRAME_ANCESTOR_SOURCE.test(source));
+  const hosts = safe.filter((source) => source !== NO_FRAME_ANCESTORS);
+  return hosts.length > 0 ? hosts : [NO_FRAME_ANCESTORS];
+}
 
 function apiOrigin(apiUrl: string | undefined): string[] {
   if (!apiUrl || !URL.canParse(apiUrl)) {
@@ -16,7 +27,13 @@ function apiOrigin(apiUrl: string | undefined): string[] {
   return [origin, `${socketScheme}://${host}`];
 }
 
-export function buildCsp({ nonce, isDev, secure = false, apiUrl }: CspOptions): string {
+export function buildCsp({
+  nonce,
+  isDev,
+  secure = false,
+  apiUrl,
+  frameAncestors = [NO_FRAME_ANCESTORS],
+}: CspOptions): string {
   const nonceSource = `'nonce-${nonce}'`;
 
   const directives: Record<string, string[]> = {
@@ -29,7 +46,7 @@ export function buildCsp({ nonce, isDev, secure = false, apiUrl }: CspOptions): 
     'object-src': ["'none'"],
     'base-uri': ["'self'"],
     'form-action': ["'self'"],
-    'frame-ancestors': ["'none'"],
+    'frame-ancestors': frameAncestorSources(frameAncestors),
   };
 
   const parts = Object.entries(directives).map(([name, sources]) => `${name} ${sources.join(' ')}`);
