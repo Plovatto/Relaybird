@@ -1,6 +1,14 @@
 import { expect, type Frame, type Page } from '@playwright/test';
 
-export const DEMO_PUBLIC_KEY = process.env.NEXT_PUBLIC_DEMO_PUBLIC_KEY ?? '';
+export function demoPublicKey(): string {
+  const key = process.env.NEXT_PUBLIC_DEMO_PUBLIC_KEY ?? '';
+  if (key === '') {
+    throw new Error(
+      'NEXT_PUBLIC_DEMO_PUBLIC_KEY is not set: seed the demo organization and pass its widget key',
+    );
+  }
+  return key;
+}
 export const DEMO_QUESTION =
   'Fernwood Plant Studio delivers plants by our own van in the Portland area and ships selected plants across the United States.';
 export const DEMO_SOURCE_TITLE = 'Delivery and pickup';
