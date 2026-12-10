@@ -20,6 +20,29 @@ export type WidgetDictionary = Readonly<{
   errorGeneric: string;
   errorRateLimited: string;
   errorRateLimitedRetry: string;
+  rateGroupLabel: string;
+  helpfulLabel: string;
+  notHelpfulLabel: string;
+  talkToPerson: string;
+  handoffOffer: string;
+  waitingText: string;
+  endConversation: string;
+  endConfirmTitle: string;
+  endConfirmAction: string;
+  keepChatting: string;
+  conversationEnded: string;
+  startNewConversation: string;
+  systemHandoffRequested: string;
+  systemClosedByVisitor: string;
+  contactTitle: string;
+  contactIntro: string;
+  contactNameLabel: string;
+  contactEmailLabel: string;
+  contactConsentLabel: string;
+  contactSubmit: string;
+  contactSaved: string;
+  errorConsentRequired: string;
+  errorContactGeneric: string;
 }>;
 
 export const WIDGET_DICTIONARY: Readonly<Record<WidgetLocale, WidgetDictionary>> = {
@@ -43,6 +66,29 @@ export const WIDGET_DICTIONARY: Readonly<Record<WidgetLocale, WidgetDictionary>>
     errorGeneric: 'Your message could not be sent. Please try again.',
     errorRateLimited: 'You are sending messages too fast. Please wait a moment.',
     errorRateLimitedRetry: 'You are sending messages too fast. Try again in {time}.',
+    rateGroupLabel: 'Rate this answer',
+    helpfulLabel: 'Helpful',
+    notHelpfulLabel: 'Not helpful',
+    talkToPerson: 'Talk to a person',
+    handoffOffer: 'I could not find an answer to that. Would you like to talk to a person?',
+    waitingText: 'A person will join this conversation as soon as possible.',
+    endConversation: 'End conversation',
+    endConfirmTitle: 'End this conversation?',
+    endConfirmAction: 'Yes, end it',
+    keepChatting: 'Keep chatting',
+    conversationEnded: 'This conversation has ended.',
+    startNewConversation: 'Start a new conversation',
+    systemHandoffRequested: 'You asked to talk to a person.',
+    systemClosedByVisitor: 'You ended this conversation.',
+    contactTitle: 'Nobody is online right now',
+    contactIntro: 'Leave your contact and we will get back to you.',
+    contactNameLabel: 'Your name',
+    contactEmailLabel: 'Your email',
+    contactConsentLabel: 'I agree to be contacted at this email.',
+    contactSubmit: 'Send contact',
+    contactSaved: 'Thanks! We will get back to you.',
+    errorConsentRequired: 'Tick the box to allow us to contact you.',
+    errorContactGeneric: 'Your contact could not be sent. Check the fields and try again.',
   },
   pt: {
     title: 'Chat de suporte',
@@ -64,6 +110,30 @@ export const WIDGET_DICTIONARY: Readonly<Record<WidgetLocale, WidgetDictionary>>
     errorGeneric: 'Não foi possível enviar sua mensagem. Tente novamente.',
     errorRateLimited: 'Você está enviando mensagens rápido demais. Aguarde um momento.',
     errorRateLimitedRetry: 'Você está enviando mensagens rápido demais. Tente novamente em {time}.',
+    rateGroupLabel: 'Avaliar esta resposta',
+    helpfulLabel: 'Útil',
+    notHelpfulLabel: 'Não útil',
+    talkToPerson: 'Falar com uma pessoa',
+    handoffOffer: 'Não encontrei uma resposta para isso. Quer falar com uma pessoa?',
+    waitingText: 'Uma pessoa vai entrar nesta conversa assim que possível.',
+    endConversation: 'Encerrar conversa',
+    endConfirmTitle: 'Encerrar esta conversa?',
+    endConfirmAction: 'Sim, encerrar',
+    keepChatting: 'Continuar conversando',
+    conversationEnded: 'Esta conversa foi encerrada.',
+    startNewConversation: 'Iniciar nova conversa',
+    systemHandoffRequested: 'Você pediu para falar com uma pessoa.',
+    systemClosedByVisitor: 'Você encerrou esta conversa.',
+    contactTitle: 'Ninguém está online agora',
+    contactIntro: 'Deixe seu contato e retornaremos para você.',
+    contactNameLabel: 'Seu nome',
+    contactEmailLabel: 'Seu e-mail',
+    contactConsentLabel: 'Concordo em ser contatado(a) neste e-mail.',
+    contactSubmit: 'Enviar contato',
+    contactSaved: 'Obrigado! Entraremos em contato.',
+    errorConsentRequired: 'Marque a caixa para permitir o nosso contato.',
+    errorContactGeneric:
+      'Não foi possível enviar seu contato. Confira os campos e tente novamente.',
   },
 };
 

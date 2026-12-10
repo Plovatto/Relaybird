@@ -1,6 +1,10 @@
 import { isConversationStatus, isRecord, isVisitorMessage } from './guards';
 import type {
+  ContactBody,
   ConversationResponse,
+  FeedbackBody,
+  HandoffBody,
+  HandoffResponse,
   SendMessageBody,
   SendMessageResponse,
   SessionBody,
@@ -67,6 +71,13 @@ function parseConversation(body: unknown): ConversationResponse {
   };
 }
 
+function parseHandoff(body: unknown): HandoffResponse {
+  if (!isRecord(body) || body.status !== 'waiting' || typeof body.agentsOnline !== 'boolean') {
+    throw new VisitorError('INTERNAL_ERROR');
+  }
+  return { status: 'waiting', agentsOnline: body.agentsOnline };
+}
+
 function parseSent(body: unknown): SendMessageResponse {
   if (
     !isRecord(body) ||
@@ -107,6 +118,13 @@ export function createVisitorApi({
     [KEY_HEADER]: publicKey,
   });
 
+  const post = (token: string, path: string, body: unknown): Promise<unknown> =>
+    call(path, {
+      method: 'POST',
+      headers: { ...visitorHeaders(token), 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+
   return {
     async createSession(body: Omit<SessionBody, 'publicKey'>): Promise<SessionResponse> {
       const response = await call('/api/widget/sessions', {
@@ -126,12 +144,23 @@ export function createVisitorApi({
     },
 
     async sendMessage(token: string, body: SendMessageBody): Promise<SendMessageResponse> {
-      const response = await call('/api/widget/messages', {
-        method: 'POST',
-        headers: { ...visitorHeaders(token), 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-      });
-      return parseSent(response);
+      return parseSent(await post(token, '/api/widget/messages', body));
+    },
+
+    async feedback(token: string, body: FeedbackBody): Promise<void> {
+      await post(token, '/api/widget/feedback', body);
+    },
+
+    async handoff(token: string, body: HandoffBody): Promise<HandoffResponse> {
+      return parseHandoff(await post(token, '/api/widget/handoff', body));
+    },
+
+    async contact(token: string, body: ContactBody): Promise<void> {
+      await post(token, '/api/widget/contact', body);
+    },
+
+    async close(token: string): Promise<void> {
+      await post(token, '/api/widget/close', {});
     },
   };
 }

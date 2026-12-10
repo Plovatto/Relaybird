@@ -102,4 +102,29 @@ describe('chat reducer', () => {
     expect(state).toMatchObject({ typing: true, status: 'waiting' });
     expect(run([{ type: 'typing', isTyping: false }], state).typing).toBe(false);
   });
+
+  it('RF-AI-10 feedback changes only the rated message', () => {
+    const state = run([
+      { type: 'done', message: visitorMessage({ id: 'a', canRate: true }) },
+      { type: 'done', message: visitorMessage({ id: 'b', canRate: true }) },
+      { type: 'feedback', messageId: 'a', value: 'helpful' },
+    ]);
+
+    expect(state.messages.map((message) => message.feedback)).toEqual(['helpful', null]);
+    expect(
+      run([{ type: 'feedback', messageId: 'a', value: null }], state).messages[0],
+    ).toMatchObject({
+      feedback: null,
+    });
+  });
+
+  it('RF-WID-07 reset empties the conversation for a new one', () => {
+    const state = run([
+      { type: 'done', message: visitorMessage() },
+      { type: 'status', status: 'closed' },
+      { type: 'reset' },
+    ]);
+
+    expect(state).toEqual(initialChatState);
+  });
 });

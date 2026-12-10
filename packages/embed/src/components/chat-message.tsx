@@ -1,13 +1,17 @@
 import { useEffect, useId, useRef, useState } from 'preact/hooks';
-import type { Citation, VisitorMessage } from '../chat/types';
+import type { Citation, FeedbackValue, VisitorMessage } from '../chat/types';
 import type { WidgetDictionary } from '../dictionary';
 import { toSafeHref } from '../markdown/parse';
+import { HandoffOffer } from './handoff-offer';
 import { MarkdownView } from './markdown-view';
+import { MessageRating } from './message-rating';
 
 type ChatMessageProps = Readonly<{
   message: VisitorMessage;
   author: string;
   dictionary: WidgetDictionary;
+  onRate?: ((messageId: string, value: FeedbackValue) => void) | undefined;
+  onHandoff?: (() => void) | undefined;
 }>;
 
 function SourceCard({
@@ -31,7 +35,7 @@ function SourceCard({
   );
 }
 
-export function ChatMessage({ message, author, dictionary }: ChatMessageProps) {
+export function ChatMessage({ message, author, dictionary, onRate, onHandoff }: ChatMessageProps) {
   const [openOrdinal, setOpenOrdinal] = useState<number | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const chips = useRef(new Map<number, HTMLButtonElement>());
@@ -112,6 +116,16 @@ export function ChatMessage({ message, author, dictionary }: ChatMessageProps) {
         </p>
       )}
       {open ? <SourceCard id={sourceId} citation={open} dictionary={dictionary} /> : null}
+      {onRate && message.canRate && message.authorType === 'ai' && !streaming ? (
+        <MessageRating
+          value={message.feedback}
+          dictionary={dictionary}
+          onRate={(value) => onRate(message.id, value)}
+        />
+      ) : null}
+      {onHandoff && message.offerHandoff ? (
+        <HandoffOffer dictionary={dictionary} onAccept={onHandoff} />
+      ) : null}
     </div>
   );
 }

@@ -2,6 +2,7 @@ import type { Citation, ConversationStatus, VisitorMessage } from './types';
 
 const AUTHOR_TYPES: readonly unknown[] = ['visitor', 'ai', 'agent', 'system'];
 const MESSAGE_STATUSES: readonly unknown[] = ['streaming', 'final'];
+const FEEDBACK_VALUES: readonly unknown[] = ['helpful', 'not_helpful'];
 const CONVERSATION_STATUSES: readonly unknown[] = ['ai', 'waiting', 'assigned', 'closed'];
 
 export function isRecord(value: unknown): value is Record<string, unknown> {
@@ -28,6 +29,7 @@ export function isVisitorMessage(value: unknown): value is VisitorMessage {
     typeof value.createdAt === 'string' &&
     typeof value.offerHandoff === 'boolean' &&
     typeof value.canRate === 'boolean' &&
+    (value.feedback === null || FEEDBACK_VALUES.includes(value.feedback)) &&
     (value.authorName === null || typeof value.authorName === 'string') &&
     AUTHOR_TYPES.includes(value.authorType) &&
     MESSAGE_STATUSES.includes(value.status) &&

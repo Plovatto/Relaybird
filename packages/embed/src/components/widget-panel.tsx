@@ -15,6 +15,7 @@ export function WidgetPanel({ header, messagesLabel, footer, logRef, children }:
       <div
         ref={logRef}
         role="log"
+        tabIndex={0}
         aria-live="polite"
         aria-relevant="additions"
         aria-label={messagesLabel}

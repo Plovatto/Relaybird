@@ -42,6 +42,7 @@ export function visitorMessage(overrides: Partial<VisitorMessage> = {}): Visitor
     citations: [],
     offerHandoff: false,
     canRate: false,
+    feedback: null,
     createdAt: '2026-12-10T12:00:00.000Z',
     ...overrides,
   };

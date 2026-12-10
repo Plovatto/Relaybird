@@ -1,89 +1,19 @@
 import { fireEvent, screen, waitFor } from '@testing-library/dom';
-import type { ComponentProps } from 'preact';
 import { act } from 'preact/test-utils';
 import { VisitorError } from '../src/chat/visitor-error';
-import { EmbedChat } from '../src/components/embed-chat';
-import { WIDGET_DICTIONARY } from '../src/dictionary';
-import { failingReady, fakeApi, fakeSocket, tokenStoreWith, visitorEcho } from './chat-doubles';
-import { embedConfig, PUBLIC_KEY, visitorMessage } from './fixtures';
-import { renderUi } from './render';
-
-const API_URL = 'https://api.relaybird.example';
-const PARENT_ORIGIN = 'https://customer.example';
-const LABELS = { en: 'Your message', pt: 'Sua mensagem' } as const;
-
-type Setup = Readonly<{
-  token?: string;
-  api?: Parameters<typeof fakeApi>[0];
-  socket?: Parameters<typeof fakeSocket>[0];
-  locale?: 'en' | 'pt';
-  chat?: Partial<ComponentProps<typeof EmbedChat>>;
-}>;
-
-let locale: 'en' | 'pt' = 'en';
-
-function setup(options: Setup = {}) {
-  const { token, api, socket, chat } = options;
-  locale = options.locale ?? 'en';
-  const visitorApi = fakeApi(api);
-  const fake = fakeSocket(socket);
-  const { store } = tokenStoreWith(token);
-  renderUi(
-    <EmbedChat
-      config={embedConfig()}
-      publicKey={PUBLIC_KEY}
-      locale={locale}
-      dictionary={WIDGET_DICTIONARY[locale]}
-      apiUrl={API_URL}
-      chat={{ api: visitorApi, tokenStore: store, connect: fake.connect }}
-      {...chat}
-    />,
-  );
-  return { api: visitorApi, fake, store };
-}
-
-function composer() {
-  return screen.getByRole('textbox', { name: LABELS[locale] });
-}
-
-function type(text: string) {
-  void act(() => {
-    fireEvent.input(composer(), { target: { value: text } });
-  });
-}
-
-function inAct(action: () => void) {
-  void act(() => {
-    action();
-  });
-}
-
-async function sendText(text: string) {
-  type(text);
-  await act(async () => {
-    fireEvent.keyDown(composer(), { key: 'Enter' });
-  });
-}
-
-async function connected(fake: ReturnType<typeof fakeSocket>) {
-  await waitFor(() => expect(fake.connect).toHaveBeenCalled());
-}
-
-function aiAnswer(overrides = {}) {
-  return visitorMessage({
-    id: 'answer-1',
-    content: 'Orders ship within **two business days** [1].',
-    citations: [
-      {
-        ordinal: 1,
-        documentTitle: 'shipping.txt',
-        snippet: 'Orders ship within two business days.',
-        sourceUrl: 'https://docs.example/shipping',
-      },
-    ],
-    ...overrides,
-  });
-}
+import { failingReady, visitorEcho } from './chat-doubles';
+import {
+  aiAnswer,
+  API_URL,
+  composer,
+  connected,
+  inAct,
+  PARENT_ORIGIN,
+  sendText,
+  setup,
+  type,
+} from './chat-harness';
+import { PUBLIC_KEY } from './fixtures';
 
 describe('embed chat sessions', () => {
   it('RF-WID-04 the first message creates a session and stores the token', async () => {
