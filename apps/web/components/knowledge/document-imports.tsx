@@ -9,7 +9,7 @@ import { ImportUrlDialog } from './import-url-dialog';
 
 type ImportKind = 'url' | 'csv';
 
-const buttonClassName = `${controlClassName} inline-flex items-center gap-2 px-4 font-medium`;
+const buttonClassName = `${controlClassName} inline-flex flex-1 items-center justify-center gap-2 px-4 font-medium sm:flex-none`;
 
 export function DocumentImports({ orgId }: Readonly<{ orgId: string }>) {
   const t = useTranslations('Knowledge.import');

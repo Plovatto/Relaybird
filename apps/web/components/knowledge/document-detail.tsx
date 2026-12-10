@@ -3,6 +3,7 @@
 import { useFormatter, useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import { LuArrowLeft } from 'react-icons/lu';
+import { Pill } from '@/components/playground/pill';
 import { RequirePermission } from '@/components/session/require-permission';
 import { type Membership, useCan, useCurrentOrg } from '@/components/session/session-context';
 import { EmptyState } from '@/components/states/empty-state';
@@ -12,6 +13,7 @@ import { Link, useRouter } from '@/i18n/navigation';
 import { ApiError } from '@/lib/api/api-error';
 import { type DocumentDetail, useDocument } from '@/lib/api/documents';
 import { useApiErrorMessage } from '@/lib/api/use-api-error-message';
+import { cn } from '@/lib/cn';
 import { DocumentActions } from './document-actions';
 import { DocumentActiveSwitch } from './document-active-switch';
 import { DocumentChunks } from './document-chunks';
@@ -46,7 +48,7 @@ function Metadata({ organization, document }: MetadataProps) {
   const format = useFormatter();
   const formatBytes = useFormatBytes();
 
-  const entries: ReadonlyArray<Readonly<{ label: string; value: ReactNode }>> = [
+  const entries: ReadonlyArray<Readonly<{ label: string; value: ReactNode; wide?: boolean }>> = [
     { label: t('columns.type'), value: t(`sourceTypes.${document.sourceType}`) },
     { label: t('columns.size'), value: formatBytes(document.sizeBytes) },
     {
@@ -70,18 +72,20 @@ function Metadata({ organization, document }: MetadataProps) {
       }),
     },
     { label: t('columns.uploader'), value: document.createdBy?.name ?? t('exMember') },
-    ...(document.sourceUrl ? [{ label: tDetail('source'), value: document.sourceUrl }] : []),
+    ...(document.sourceUrl
+      ? [{ label: tDetail('source'), value: document.sourceUrl, wide: true }]
+      : []),
   ];
 
   return (
     <dl
       aria-label={tDetail('detailsLabel')}
-      className="border-border bg-card grid gap-4 rounded-xl border p-4 sm:grid-cols-2 lg:grid-cols-4"
+      className="border-border bg-card grid grid-cols-2 gap-4 rounded-xl border p-4 sm:gap-x-6 lg:grid-cols-4"
     >
-      {entries.map(({ label, value }) => (
-        <div key={label} className="flex min-w-0 flex-col gap-1">
+      {entries.map(({ label, value, wide }) => (
+        <div key={label} className={cn('flex min-w-0 flex-col gap-1', wide && 'col-span-full')}>
           <dt className="text-muted-foreground text-xs font-medium">{label}</dt>
-          <dd className="text-sm break-words">{value}</dd>
+          <dd className="text-sm break-words tabular-nums">{value}</dd>
         </div>
       ))}
     </dl>
@@ -102,21 +106,17 @@ function DocumentDetailContent({ organization, document }: DocumentDetailContent
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-2">
-        <h1 className="min-w-0 text-xl font-semibold break-words">{document.title}</h1>
-        {document.isActive ? null : (
-          <span className="bg-muted text-muted-foreground rounded-full px-2 py-0.5 text-xs font-medium">
-            {t('inactive')}
-          </span>
-        )}
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+          <h1 className="min-w-0 text-xl font-semibold break-words">{document.title}</h1>
+          {document.isActive ? null : <Pill tone="neutral">{t('inactive')}</Pill>}
+        </div>
         {canWrite ? (
-          <div className="ml-auto">
-            <DocumentActions
-              orgId={organization.id}
-              document={document}
-              onDeleted={() => router.push(KNOWLEDGE_HREF)}
-            />
-          </div>
+          <DocumentActions
+            orgId={organization.id}
+            document={document}
+            onDeleted={() => router.push(KNOWLEDGE_HREF)}
+          />
         ) : null}
       </div>
       <Metadata organization={organization} document={document} />
@@ -126,7 +126,7 @@ function DocumentDetailContent({ organization, document }: DocumentDetailContent
         </p>
       ) : null}
       {canWrite ? (
-        <div className="flex flex-col gap-4">
+        <div className="border-border bg-card flex flex-col gap-4 rounded-xl border p-4">
           <DocumentRenameForm orgId={organization.id} document={document} />
           <DocumentActiveSwitch orgId={organization.id} document={document} />
         </div>
@@ -163,7 +163,7 @@ export function DocumentDetailPage({ documentId }: Readonly<{ documentId: string
 
   return (
     <RequirePermission permission="documents:read">
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-6">
         <BackLink />
         {currentOrg ? (
           <DocumentDetailLoader organization={currentOrg.organization} documentId={documentId} />

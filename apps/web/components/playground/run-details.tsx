@@ -32,7 +32,7 @@ export function RunDetails({ result }: Readonly<{ result: PlaygroundResult }>) {
       <h2 id={titleId} className="text-base font-semibold">
         {t('details.title')}
       </h2>
-      <dl className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3">
+      <dl className="grid grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-x-4 gap-y-3">
         {timings.rewriteMs > 0 ? (
           <DetailRow label={t('details.rewrite')} value={milliseconds(timings.rewriteMs)} />
         ) : null}

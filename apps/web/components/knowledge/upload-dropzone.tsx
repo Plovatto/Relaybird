@@ -73,12 +73,14 @@ export function UploadDropzone({ onFiles, single = false, disabled = false }: Up
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
       className={cn(
-        'border-border bg-card flex flex-col items-center gap-2 rounded-xl border border-dashed p-6 text-center',
+        'border-border bg-card flex flex-col items-center gap-2 rounded-xl border border-dashed p-5 text-center sm:p-6',
         dragging && 'border-primary bg-muted',
       )}
     >
       <LuUpload aria-hidden="true" className="text-muted-foreground size-6" />
-      <p className="text-sm">{dragging ? t(keys.dropActive) : t(keys.dropText)}</p>
+      <p className="text-foreground text-sm font-medium">
+        {dragging ? t(keys.dropActive) : t(keys.dropText)}
+      </p>
       <button
         type="button"
         disabled={disabled}
