@@ -10,7 +10,8 @@
   },
   "exports": {
     "./protocol": "./src/protocol.ts",
-    "./config": "./src/config.ts"
+    "./config": "./src/config.ts",
+    "./text": "./src/text.ts"
   },
   "scripts": {
     "build": "node scripts/build.mjs dist/widget.js",
