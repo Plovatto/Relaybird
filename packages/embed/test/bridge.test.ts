@@ -1,6 +1,6 @@
 import fc from 'fast-check';
-import { PUBLIC_KEY, embedConfig } from '@/test-utils/widget-fixture';
-import { createBridge, isParentOriginAllowed, resizeModeFor } from './bridge';
+import { PUBLIC_KEY, embedConfig } from './fixtures';
+import { createBridge, isParentOriginAllowed, resizeModeFor } from '../src/bridge';
 
 const PARENT_ORIGIN = 'https://customer.example';
 

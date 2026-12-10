@@ -1,8 +1,6 @@
-'use client';
-
 import type { LoaderConfig } from '@relaybird/loader/config';
 import type { ResizeMode } from '@relaybird/loader/protocol';
-import { useCallback, useEffect, useEffectEvent, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'preact/hooks';
 import { type Bridge, type BridgeTarget, createBridge, resizeModeFor } from './bridge';
 import { candidateParentOrigins } from './parent-origins';
 
@@ -19,9 +17,8 @@ function framingParent(): BridgeTarget | null {
 
 export function useEmbedBridge({ config, publicKey, parent, onOpen }: UseEmbedBridgeOptions) {
   const bridgeRef = useRef<Bridge | null>(null);
-  const handleOpen = useEffectEvent(() => {
-    onOpen?.();
-  });
+  const onOpenRef = useRef(onOpen);
+  onOpenRef.current = onOpen;
 
   useEffect(() => {
     let lastMode: ResizeMode | null = null;
@@ -34,7 +31,7 @@ export function useEmbedBridge({ config, publicKey, parent, onOpen }: UseEmbedBr
           lastMode = resizeModeFor(window.screen.width);
           bridge.sendResize(lastMode);
         },
-        onOpen: () => handleOpen(),
+        onOpen: () => onOpenRef.current?.(),
       },
     });
     bridgeRef.current = bridge;

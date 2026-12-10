@@ -1,4 +1,5 @@
-import { type Ref, useId } from 'react';
+import type { Ref } from 'preact';
+import { useId } from 'preact/hooks';
 
 type WidgetComposerProps = Readonly<{
   label: string;
@@ -23,7 +24,7 @@ export function WidgetComposer({
 
   return (
     <form
-      className="border-border flex items-end gap-2 border-t p-3"
+      className="rb-composer"
       onSubmit={(event) => {
         event.preventDefault();
         if (!disabled) {
@@ -31,7 +32,7 @@ export function WidgetComposer({
         }
       }}
     >
-      <label htmlFor={id} className="sr-only">
+      <label htmlFor={id} className="rb-sr-only">
         {label}
       </label>
       <textarea
@@ -41,13 +42,9 @@ export function WidgetComposer({
         readOnly={disabled}
         placeholder={placeholder}
         aria-describedby={describedBy}
-        className="border-border bg-card focus-visible:ring-ring max-h-32 min-h-11 flex-1 resize-none rounded-lg border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:outline-none"
+        className="rb-input"
       />
-      <button
-        type="submit"
-        disabled={disabled}
-        className="bg-widget-accent text-widget-accent-foreground focus-visible:ring-ring inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg px-4 text-sm font-medium focus-visible:ring-2 focus-visible:outline-none disabled:opacity-50"
-      >
+      <button type="submit" disabled={disabled} className="rb-send">
         {sendLabel}
       </button>
     </form>

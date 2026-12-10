@@ -1,16 +1,19 @@
-import { act, render, screen } from '@testing-library/react';
-import { WIDGET_DICTIONARY } from '@/lib/widget/dictionary';
-import { embedConfig, PUBLIC_KEY, type PublicWidgetConfig } from '@/test-utils/widget-fixture';
-import { EmbedChat } from './embed-chat';
+import { screen } from '@testing-library/dom';
+import type { ComponentProps } from 'preact';
+import { act } from 'preact/test-utils';
+import { EmbedChat } from '../src/components/embed-chat';
+import { WIDGET_DICTIONARY } from '../src/dictionary';
+import { embedConfig, PUBLIC_KEY, type PublicWidgetConfig } from './fixtures';
+import { renderUi } from './render';
 
 const PARENT_ORIGIN = 'https://customer.example';
 
 function renderChat(
   overrides: Partial<PublicWidgetConfig> = {},
   locale: 'en' | 'pt' = 'en',
-  props: Partial<Parameters<typeof EmbedChat>[0]> = {},
+  props: Partial<ComponentProps<typeof EmbedChat>> = {},
 ) {
-  return render(
+  return renderUi(
     <EmbedChat
       config={embedConfig(overrides)}
       publicKey={PUBLIC_KEY}
@@ -34,7 +37,7 @@ function createParent() {
 }
 
 function send(parent: Window, data: unknown) {
-  act(() => {
+  void act(() => {
     window.dispatchEvent(
       new MessageEvent('message', { data, origin: PARENT_ORIGIN, source: parent }),
     );

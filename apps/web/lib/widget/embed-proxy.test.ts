@@ -4,7 +4,7 @@ import {
   embedConfig,
   PUBLIC_KEY,
   type PublicWidgetConfig,
-} from '@/test-utils/widget-fixture';
+} from '@relaybird/embed/test-fixtures';
 import { handleEmbedRequest, isEmbedPath } from './embed-proxy';
 import {
   decodeForwardedConfig,

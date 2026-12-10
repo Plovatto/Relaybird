@@ -1,5 +1,5 @@
 import type { components } from '@relaybird/api-types';
-import { type EmbedConfig, parseEmbedConfig } from '@/lib/widget/config';
+import { type EmbedConfig, parseEmbedConfig } from '../src/config';
 
 export type PublicWidgetConfig = components['schemas']['PublicWidgetConfig'];
 

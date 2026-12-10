@@ -1,4 +1,4 @@
-import type { EmbedConfig } from './config';
+import type { EmbedConfig } from '@relaybird/embed/config';
 
 const TEST_MODE_SOURCES = ['http://localhost:*', 'http://127.0.0.1:*'];
 

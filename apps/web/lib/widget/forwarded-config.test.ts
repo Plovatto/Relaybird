@@ -3,7 +3,7 @@ import {
   embedConfig,
   PUBLIC_KEY,
   type PublicWidgetConfig,
-} from '@/test-utils/widget-fixture';
+} from '@relaybird/embed/test-fixtures';
 import { decodeForwardedConfig, encodeForwardedConfig } from './forwarded-config';
 
 function forwarded(overrides: Partial<PublicWidgetConfig> = {}) {

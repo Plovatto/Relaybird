@@ -1,4 +1,4 @@
-import { candidateParentOrigins } from './parent-origins';
+import { candidateParentOrigins } from '../src/parent-origins';
 
 describe('candidateParentOrigins', () => {
   it('RF-WID-03 uses the nearest ancestor origin and the referrer origin', () => {

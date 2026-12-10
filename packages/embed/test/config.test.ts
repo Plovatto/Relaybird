@@ -1,5 +1,5 @@
-import { apiWidgetConfig } from '@/test-utils/widget-fixture';
-import { parseEmbedConfig } from './config';
+import { apiWidgetConfig } from './fixtures';
+import { parseEmbedConfig } from '../src/config';
 
 describe('parseEmbedConfig', () => {
   it('RF-WID-02 accepts the public config the API returns', () => {

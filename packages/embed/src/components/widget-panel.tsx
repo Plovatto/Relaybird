@@ -1,22 +1,22 @@
-import type { ReactNode } from 'react';
+import type { ComponentChildren } from 'preact';
 
 type WidgetPanelProps = Readonly<{
-  header: ReactNode;
+  header: ComponentChildren;
   messagesLabel: string;
-  footer: ReactNode;
-  children: ReactNode;
+  footer: ComponentChildren;
+  children?: ComponentChildren;
 }>;
 
 export function WidgetPanel({ header, messagesLabel, footer, children }: WidgetPanelProps) {
   return (
-    <div className="bg-card text-foreground flex h-full w-full flex-col">
+    <div className="rb-panel">
       {header}
       <div
         role="log"
         aria-live="polite"
         aria-relevant="additions"
         aria-label={messagesLabel}
-        className="flex flex-1 flex-col gap-3 overflow-y-auto p-4"
+        className="rb-log"
       >
         {children}
       </div>

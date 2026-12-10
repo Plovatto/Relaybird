@@ -1,7 +1,12 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
-const nodeTests = ['proxy.test.ts', 'messages/**/*.test.ts', 'lib/**/*.test.ts'];
+const nodeTests = [
+  'proxy.test.ts',
+  'messages/**/*.test.ts',
+  'lib/**/*.test.ts',
+  'app/embed/**/*.test.ts',
+];
 
 export default defineConfig({
   plugins: [react()],

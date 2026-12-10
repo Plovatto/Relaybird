@@ -12,6 +12,8 @@ blob-report/
 *.tsbuildinfo
 next-env.d.ts
 apps/web/public/widget.js
+apps/web/public/embed.js
+apps/web/public/embed.css
 
 .env
 .env.*

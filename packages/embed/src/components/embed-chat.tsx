@@ -1,11 +1,9 @@
-'use client';
-
 import type { WidgetLocale } from '@relaybird/loader/config';
-import { useId, useRef } from 'react';
-import type { BridgeTarget } from '@/lib/widget/bridge';
-import type { EmbedConfig } from '@/lib/widget/config';
-import type { WidgetDictionary } from '@/lib/widget/dictionary';
-import { useEmbedBridge } from '@/lib/widget/use-embed-bridge';
+import { useId, useRef } from 'preact/hooks';
+import type { BridgeTarget } from '../bridge';
+import type { EmbedConfig } from '../config';
+import type { WidgetDictionary } from '../dictionary';
+import { useEmbedBridge } from '../use-embed-bridge';
 import { PoweredByBadge } from './powered-by-badge';
 import { PrivacyNotice } from './privacy-notice';
 import { WelcomeBubble } from './welcome-bubble';
@@ -65,7 +63,7 @@ export function EmbedChat({
           {config.showBadge ? (
             <PoweredByBadge label={dictionary.poweredBy} href={siteUrl} />
           ) : (
-            <div className="pb-2" />
+            <div className="rb-badge-space" />
           )}
         </>
       }

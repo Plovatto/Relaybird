@@ -1,8 +1,8 @@
+import { type EmbedConfig, parseEmbedConfig } from '@relaybird/embed/config';
 import { PUBLIC_KEY_PATTERN } from '@relaybird/loader/protocol';
 import { type NextRequest, NextResponse } from 'next/server';
 import { buildCsp, CSP_HEADER } from '../security/csp';
 import { createNonce, NONCE_HEADER } from '../security/nonce';
-import { type EmbedConfig, parseEmbedConfig } from './config';
 import {
   EMBED_CONFIG_HEADER,
   encodeForwardedConfig,

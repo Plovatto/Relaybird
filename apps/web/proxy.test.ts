@@ -1,6 +1,6 @@
 import { NextRequest } from 'next/server';
 import { unstable_doesMiddlewareMatch } from 'next/experimental/testing/server';
-import { embedConfig, PUBLIC_KEY } from '@/test-utils/widget-fixture';
+import { embedConfig, PUBLIC_KEY } from '@relaybird/embed/test-fixtures';
 import { EMBED_CONFIG_HEADER, encodeForwardedConfig } from '@/lib/widget/forwarded-config';
 import proxy, { config } from './proxy';
 
@@ -101,7 +101,13 @@ describe('proxy', () => {
           true,
         );
       }
-      for (const path of ['/favicon.ico', '/_next/static/app.js', '/logo.png']) {
+      for (const path of [
+        '/favicon.ico',
+        '/_next/static/app.js',
+        '/logo.png',
+        '/embed.js',
+        '/embed.css',
+      ]) {
         expect(unstable_doesMiddlewareMatch({ config, url: `http://localhost:3000${path}` })).toBe(
           false,
         );

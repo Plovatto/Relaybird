@@ -1,4 +1,4 @@
-import { HTML_LANG, WIDGET_DICTIONARY } from './dictionary';
+import { HTML_LANG, WIDGET_DICTIONARY } from '../src/dictionary';
 
 describe('widget dictionary', () => {
   it('RF-WID-10 has the same keys with text in both locales', () => {

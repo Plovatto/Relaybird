@@ -6,7 +6,7 @@ import {
   MAX_NAME_LENGTH,
   MAX_WELCOME_LENGTH,
   parseEmbedConfig,
-} from './config';
+} from '@relaybird/embed/config';
 
 export const EMBED_CONFIG_HEADER = 'x-relaybird-embed-config';
 

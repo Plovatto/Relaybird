@@ -1,4 +1,4 @@
-import { safeSiteUrl } from './site-url';
+import { safeSiteUrl } from '../src/site-url';
 
 describe('safeSiteUrl', () => {
   it('keeps the origin of an http or https address', () => {

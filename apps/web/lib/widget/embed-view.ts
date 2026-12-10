@@ -1,6 +1,6 @@
+import type { EmbedConfig } from '@relaybird/embed/config';
 import type { WidgetLocale } from '@relaybird/loader/config';
 import { readableTextOn, safeAccentColor } from './color';
-import type { EmbedConfig } from './config';
 import { decodeForwardedConfig } from './forwarded-config';
 import { pickEmbedLocale } from './locale';
 

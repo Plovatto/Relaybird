@@ -1,4 +1,4 @@
-import { embedConfig, PUBLIC_KEY, type PublicWidgetConfig } from '@/test-utils/widget-fixture';
+import { embedConfig, PUBLIC_KEY, type PublicWidgetConfig } from '@relaybird/embed/test-fixtures';
 import { accentStyles, resolveEmbedView } from './embed-view';
 import { encodeForwardedConfig } from './forwarded-config';
 

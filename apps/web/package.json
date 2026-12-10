@@ -8,9 +8,9 @@
     "node": "^22.22.2 || ^24.15.0"
   },
   "scripts": {
-    "predev": "node ../../packages/loader/scripts/build.mjs public/widget.js",
+    "predev": "node ../../packages/loader/scripts/build.mjs public/widget.js && node ../../packages/embed/scripts/build.mjs public",
     "dev": "next dev",
-    "prebuild": "node ../../packages/loader/scripts/build.mjs public/widget.js",
+    "prebuild": "node ../../packages/loader/scripts/build.mjs public/widget.js && node ../../packages/embed/scripts/build.mjs public",
     "build": "next build",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
@@ -21,6 +21,7 @@
   "dependencies": {
     "@hookform/resolvers": "^7.0.12",
     "@relaybird/api-types": "*",
+    "@relaybird/embed": "*",
     "@relaybird/loader": "*",
     "@tailwindcss/postcss": "^4.3.5",
     "@tanstack/react-query": "^5.108.7",

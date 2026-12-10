@@ -1,7 +1,8 @@
-import { fireEvent, render, screen } from '@testing-library/react';
-import { act } from 'react';
-import { embedConfig, PUBLIC_KEY } from '@/test-utils/widget-fixture';
-import { useEmbedBridge } from './use-embed-bridge';
+import { fireEvent, screen } from '@testing-library/dom';
+import { act } from 'preact/test-utils';
+import { useEmbedBridge } from '../src/use-embed-bridge';
+import { embedConfig, PUBLIC_KEY } from './fixtures';
+import { renderUi } from './render';
 
 const PARENT_ORIGIN = 'https://customer.example';
 const config = embedConfig();
@@ -29,7 +30,7 @@ function Probe({ parent, onOpen }: Readonly<{ parent: Parent; onOpen?: () => voi
 }
 
 function send(parent: Parent, data: unknown, origin = PARENT_ORIGIN) {
-  act(() => {
+  void act(() => {
     window.dispatchEvent(new MessageEvent('message', { data, origin, source: parent }));
   });
 }
@@ -65,7 +66,7 @@ describe('useEmbedBridge', () => {
     setReferrer(`${PARENT_ORIGIN}/pricing`);
     const { parent, post } = createParent();
 
-    render(<Probe parent={parent} />);
+    renderUi(<Probe parent={parent} />);
 
     expect(post).toHaveBeenCalledWith({ source: 'relaybird', type: 'ready' }, PARENT_ORIGIN);
   });
@@ -74,7 +75,7 @@ describe('useEmbedBridge', () => {
     setReferrer('https://evil.example/page');
     const { parent, post } = createParent();
 
-    render(<Probe parent={parent} />);
+    renderUi(<Probe parent={parent} />);
 
     expect(post).not.toHaveBeenCalled();
   });
@@ -82,7 +83,7 @@ describe('useEmbedBridge', () => {
   it('RF-WID-03 init from the parent gets a resize message with the verified origin', () => {
     setScreenWidth(375);
     const { parent, post } = createParent();
-    render(<Probe parent={parent} />);
+    renderUi(<Probe parent={parent} />);
 
     sendInit(parent);
 
@@ -94,7 +95,7 @@ describe('useEmbedBridge', () => {
 
   it('RF-WID-11 a wide screen reports panel mode', () => {
     const { parent, post } = createParent();
-    render(<Probe parent={parent} />);
+    renderUi(<Probe parent={parent} />);
 
     sendInit(parent);
 
@@ -107,7 +108,7 @@ describe('useEmbedBridge', () => {
   it('RF-WID-03 the bridge ignores messages from other windows', () => {
     const { parent, post } = createParent();
     const stranger = createParent();
-    render(<Probe parent={parent} />);
+    renderUi(<Probe parent={parent} />);
 
     send(stranger.parent, {
       source: 'relaybird',
@@ -122,7 +123,7 @@ describe('useEmbedBridge', () => {
 
   it('RF-WID-11 Escape sends close to the verified origin', () => {
     const { parent, post } = createParent();
-    render(<Probe parent={parent} />);
+    renderUi(<Probe parent={parent} />);
     sendInit(parent);
     post.mockClear();
 
@@ -134,7 +135,7 @@ describe('useEmbedBridge', () => {
 
   it('RF-WID-11 other keys do not send close', () => {
     const { parent, post } = createParent();
-    render(<Probe parent={parent} />);
+    renderUi(<Probe parent={parent} />);
     sendInit(parent);
     post.mockClear();
 
@@ -145,7 +146,7 @@ describe('useEmbedBridge', () => {
 
   it('RF-WID-11 the close button asks the loader to close the panel', () => {
     const { parent, post } = createParent();
-    render(<Probe parent={parent} />);
+    renderUi(<Probe parent={parent} />);
     sendInit(parent);
     post.mockClear();
 
@@ -157,7 +158,7 @@ describe('useEmbedBridge', () => {
   it('RF-WID-11 open from the loader reaches the page', () => {
     const onOpen = vi.fn();
     const { parent } = createParent();
-    render(<Probe parent={parent} onOpen={onOpen} />);
+    renderUi(<Probe parent={parent} onOpen={onOpen} />);
 
     send(parent, { source: 'relaybird', type: 'open' });
     expect(onOpen).not.toHaveBeenCalled();
@@ -171,7 +172,7 @@ describe('useEmbedBridge', () => {
   it('RF-WID-03 stops listening when the page unmounts', () => {
     const onOpen = vi.fn();
     const { parent, post } = createParent();
-    const { unmount } = render(<Probe parent={parent} onOpen={onOpen} />);
+    const { unmount } = renderUi(<Probe parent={parent} onOpen={onOpen} />);
     sendInit(parent);
     unmount();
     post.mockClear();
