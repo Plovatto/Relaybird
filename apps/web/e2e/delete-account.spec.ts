@@ -42,7 +42,7 @@ test('RF-AUTH-10 a user whose organization was deleted (through the API, A15) de
   await dialog.getByLabel('Your password', { exact: true }).fill(account.password);
   await dialog.getByRole('button', { name: 'Delete account' }).click();
 
-  await expect(page).toHaveURL(/\/en\/?$/);
+  await expect(page).toHaveURL(/\/en\/login/);
 
   const login = await request.post(`${API_URL}/api/auth/login`, {
     headers: { Origin: WEB_ORIGIN },

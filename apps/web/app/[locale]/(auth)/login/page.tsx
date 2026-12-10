@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { LoginForm } from '@/components/auth/login-form';
+import { DemoWidget } from '@/components/landing/demo-widget';
 import { safeNext } from '@/lib/navigation/safe-next';
 
 type LoginPageProps = Readonly<{
@@ -26,6 +27,7 @@ export default async function LoginPage({ params, searchParams }: LoginPageProps
         <p className="text-muted-foreground text-sm">{t('loginSubtitle')}</p>
       </header>
       <LoginForm next={safeNext(typeof next === 'string' ? next : undefined)} />
+      {await DemoWidget()}
     </div>
   );
 }

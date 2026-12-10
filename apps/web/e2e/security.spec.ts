@@ -14,8 +14,8 @@ function nonceOf(response: APIResponse) {
 }
 
 test('SEG-06 every script carries the per-request nonce', async ({ request }) => {
-  const first = await request.get('/en');
-  const second = await request.get('/en');
+  const first = await request.get('/en/login');
+  const second = await request.get('/en/login');
 
   const nonce = nonceOf(first);
   expect(nonce).toBeTruthy();
@@ -30,7 +30,7 @@ test('SEG-06 every script carries the per-request nonce', async ({ request }) =>
 });
 
 for (const locale of locales) {
-  test(`SEG-06 landing in ${locale} logs no CSP violations`, async ({ page }) => {
+  test(`SEG-06 login page in ${locale} logs no CSP violations`, async ({ page }) => {
     const violations: string[] = [];
     page.on('console', (message) => {
       if (/content.security.policy/i.test(message.text())) {
@@ -38,7 +38,7 @@ for (const locale of locales) {
       }
     });
 
-    await page.goto(`/${locale}`);
+    await page.goto(`/${locale}/login`);
     await page.waitForLoadState('load');
     await page.goto(`/${locale}/app`);
     await page.waitForLoadState('load');
@@ -47,7 +47,7 @@ for (const locale of locales) {
   });
 }
 
-for (const path of ['/en', '/pt', '/en/app', '/pt/app']) {
+for (const path of ['/en/login', '/pt/login', '/en/app', '/pt/app']) {
   test(`SEG-07 ${path} sends frame-ancestors none`, async ({ request }) => {
     const response = await request.get(path);
     expect(cspOf(response)).toContain("frame-ancestors 'none'");

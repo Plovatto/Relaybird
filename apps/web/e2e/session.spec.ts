@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { createAccount, openPage, signIn } from './support';
+import { createAccount, locales, openPage, signIn } from './support';
 
 test('RF-ORG-02 anonymous visit to /app redirects to login and returns after login', async ({
   page,
@@ -66,3 +66,25 @@ test('RF-UI-02 an owner sees settings and /app/settings goes to the organization
   await page.goto('/en/app/settings');
   await expect(page).toHaveURL(/\/en\/app\/settings\/organization$/);
 });
+
+for (const locale of locales) {
+  test(`RF-ORG-02 the ${locale} root without a session ends on the login page`, async ({
+    page,
+  }) => {
+    await openPage(page, `/${locale}`);
+
+    await expect(page).toHaveURL(new RegExp(`/${locale}/login\\?next=%2Fapp$`));
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  });
+
+  test(`RF-ORG-02 the ${locale} root with a session ends on the panel`, async ({
+    page,
+    request,
+  }) => {
+    await signIn(page, await createAccount(request));
+    await openPage(page, `/${locale}`);
+
+    await expect(page).toHaveURL(new RegExp(`/${locale}/app$`));
+    await expect(page.locator('#app-sidebar')).toBeVisible();
+  });
+}

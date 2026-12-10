@@ -50,7 +50,7 @@ describe('DeleteAccountSection', () => {
     expect(del).not.toHaveBeenCalled();
   });
 
-  it('RF-AUTH-10 deletes the account with the password and goes to the landing page', async () => {
+  it('RF-AUTH-10 deletes the account with the password and goes to the locale root', async () => {
     del.mockResolvedValue({ response: new Response(null, { status: 204 }) });
     renderInSession(<DeleteAccountSection />);
 

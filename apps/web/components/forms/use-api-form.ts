@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { type FieldPath, type FieldValues, type UseFormProps, useForm } from 'react-hook-form';
 import type { z } from 'zod';
 import { ApiError } from '@/lib/api/api-error';
+import '@/lib/zod/jitless';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
