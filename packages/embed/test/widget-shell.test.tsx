@@ -1,5 +1,6 @@
 import { fireEvent, screen } from '@testing-library/dom';
 import { createRef } from 'preact';
+import { act } from 'preact/test-utils';
 import { PoweredByBadge } from '../src/components/powered-by-badge';
 import { PrivacyNotice } from '../src/components/privacy-notice';
 import { WelcomeBubble } from '../src/components/welcome-bubble';
@@ -51,17 +52,16 @@ describe('WelcomeBubble', () => {
 });
 
 describe('WidgetComposer', () => {
+  const labels = {
+    label: 'Your message',
+    placeholder: 'Write your message',
+    sendLabel: 'Send',
+    charactersLabel: 'characters',
+  };
+
   it('RNF-07 the message box has an accessible name and takes focus', () => {
     const ref = createRef<HTMLTextAreaElement>();
-    renderUi(
-      <WidgetComposer
-        label="Your message"
-        placeholder="Write your message"
-        sendLabel="Send"
-        textareaRef={ref}
-        disabled
-      />,
-    );
+    renderUi(<WidgetComposer {...labels} textareaRef={ref} disabled />);
 
     const box = screen.getByRole('textbox', { name: 'Your message' });
     ref.current?.focus();
@@ -70,37 +70,62 @@ describe('WidgetComposer', () => {
     expect(box).toHaveAttribute('readonly');
   });
 
+  it('RN-26 the counter describes the message box together with the notice', () => {
+    renderUi(<WidgetComposer {...labels} describedBy="notice" />);
+
+    const box = screen.getByRole('textbox', { name: 'Your message' });
+
+    expect(screen.getByText('0/1000')).toBeInTheDocument();
+    expect(box.getAttribute('aria-describedby')).toMatch(/^notice /);
+  });
+
   it('keeps the send button off while the composer is disabled', () => {
-    const onSubmit = vi.fn();
-    renderUi(
-      <WidgetComposer
-        label="Your message"
-        placeholder="Write"
-        sendLabel="Send"
-        onSubmit={onSubmit}
-        disabled
-      />,
-    );
+    const onSubmit = vi.fn(() => Promise.resolve(true));
+    renderUi(<WidgetComposer {...labels} onSubmit={onSubmit} disabled />);
 
     expect(screen.getByRole('button', { name: 'Send' })).toBeDisabled();
     fireEvent.submit(screen.getByRole('textbox'));
     expect(onSubmit).not.toHaveBeenCalled();
   });
 
-  it('submits through the handler when it is enabled', () => {
-    const onSubmit = vi.fn();
-    renderUi(
-      <WidgetComposer
-        label="Your message"
-        placeholder="Write"
-        sendLabel="Send"
-        onSubmit={onSubmit}
-      />,
-    );
+  it('RF-WID-05 submits the trimmed text through the handler and clears the box', async () => {
+    const onSubmit = vi.fn(() => Promise.resolve(true));
+    renderUi(<WidgetComposer {...labels} onSubmit={onSubmit} />);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+    await act(async () => {
+      fireEvent.input(screen.getByRole('textbox'), { target: { value: '  Hello  ' } });
+    });
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+    });
 
-    expect(onSubmit).toHaveBeenCalledTimes(1);
+    expect(onSubmit).toHaveBeenCalledWith('Hello');
+    expect(screen.getByRole('textbox')).toHaveValue('');
+  });
+
+  it('RF-WID-05 does not submit an empty message', async () => {
+    const onSubmit = vi.fn(() => Promise.resolve(true));
+    renderUi(<WidgetComposer {...labels} onSubmit={onSubmit} />);
+
+    await act(async () => {
+      fireEvent.submit(screen.getByRole('textbox'));
+    });
+
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it('RF-WID-05 gives the text back when the handler reports a failure', async () => {
+    const onSubmit = vi.fn(() => Promise.resolve(false));
+    renderUi(<WidgetComposer {...labels} onSubmit={onSubmit} />);
+
+    await act(async () => {
+      fireEvent.input(screen.getByRole('textbox'), { target: { value: 'Hello' } });
+    });
+    await act(async () => {
+      fireEvent.keyDown(screen.getByRole('textbox'), { key: 'Enter' });
+    });
+
+    expect(screen.getByRole('textbox')).toHaveValue('Hello');
   });
 });
 

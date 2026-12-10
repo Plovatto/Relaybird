@@ -1,17 +1,19 @@
-import type { ComponentChildren } from 'preact';
+import type { ComponentChildren, Ref } from 'preact';
 
 type WidgetPanelProps = Readonly<{
   header: ComponentChildren;
   messagesLabel: string;
   footer: ComponentChildren;
+  logRef?: Ref<HTMLDivElement>;
   children?: ComponentChildren;
 }>;
 
-export function WidgetPanel({ header, messagesLabel, footer, children }: WidgetPanelProps) {
+export function WidgetPanel({ header, messagesLabel, footer, logRef, children }: WidgetPanelProps) {
   return (
     <div className="rb-panel">
       {header}
       <div
+        ref={logRef}
         role="log"
         aria-live="polite"
         aria-relevant="additions"

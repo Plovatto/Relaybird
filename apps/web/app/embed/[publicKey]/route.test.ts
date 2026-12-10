@@ -30,6 +30,24 @@ describe('GET /embed/[publicKey]', () => {
     expect(html).toContain('"assistantName":"Aria"');
   });
 
+  it('RF-WID-04 hands the public API address to the panel from the build configuration', async () => {
+    vi.stubEnv('NEXT_PUBLIC_API_URL', 'https://api.relaybird.example/path');
+
+    const html = await (await embedRequest(forwardedHeaders())).text();
+
+    expect(html).toContain('"apiUrl":"https://api.relaybird.example"');
+    vi.unstubAllEnvs();
+  });
+
+  it('RF-WID-04 leaves the API address out when the build configuration has none', async () => {
+    vi.stubEnv('NEXT_PUBLIC_API_URL', '');
+
+    const html = await (await embedRequest(forwardedHeaders())).text();
+
+    expect(html).not.toContain('apiUrl');
+    vi.unstubAllEnvs();
+  });
+
   it('PRIV-03 the response is private, not indexed and sets no cookie', async () => {
     const response = await embedRequest(forwardedHeaders());
 

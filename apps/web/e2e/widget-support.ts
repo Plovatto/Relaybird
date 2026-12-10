@@ -1,5 +1,6 @@
-import { type APIRequestContext, expect, type Page } from '@playwright/test';
-import { API_URL, createAccount, currentOrganizationId, WEB_ORIGIN } from './support';
+import { randomInt } from 'node:crypto';
+import { type APIRequestContext, expect, type FrameLocator, type Page } from '@playwright/test';
+import { API_URL, createAccount, currentOrganizationId, type locales, WEB_ORIGIN } from './support';
 
 export const UNKNOWN_PUBLIC_KEY = 'pk_live_unknownkey0000000000000';
 
@@ -43,6 +44,13 @@ export async function createConfiguredWidget(
   return { publicKey, assistantName, organizationName };
 }
 
+export async function giveVisitorOwnAddress(page: Page) {
+  const address = `10.${randomInt(256)}.${randomInt(256)}.${randomInt(256)}`;
+  await page.route(`${API_URL}/api/widget/sessions`, (route) =>
+    route.continue({ headers: { ...route.request().headers(), 'x-forwarded-for': address } }),
+  );
+}
+
 export async function postToEmbed(page: Page, message: object) {
   await page.evaluate(
     ([payload, embedOrigin]) => {
@@ -68,4 +76,16 @@ export function cspDirective(csp: string | undefined, name: string): string | un
 
 export function isCloseMessage(message: unknown): boolean {
   return JSON.stringify(message) === JSON.stringify({ source: 'relaybird', type: 'close' });
+}
+
+export const EMBED_COMPOSER_LABELS = { en: 'Your message', pt: 'Sua mensagem' } as const;
+
+export async function askInEmbed(
+  scope: Page | FrameLocator,
+  locale: (typeof locales)[number],
+  question: string,
+) {
+  const composer = scope.getByRole('textbox', { name: EMBED_COMPOSER_LABELS[locale] });
+  await composer.fill(question);
+  await composer.press('Enter');
 }

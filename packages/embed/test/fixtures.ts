@@ -1,4 +1,5 @@
 import type { components } from '@relaybird/api-types';
+import type { VisitorMessage } from '../src/chat/types';
 import { type EmbedConfig, parseEmbedConfig } from '../src/config';
 
 export type PublicWidgetConfig = components['schemas']['PublicWidgetConfig'];
@@ -28,4 +29,20 @@ export function embedConfig(overrides: Partial<PublicWidgetConfig> = {}): EmbedC
     throw new Error('the widget config fixture is invalid');
   }
   return config;
+}
+
+export function visitorMessage(overrides: Partial<VisitorMessage> = {}): VisitorMessage {
+  return {
+    id: '11111111-1111-4111-8111-111111111111',
+    conversationId: '22222222-2222-4222-8222-222222222222',
+    authorType: 'ai',
+    authorName: null,
+    content: 'Orders ship within two business days.',
+    status: 'final',
+    citations: [],
+    offerHandoff: false,
+    canRate: false,
+    createdAt: '2026-12-10T12:00:00.000Z',
+    ...overrides,
+  };
 }

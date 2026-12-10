@@ -11,6 +11,15 @@ export type WidgetDictionary = Readonly<{
   poweredBy: string;
   unavailableTitle: string;
   unavailableText: string;
+  visitorAuthor: string;
+  typingLabel: string;
+  charactersLabel: string;
+  sourceLabel: string;
+  openSource: string;
+  newTab: string;
+  errorGeneric: string;
+  errorRateLimited: string;
+  errorRateLimitedRetry: string;
 }>;
 
 export const WIDGET_DICTIONARY: Readonly<Record<WidgetLocale, WidgetDictionary>> = {
@@ -25,6 +34,15 @@ export const WIDGET_DICTIONARY: Readonly<Record<WidgetLocale, WidgetDictionary>>
     poweredBy: 'Powered by Relaybird',
     unavailableTitle: 'Chat unavailable',
     unavailableText: 'This chat is not available right now.',
+    visitorAuthor: 'You',
+    typingLabel: 'The assistant is typing',
+    charactersLabel: 'characters',
+    sourceLabel: 'Source: {title}',
+    openSource: 'Open source',
+    newTab: '(opens in a new tab)',
+    errorGeneric: 'Your message could not be sent. Please try again.',
+    errorRateLimited: 'You are sending messages too fast. Please wait a moment.',
+    errorRateLimitedRetry: 'You are sending messages too fast. Try again in {time}.',
   },
   pt: {
     title: 'Chat de suporte',
@@ -37,6 +55,15 @@ export const WIDGET_DICTIONARY: Readonly<Record<WidgetLocale, WidgetDictionary>>
     poweredBy: 'Desenvolvido por Relaybird',
     unavailableTitle: 'Chat indisponível',
     unavailableText: 'Este chat não está disponível no momento.',
+    visitorAuthor: 'Você',
+    typingLabel: 'O assistente está digitando',
+    charactersLabel: 'caracteres',
+    sourceLabel: 'Fonte: {title}',
+    openSource: 'Abrir fonte',
+    newTab: '(abre em uma nova aba)',
+    errorGeneric: 'Não foi possível enviar sua mensagem. Tente novamente.',
+    errorRateLimited: 'Você está enviando mensagens rápido demais. Aguarde um momento.',
+    errorRateLimitedRetry: 'Você está enviando mensagens rápido demais. Tente novamente em {time}.',
   },
 };
 
