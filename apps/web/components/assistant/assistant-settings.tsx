@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { RequirePermission } from '@/components/session/require-permission';
 import { useCan, useCurrentOrg } from '@/components/session/session-context';
+import { SettingsPage } from '@/components/settings/settings-page';
 import { ErrorState } from '@/components/states/error-state';
 import { Skeleton } from '@/components/states/skeleton';
 import { useAssistantSettings } from '@/lib/api/assistant';
@@ -29,12 +30,9 @@ export function AssistantSettings() {
 
   return (
     <RequirePermission permission="assistant:read">
-      <section aria-labelledby="assistant-settings-title" className="flex flex-col gap-4">
-        <h1 id="assistant-settings-title" className="text-xl font-semibold">
-          {t('title')}
-        </h1>
+      <SettingsPage title={t('title')} description={t('description')}>
         {currentOrg ? <AssistantDetails orgId={currentOrg.organization.id} /> : null}
-      </section>
+      </SettingsPage>
     </RequirePermission>
   );
 }
