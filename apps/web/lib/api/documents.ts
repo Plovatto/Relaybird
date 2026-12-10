@@ -23,12 +23,11 @@ export type DocumentSummary = DocumentList['items'][number];
 export type DocumentStatus = DocumentSummary['status'];
 export type DocumentSourceType = DocumentSummary['sourceType'];
 export type DocumentErrorCode = NonNullable<DocumentSummary['errorCode']>;
-export type DocumentUsage = components['schemas']['DocumentUsage'];
 
 export type DocumentStatusUpdate = RealtimeEventPayload<'document:status'>;
 
-export const DOCUMENT_PAGE_SIZE = 20;
-export const CHUNK_PAGE_SIZE = 20;
+const DOCUMENT_PAGE_SIZE = 20;
+const CHUNK_PAGE_SIZE = 20;
 export const PENDING_POLL_INTERVAL_MS = 5000;
 
 const PENDING_STATUSES: readonly DocumentStatus[] = ['queued', 'processing'];
@@ -53,13 +52,13 @@ function multipartFile(file: File) {
 }
 
 export const documentsKey = (orgId: string) => [orgId, 'documents'] as const;
-export const documentListsKey = (orgId: string) => [...documentsKey(orgId), 'list'] as const;
-export const documentListKey = (orgId: string, search: string) =>
+const documentListsKey = (orgId: string) => [...documentsKey(orgId), 'list'] as const;
+const documentListKey = (orgId: string, search: string) =>
   [...documentListsKey(orgId), search] as const;
-export const documentUsageKey = (orgId: string) => [...documentsKey(orgId), 'usage'] as const;
-export const documentKey = (orgId: string, documentId: string) =>
+const documentUsageKey = (orgId: string) => [...documentsKey(orgId), 'usage'] as const;
+const documentKey = (orgId: string, documentId: string) =>
   [...documentsKey(orgId), 'detail', documentId] as const;
-export const documentChunksKey = (orgId: string, documentId: string) =>
+const documentChunksKey = (orgId: string, documentId: string) =>
   [...documentKey(orgId, documentId), 'chunks'] as const;
 
 function usePendingRefetchInterval<TData>(hasPending: (data: TData) => boolean) {
@@ -262,6 +261,21 @@ function listedDocuments(queryClient: QueryClient, orgId: string): DocumentSumma
     .flatMap(([, data]) => data?.pages.flatMap((page) => page.items) ?? []);
 }
 
+function updateDocumentLists(
+  queryClient: QueryClient,
+  orgId: string,
+  update: (items: DocumentSummary[]) => DocumentSummary[],
+) {
+  queryClient.setQueriesData<InfiniteData<DocumentList>>(
+    { queryKey: documentListsKey(orgId) },
+    (data) =>
+      data && {
+        ...data,
+        pages: data.pages.map((page) => ({ ...page, items: update(page.items) })),
+      },
+  );
+}
+
 function patchDocumentInLists(
   queryClient: QueryClient,
   orgId: string,
@@ -270,34 +284,16 @@ function patchDocumentInLists(
 ): boolean {
   const listed = listedDocuments(queryClient, orgId).some((item) => item.id === documentId);
   if (listed) {
-    queryClient.setQueriesData<InfiniteData<DocumentList>>(
-      { queryKey: documentListsKey(orgId) },
-      (data) =>
-        data && {
-          ...data,
-          pages: data.pages.map((page) => ({
-            ...page,
-            items: page.items.map((item) =>
-              item.id === documentId ? { ...item, ...patch } : item,
-            ),
-          })),
-        },
+    updateDocumentLists(queryClient, orgId, (items) =>
+      items.map((item) => (item.id === documentId ? { ...item, ...patch } : item)),
     );
   }
   return listed;
 }
 
 function removeDocumentFromLists(queryClient: QueryClient, orgId: string, documentId: string) {
-  queryClient.setQueriesData<InfiniteData<DocumentList>>(
-    { queryKey: documentListsKey(orgId) },
-    (data) =>
-      data && {
-        ...data,
-        pages: data.pages.map((page) => ({
-          ...page,
-          items: page.items.filter((item) => item.id !== documentId),
-        })),
-      },
+  updateDocumentLists(queryClient, orgId, (items) =>
+    items.filter((item) => item.id !== documentId),
   );
 }
 
