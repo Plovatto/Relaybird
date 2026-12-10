@@ -14,8 +14,9 @@ export type EmbedConfig = LoaderConfig &
     handoffEnabled: boolean;
   }>;
 
-const MAX_NAME_LENGTH = 120;
-const MAX_WELCOME_LENGTH = 1000;
+export const MAX_NAME_LENGTH = 120;
+export const MAX_WELCOME_LENGTH = 1000;
+export const MAX_DOMAIN_ENTRY_LENGTH = 253;
 const ALLOWED_DOMAIN_ENTRY = /^(?:\*\.)?[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?(?::\d{1,5})?$/;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -33,7 +34,10 @@ function isLocalEntry(entry: string): boolean {
 
 function usableDomains(config: LoaderConfig): string[] {
   return config.allowedDomains.filter(
-    (entry) => ALLOWED_DOMAIN_ENTRY.test(entry) && (config.testMode || !isLocalEntry(entry)),
+    (entry) =>
+      entry.length <= MAX_DOMAIN_ENTRY_LENGTH &&
+      ALLOWED_DOMAIN_ENTRY.test(entry) &&
+      (config.testMode || !isLocalEntry(entry)),
   );
 }
 

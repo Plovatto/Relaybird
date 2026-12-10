@@ -36,6 +36,15 @@ describe('parseEmbedConfig', () => {
     expect(config?.allowedDomains).toEqual(['ok.example', '*.shop.example']);
   });
 
+  it('SEG-07 drops allowed domain entries longer than a DNS name', () => {
+    const longest = 'a'.repeat(253);
+    const config = parseEmbedConfig(
+      apiWidgetConfig({ allowedDomains: [longest, `${longest}a`, 'ok.example'] }),
+    );
+
+    expect(config?.allowedDomains).toEqual([longest, 'ok.example']);
+  });
+
   it('SEG-07 local entries survive only in test mode', () => {
     const domains = ['customer.example', 'localhost:3000', '127.0.0.1'];
 

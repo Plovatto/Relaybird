@@ -1,9 +1,22 @@
 import { PUBLIC_KEY_PATTERN } from '@relaybird/loader/protocol';
-import { type EmbedConfig, parseEmbedConfig } from './config';
+import { MAX_ALLOWED_DOMAINS, MAX_LABEL_LENGTH } from '@relaybird/loader/config';
+import {
+  type EmbedConfig,
+  MAX_DOMAIN_ENTRY_LENGTH,
+  MAX_NAME_LENGTH,
+  MAX_WELCOME_LENGTH,
+  parseEmbedConfig,
+} from './config';
 
 export const EMBED_CONFIG_HEADER = 'x-relaybird-embed-config';
 
-const MAX_ENCODED_LENGTH = 12_000;
+const MAX_JSON_BYTES_PER_UTF16_UNIT = 6;
+const MAX_TEXT_UNITS = 2 * MAX_WELCOME_LENGTH + 2 * MAX_NAME_LENGTH + MAX_LABEL_LENGTH;
+const MAX_DOMAIN_BYTES = MAX_ALLOWED_DOMAINS * (MAX_DOMAIN_ENTRY_LENGTH + 3);
+const ENVELOPE_BYTES = 512;
+const MAX_JSON_BYTES =
+  MAX_TEXT_UNITS * MAX_JSON_BYTES_PER_UTF16_UNIT + MAX_DOMAIN_BYTES + ENVELOPE_BYTES;
+const MAX_ENCODED_LENGTH = Math.ceil(MAX_JSON_BYTES / 3) * 4;
 const BASE64_URL = /^[A-Za-z0-9_-]+$/;
 
 export type ForwardedConfig = Readonly<{ publicKey: string; config: EmbedConfig }>;

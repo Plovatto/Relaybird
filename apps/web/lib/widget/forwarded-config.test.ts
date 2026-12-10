@@ -26,13 +26,41 @@ describe('forwarded config', () => {
     expect(decodeForwardedConfig(encoded)).toEqual(original);
   });
 
+  it('RF-WID-02 round-trips a config with every field at its maximum', () => {
+    const domain = 'a'.repeat(253);
+    const maxima = forwarded({
+      organizationName: '界'.repeat(120),
+      assistantName: '界'.repeat(120),
+      launcherLabel: '界'.repeat(30),
+      welcome: { pt: '界'.repeat(1000), en: '界'.repeat(1000) },
+      allowedDomains: Array.from({ length: 10 }, (_, index) => `${index}${domain.slice(1)}`),
+    });
+    const encoded = encodeForwardedConfig(maxima);
+
+    expect(encoded.length).toBeGreaterThan(12_000);
+    expect(decodeForwardedConfig(encoded)).toEqual(maxima);
+  });
+
+  it('RF-WID-02 round-trips the worst case of JSON escaping', () => {
+    const escaped = '\u0001'.repeat(1000);
+    const worst = forwarded({
+      organizationName: '\u0001'.repeat(120),
+      assistantName: '\u0001'.repeat(120),
+      launcherLabel: '\u0001'.repeat(30),
+      welcome: { pt: escaped, en: escaped },
+      allowedDomains: Array.from({ length: 10 }, (_, index) => `${index}${'a'.repeat(252)}`),
+    });
+
+    expect(decodeForwardedConfig(encodeForwardedConfig(worst))).toEqual(worst);
+  });
+
   it('SEG-07 rejects a missing, malformed or oversized header value', () => {
     expect(decodeForwardedConfig(null)).toBeNull();
     expect(decodeForwardedConfig(undefined)).toBeNull();
     expect(decodeForwardedConfig('')).toBeNull();
     expect(decodeForwardedConfig('not base64!')).toBeNull();
     expect(decodeForwardedConfig('e30')).toBeNull();
-    expect(decodeForwardedConfig('A'.repeat(13_000))).toBeNull();
+    expect(decodeForwardedConfig('A'.repeat(30_000))).toBeNull();
   });
 
   it('SEG-07 rejects a payload whose config or key fails validation', () => {
