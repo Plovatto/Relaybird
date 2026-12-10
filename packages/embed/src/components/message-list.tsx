@@ -1,5 +1,5 @@
 import type { PendingMessage } from '../chat/chat-state';
-import type { VisitorMessage } from '../chat/types';
+import type { FeedbackValue, VisitorMessage } from '../chat/types';
 import type { WidgetDictionary } from '../dictionary';
 import { ChatMessage } from './chat-message';
 
@@ -9,7 +9,20 @@ type MessageListProps = Readonly<{
   typing: boolean;
   assistantName: string;
   dictionary: WidgetDictionary;
+  onRate?: ((messageId: string, value: FeedbackValue) => void) | undefined;
+  onHandoff?: (() => void) | undefined;
 }>;
+
+function systemText(key: string, dictionary: WidgetDictionary): string | null {
+  switch (key) {
+    case 'handoff_requested':
+      return dictionary.systemHandoffRequested;
+    case 'closed_by_visitor':
+      return dictionary.systemClosedByVisitor;
+    default:
+      return null;
+  }
+}
 
 function authorOf(
   message: VisitorMessage,
@@ -33,6 +46,7 @@ function pendingMessage(pending: PendingMessage): VisitorMessage {
     citations: [],
     offerHandoff: false,
     canRate: false,
+    feedback: null,
     createdAt: '',
   };
 }
@@ -43,19 +57,31 @@ export function MessageList({
   typing,
   assistantName,
   dictionary,
+  onRate,
+  onHandoff,
 }: MessageListProps) {
-  const visible = messages.filter((message) => message.authorType !== 'system');
-
   return (
     <>
-      {[...visible, ...pending.map(pendingMessage)].map((message) => (
-        <ChatMessage
-          key={`${message.id}-${message.status}`}
-          message={message}
-          author={authorOf(message, assistantName, dictionary)}
-          dictionary={dictionary}
-        />
-      ))}
+      {[...messages, ...pending.map(pendingMessage)].map((message) => {
+        if (message.authorType === 'system') {
+          const text = systemText(message.content, dictionary);
+          return text === null ? null : (
+            <p key={message.id} className="rb-system">
+              {text}
+            </p>
+          );
+        }
+        return (
+          <ChatMessage
+            key={`${message.id}-${message.status}`}
+            message={message}
+            author={authorOf(message, assistantName, dictionary)}
+            dictionary={dictionary}
+            onRate={onRate}
+            onHandoff={onHandoff}
+          />
+        );
+      })}
       {typing ? (
         <div className="rb-typing">
           <span className="rb-sr-only">{dictionary.typingLabel}</span>
