@@ -86,6 +86,18 @@ describe('SessionsSection', () => {
     expect(screen.getByText(/IP unknown/)).toBeInTheDocument();
   });
 
+  it('RF-UI-03 keeps the session label in its own element so a page translator cannot detach it', async () => {
+    mockList([CURRENT]);
+    renderInSession(<SessionsSection />);
+
+    const heading = (await screen.findByText('Chrome on Windows')).closest('p');
+
+    const bareText = Array.from(heading?.childNodes ?? []).filter(
+      (child) => child.nodeType === Node.TEXT_NODE && (child.textContent ?? '').trim() !== '',
+    );
+    expect(bareText).toHaveLength(0);
+  });
+
   it('RF-AUTH-05 the current session cannot be ended from the list', async () => {
     mockList([CURRENT, OTHER]);
     renderInSession(<SessionsSection />);

@@ -27,7 +27,7 @@ export function SubmitButton({
       {pending ? (
         <LuLoaderCircle aria-hidden="true" className="size-4 motion-safe:animate-spin" />
       ) : null}
-      {children}
+      <span>{children}</span>
     </button>
   );
 }

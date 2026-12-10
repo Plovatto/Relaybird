@@ -57,7 +57,7 @@ export function SessionsSection() {
           >
             <div className="flex flex-col gap-1">
               <p className="flex flex-wrap items-center gap-2 text-sm font-medium">
-                {label(session)}
+                <span>{label(session)}</span>
                 {session.current ? (
                   <span className="bg-muted text-foreground rounded-full px-2 py-0.5 text-xs">
                     {t('thisDevice')}
