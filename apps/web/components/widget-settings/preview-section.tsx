@@ -2,8 +2,9 @@
 
 import type { PreviewProps } from '@relaybird/embed/preview';
 import { useLocale, useTranslations } from 'next-intl';
-import { useId, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { SelectField } from '@/components/forms/select-field';
+import { SettingsCard } from '@/components/settings/settings-card';
 import { type Locale, routing } from '@/i18n/routing';
 import { safeAccentColor, readableTextOn } from '@/lib/widget/color';
 import type { AppearanceDraft } from './appearance-form';
@@ -27,7 +28,6 @@ export function PreviewSection({
 }: PreviewSectionProps) {
   const t = useTranslations('WidgetSettings');
   const uiLocale = useLocale();
-  const selectId = useId();
   const [locale, setLocale] = useState<Locale>(
     routing.locales.find((candidate) => candidate === uiLocale) ?? routing.defaultLocale,
   );
@@ -49,11 +49,7 @@ export function PreviewSection({
   }, [appearance, welcome, assistantName, organizationName, freePlan, locale, t]);
 
   return (
-    <section aria-labelledby={`${selectId}-title`} className="flex flex-col gap-3">
-      <h2 id={`${selectId}-title`} className="text-lg font-semibold">
-        {t('previewTitle')}
-      </h2>
-      <p className="text-muted-foreground text-sm">{t('previewDescription')}</p>
+    <SettingsCard title={t('previewTitle')} description={t('previewDescription')}>
       <SelectField
         label={t('previewLocale')}
         value={locale}
@@ -71,6 +67,6 @@ export function PreviewSection({
         ))}
       </SelectField>
       <WidgetPreview props={previewProps} />
-    </section>
+    </SettingsCard>
   );
 }

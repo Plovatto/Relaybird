@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { AuditLog } from '@/components/audit/audit-log';
 import { RequirePermission } from '@/components/session/require-permission';
 import { useCan, useCurrentOrg } from '@/components/session/session-context';
+import { SettingsPage } from '@/components/settings/settings-page';
 import { ErrorState } from '@/components/states/error-state';
 import { Skeleton } from '@/components/states/skeleton';
 import { useOrganization } from '@/lib/api/organizations';
@@ -31,14 +32,11 @@ export function OrganizationSettings() {
 
   return (
     <RequirePermission permission="org:read">
-      <section aria-labelledby="organization-settings-title" className="flex flex-col gap-4">
-        <h1 id="organization-settings-title" className="text-xl font-semibold">
-          {t('title')}
-        </h1>
+      <SettingsPage title={t('title')} description={t('description')}>
         {currentOrg ? <OrganizationDetails orgId={currentOrg.organization.id} /> : null}
         <AuditLog />
         <DangerZone />
-      </section>
+      </SettingsPage>
     </RequirePermission>
   );
 }
