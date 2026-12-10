@@ -57,6 +57,7 @@ describe('WidgetComposer', () => {
     placeholder: 'Write your message',
     sendLabel: 'Send',
     charactersLabel: 'characters',
+    limitLabel: 'Maximum {max} characters',
   };
 
   it('RNF-07 the message box has an accessible name and takes focus', () => {
@@ -70,13 +71,41 @@ describe('WidgetComposer', () => {
     expect(box).toHaveAttribute('readonly');
   });
 
-  it('RN-26 the counter describes the message box together with the notice', () => {
+  it('RN-26 the limit is described with the notice and the counter starts hidden', () => {
     renderUi(<WidgetComposer {...labels} describedBy="notice" />);
 
     const box = screen.getByRole('textbox', { name: 'Your message' });
+    const [noticeId, limitId] = (box.getAttribute('aria-describedby') ?? '').split(' ');
 
-    expect(screen.getByText('0/1000')).toBeInTheDocument();
-    expect(box.getAttribute('aria-describedby')).toMatch(/^notice /);
+    expect(noticeId).toBe('notice');
+    expect(document.getElementById(limitId ?? '')).toHaveTextContent('Maximum 1000 characters');
+    expect(screen.queryByText('0/1000')).not.toBeInTheDocument();
+  });
+
+  it('RN-26 the counter appears at 80% of the limit inside a polite live region', async () => {
+    renderUi(<WidgetComposer {...labels} />);
+    const box = screen.getByRole('textbox');
+    const region = document.querySelector('.rb-counter');
+
+    await act(async () => {
+      fireEvent.input(box, { target: { value: 'a'.repeat(799) } });
+    });
+    expect(region).toBeEmptyDOMElement();
+
+    await act(async () => {
+      fireEvent.input(box, { target: { value: 'a'.repeat(800) } });
+    });
+
+    expect(region).toHaveAttribute('aria-live', 'polite');
+    expect(region).toHaveTextContent('800/1000 characters');
+  });
+
+  it('keeps the send button right after the message box in the same row', () => {
+    renderUi(<WidgetComposer {...labels} />);
+
+    expect(screen.getByRole('textbox').nextElementSibling).toBe(
+      screen.getByRole('button', { name: 'Send' }),
+    );
   });
 
   it('keeps the send button off while the composer is disabled', () => {

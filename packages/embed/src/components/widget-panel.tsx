@@ -23,7 +23,7 @@ export function WidgetPanel({ header, messagesLabel, footer, logRef, children }:
       >
         {children}
       </div>
-      {footer}
+      <div className="rb-footer">{footer}</div>
     </div>
   );
 }

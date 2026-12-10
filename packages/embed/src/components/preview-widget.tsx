@@ -64,6 +64,7 @@ export function PreviewWidget({
                   placeholder={dictionary.composerPlaceholder}
                   sendLabel={dictionary.sendLabel}
                   charactersLabel={dictionary.charactersLabel}
+                  limitLabel={dictionary.limitLabel}
                   describedBy={noticeId}
                   disabled
                 />
