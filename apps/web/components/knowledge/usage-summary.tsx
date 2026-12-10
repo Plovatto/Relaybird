@@ -16,37 +16,36 @@ export function UsageSummary({ orgId }: Readonly<{ orgId: string }>) {
   }
 
   return (
-    <section
-      aria-label={t('label')}
-      className="border-border bg-card grid gap-4 rounded-xl border p-4 sm:grid-cols-3"
-    >
-      <UsageMeter
-        label={t('documents')}
-        used={data.documents.used}
-        limit={data.documents.limit}
-        display={t('value', {
-          used: format.number(data.documents.used),
-          limit: format.number(data.documents.limit),
-        })}
-      />
-      <UsageMeter
-        label={t('storage')}
-        used={data.storageBytes.used}
-        limit={data.storageBytes.limit}
-        display={t('value', {
-          used: formatBytes(data.storageBytes.used),
-          limit: formatBytes(data.storageBytes.limit),
-        })}
-      />
-      <UsageMeter
-        label={t('chunks')}
-        used={data.chunks.used}
-        limit={data.chunks.limit}
-        display={t('value', {
-          used: format.number(data.chunks.used),
-          limit: format.number(data.chunks.limit),
-        })}
-      />
+    <section aria-label={t('label')} className="@container">
+      <div className="border-border bg-card grid gap-4 rounded-xl border p-4 @xl:grid-cols-3 @xl:gap-6">
+        <UsageMeter
+          label={t('documents')}
+          used={data.documents.used}
+          limit={data.documents.limit}
+          display={t('value', {
+            used: format.number(data.documents.used),
+            limit: format.number(data.documents.limit),
+          })}
+        />
+        <UsageMeter
+          label={t('storage')}
+          used={data.storageBytes.used}
+          limit={data.storageBytes.limit}
+          display={t('value', {
+            used: formatBytes(data.storageBytes.used),
+            limit: formatBytes(data.storageBytes.limit),
+          })}
+        />
+        <UsageMeter
+          label={t('chunks')}
+          used={data.chunks.used}
+          limit={data.chunks.limit}
+          display={t('value', {
+            used: format.number(data.chunks.used),
+            limit: format.number(data.chunks.limit),
+          })}
+        />
+      </div>
     </section>
   );
 }

@@ -10,7 +10,7 @@ function AskedQuestion({ text, rewritten }: AskedQuestionProps) {
   const t = useTranslations('Playground');
 
   return (
-    <div className="flex flex-col gap-1">
+    <div className="bg-muted flex flex-col gap-1 rounded-xl px-4 py-3">
       <p className="text-muted-foreground text-xs font-medium">{t('askedQuestion')}</p>
       <p className="text-sm break-words whitespace-pre-wrap">{text}</p>
       {rewritten ? (

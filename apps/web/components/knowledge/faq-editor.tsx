@@ -52,7 +52,7 @@ function FaqEntries({
           ) : (
             <div className="border-border bg-card flex flex-col gap-3 rounded-xl border p-4">
               <div>
-                <p className="text-sm font-semibold break-words whitespace-pre-wrap">
+                <p className="text-base font-semibold break-words whitespace-pre-wrap">
                   {entry.question}
                 </p>
                 <p className="text-muted-foreground mt-2 max-w-prose text-sm leading-relaxed break-words whitespace-pre-wrap">
@@ -60,13 +60,13 @@ function FaqEntries({
                 </p>
               </div>
               {canWrite ? (
-                <div className="flex flex-wrap gap-2">
+                <div className="flex gap-2">
                   <button
                     type="button"
                     id={editButtonId(entry.id)}
                     aria-label={t('editLabel', { question: entry.question })}
                     onClick={() => onEdit(entry.id)}
-                    className={secondaryButtonClassName}
+                    className={`${secondaryButtonClassName} max-sm:flex-1`}
                   >
                     {t('edit')}
                   </button>
@@ -74,7 +74,7 @@ function FaqEntries({
                     type="button"
                     aria-label={t('deleteLabel', { question: entry.question })}
                     onClick={() => onDelete(entry)}
-                    className={secondaryButtonClassName}
+                    className={`${secondaryButtonClassName} max-sm:flex-1`}
                   >
                     {t('delete')}
                   </button>
@@ -170,7 +170,7 @@ export function FaqEditor({
           type="button"
           id={ADD_BUTTON_ID}
           onClick={() => setEditor({ mode: 'create', question: '' })}
-          className={`${secondaryButtonClassName} self-start`}
+          className={`${secondaryButtonClassName} sm:self-start`}
         >
           {t('add')}
         </button>
