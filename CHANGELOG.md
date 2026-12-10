@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-10
+
 ### Added
 
 - Demo widget on the landing page: when `NEXT_PUBLIC_DEMO_PUBLIC_KEY` is set the landing loads `/widget.js` with that key through a script carrying the request nonce, and renders nothing when it is unset; the end-to-end job seeds the demo organization with a fixed public key and checks that the widget answers with sources on an empty HTML page and on the landing, with axe on the open panel in both languages and themes and a full-screen panel on mobile (#84).
@@ -87,7 +89,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The CSP sends `upgrade-insecure-requests` only for pages served over https; WebKit applied it to `http://localhost` and loaded no stylesheet (#8).
 - The mobile drawer becomes visible before focus moves into it, so the close button receives focus in real browsers (#8).
 
-[Unreleased]: https://github.com/Plovatto/Relaybird/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/Plovatto/Relaybird/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/Plovatto/Relaybird/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/Plovatto/Relaybird/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/Plovatto/Relaybird/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/Plovatto/Relaybird/compare/v0.0.0...v0.1.0

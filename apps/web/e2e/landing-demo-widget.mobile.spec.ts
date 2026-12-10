@@ -1,13 +1,13 @@
 import { expect, test } from '@playwright/test';
-import { DEMO_PUBLIC_KEY, openLoaderPanel } from './loader-support';
+import { demoPublicKey, openLoaderPanel } from './loader-support';
 import { giveVisitorOwnAddress } from './widget-support';
 
 test('RF-WID-11 the panel goes full screen on a phone', async ({ page }) => {
-  test.skip(DEMO_PUBLIC_KEY === '', 'the demo organization is not seeded');
+  const publicKey = demoPublicKey();
   await giveVisitorOwnAddress(page);
   await page.goto('/en');
 
-  const frame = await openLoaderPanel(page, DEMO_PUBLIC_KEY);
+  const frame = await openLoaderPanel(page, publicKey);
 
   const viewport = page.viewportSize();
   const element = await frame.frameElement();

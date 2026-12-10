@@ -1,11 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { CUSTOMER_ORIGIN, openSnippetPage } from './host-page';
-import {
-  DEMO_PUBLIC_KEY,
-  DEMO_QUESTION,
-  DEMO_SOURCE_TITLE,
-  openLoaderPanel,
-} from './loader-support';
+import { DEMO_QUESTION, DEMO_SOURCE_TITLE, demoPublicKey, openLoaderPanel } from './loader-support';
 import { ANSWERABLE_QUESTION, uploadShippingNote } from './playground-support';
 import { expectNoSeriousViolations, locales, themes } from './support';
 import { askInEmbed, createConfiguredWidget, giveVisitorOwnAddress } from './widget-support';
@@ -31,11 +26,11 @@ test.describe('Phase 4 the widget answers with sources', () => {
   });
 
   test('on the landing with the demo key', async ({ page }) => {
-    test.skip(DEMO_PUBLIC_KEY === '', 'the demo organization is not seeded');
+    const publicKey = demoPublicKey();
     await giveVisitorOwnAddress(page);
     await page.goto('/en');
 
-    const frame = await openLoaderPanel(page, DEMO_PUBLIC_KEY);
+    const frame = await openLoaderPanel(page, publicKey);
     await askInEmbed(frame, 'en', DEMO_QUESTION);
 
     const source = frame.getByRole('button', { name: new RegExp(DEMO_SOURCE_TITLE) });
@@ -71,12 +66,12 @@ for (const locale of locales) {
       test(`RNF-07 the open panel on the landing has no serious axe violations in ${locale} ${theme}`, async ({
         page,
       }) => {
-        test.skip(DEMO_PUBLIC_KEY === '', 'the demo organization is not seeded');
+        const publicKey = demoPublicKey();
         await page.emulateMedia({ colorScheme: theme });
         await giveVisitorOwnAddress(page);
         await page.goto(`/${locale}`);
 
-        const frame = await openLoaderPanel(page, DEMO_PUBLIC_KEY);
+        const frame = await openLoaderPanel(page, publicKey);
         await askInEmbed(frame, locale, DEMO_QUESTION);
         await expect(
           frame.getByRole('button', { name: new RegExp(DEMO_SOURCE_TITLE) }),
