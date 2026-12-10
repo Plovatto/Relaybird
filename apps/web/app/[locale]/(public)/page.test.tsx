@@ -1,39 +1,12 @@
-import { render, screen } from '@testing-library/react';
-import { createTranslator, NextIntlClientProvider } from 'next-intl';
-import en from '@/messages/en.json';
-import pt from '@/messages/pt.json';
-import HomePage from './page';
+import { redirect } from '@/i18n/navigation';
+import LocaleRootPage from './page';
 
-const messagesByLocale = { en, pt };
-const current = vi.hoisted(() => ({ locale: 'en' }));
+vi.mock('@/i18n/navigation', () => ({ redirect: vi.fn() }));
 
-vi.mock('next-intl/server', () => ({
-  setRequestLocale: vi.fn(),
-  getTranslations: vi.fn(async (namespace: string) =>
-    createTranslator({
-      locale: current.locale,
-      messages: messagesByLocale[current.locale as keyof typeof messagesByLocale],
-      namespace,
-    } as never),
-  ),
-}));
+describe('LocaleRootPage', () => {
+  it.each(['en', 'pt'])('redirects the %s root to the panel of that locale', async (locale) => {
+    await LocaleRootPage({ params: Promise.resolve({ locale }) });
 
-describe('HomePage', () => {
-  it.each([
-    ['en', en.HomePage.tagline],
-    ['pt', pt.HomePage.tagline],
-  ] as const)(
-    'renders the hero with the product name and tagline in %s',
-    async (locale, tagline) => {
-      current.locale = locale;
-      render(
-        <NextIntlClientProvider locale={locale} messages={messagesByLocale[locale]}>
-          {await HomePage({ params: Promise.resolve({ locale }) })}
-        </NextIntlClientProvider>,
-      );
-
-      expect(screen.getByRole('heading', { level: 1, name: 'Relaybird' })).toBeInTheDocument();
-      expect(screen.getByText(tagline)).toBeInTheDocument();
-    },
-  );
+    expect(redirect).toHaveBeenCalledWith({ href: '/app', locale });
+  });
 });
