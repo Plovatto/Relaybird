@@ -1,5 +1,5 @@
 import fc from 'fast-check';
-import { parseMarkdown, type InlineNode } from './parse';
+import { parseMarkdown, type InlineNode } from '../src/markdown/parse';
 
 describe('parseMarkdown', () => {
   it('SEG-06 splits paragraphs on blank lines and joins lines with breaks', () => {

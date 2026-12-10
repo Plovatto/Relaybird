@@ -12,6 +12,7 @@
     "./bootstrap": "./src/bootstrap.ts",
     "./config": "./src/config.ts",
     "./dictionary": "./src/dictionary.ts",
+    "./markdown": "./src/markdown/parse.ts",
     "./site-url": "./src/site-url.ts",
     "./test-fixtures": "./test/fixtures.ts"
   },

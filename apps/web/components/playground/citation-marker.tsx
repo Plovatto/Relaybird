@@ -1,11 +1,11 @@
 'use client';
 
+import { toSafeHref } from '@relaybird/embed/markdown';
 import { useTranslations } from 'next-intl';
 import { type KeyboardEvent, useState } from 'react';
 import { usePopupMenu } from '@/components/app-shell/use-popup-menu';
 import type { PlaygroundResult } from '@/lib/api/assistant';
 import { cn } from '@/lib/cn';
-import { toSafeHref } from '@/lib/markdown/parse';
 
 export type Citation = PlaygroundResult['citations'][number];
 
