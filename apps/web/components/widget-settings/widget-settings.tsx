@@ -7,6 +7,7 @@ import { type Membership, useCan, useCurrentOrg } from '@/components/session/ses
 import { SettingsCard } from '@/components/settings/settings-card';
 import { SettingsPage } from '@/components/settings/settings-page';
 import { ErrorState } from '@/components/states/error-state';
+import { QueryFallback } from '@/components/states/query-fallback';
 import { Skeleton } from '@/components/states/skeleton';
 import { useAssistantSettings } from '@/lib/api/assistant';
 import { useApiErrorMessage } from '@/lib/api/use-api-error-message';
@@ -95,16 +96,12 @@ function WidgetWorkspace({ organization, settings }: WorkspaceProps) {
 }
 
 function WidgetDetails({ organization }: Readonly<{ organization: Membership['organization'] }>) {
-  const getMessage = useApiErrorMessage();
   const { data, error, refetch } = useWidgetSettings(organization.id);
 
   if (data) {
     return <WidgetWorkspace key={organization.id} organization={organization} settings={data} />;
   }
-  if (error) {
-    return <ErrorState message={getMessage(error)} onRetry={() => void refetch()} />;
-  }
-  return <Skeleton />;
+  return <QueryFallback error={error} refetch={refetch} />;
 }
 
 export function WidgetSettings() {

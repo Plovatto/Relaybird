@@ -6,10 +6,8 @@ import { RequirePermission } from '@/components/session/require-permission';
 import { type Membership, useCan, useCurrentOrg } from '@/components/session/session-context';
 import { SettingsPage } from '@/components/settings/settings-page';
 import { EmptyState } from '@/components/states/empty-state';
-import { ErrorState } from '@/components/states/error-state';
-import { Skeleton } from '@/components/states/skeleton';
+import { QueryFallback } from '@/components/states/query-fallback';
 import { useMembers } from '@/lib/api/members';
-import { useApiErrorMessage } from '@/lib/api/use-api-error-message';
 import { invitableRoles } from '@/lib/members/invitable-roles';
 import { InviteDialog } from './invite-dialog';
 import { MembersTable } from './members-table';
@@ -17,7 +15,6 @@ import { PendingInvites } from './pending-invites';
 
 function TeamMembers({ membership }: Readonly<{ membership: Membership }>) {
   const t = useTranslations('Team');
-  const getMessage = useApiErrorMessage();
   const { data, error, refetch } = useMembers(membership.organization.id);
 
   if (data) {
@@ -31,10 +28,7 @@ function TeamMembers({ membership }: Readonly<{ membership: Membership }>) {
       />
     );
   }
-  if (error) {
-    return <ErrorState message={getMessage(error)} onRetry={() => void refetch()} />;
-  }
-  return <Skeleton />;
+  return <QueryFallback error={error} refetch={refetch} />;
 }
 
 function InviteMemberButton({ membership }: Readonly<{ membership: Membership }>) {

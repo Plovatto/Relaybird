@@ -49,9 +49,6 @@ export function useRevokeInvite(orgId: string) {
   });
 }
 
-export type InvitePreview = components['schemas']['InvitePreviewResponse'];
-export type AcceptedInvite = components['schemas']['AcceptInviteResponse'];
-
 export function useInvitePreview(token: string) {
   return useQuery({
     queryKey: ['invite-preview', token] as const,

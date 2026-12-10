@@ -1,6 +1,6 @@
 import { LOCAL_HOSTNAMES } from '@relaybird/loader/config';
 
-export const DOMAIN_ENTRY_PROBLEMS = [
+const DOMAIN_ENTRY_PROBLEMS = [
   'empty',
   'scheme',
   'path',

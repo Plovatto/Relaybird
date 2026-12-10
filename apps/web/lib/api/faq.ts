@@ -17,10 +17,10 @@ export type FaqEntry = components['schemas']['FaqEntry'];
 export type FaqEntryInput = components['schemas']['CreateFaqEntryBody'];
 export type FaqEntryUpdate = components['schemas']['UpdateFaqEntryBody'];
 
-export const FAQ_PAGE_SIZE = 20;
+const FAQ_PAGE_SIZE = 20;
 
-export const faqKey = (orgId: string) => [orgId, 'faq'] as const;
-export const faqListKey = (orgId: string) => [...faqKey(orgId), 'list'] as const;
+const faqKey = (orgId: string) => [orgId, 'faq'] as const;
+const faqListKey = (orgId: string) => [...faqKey(orgId), 'list'] as const;
 
 function mapItems(
   data: InfiniteData<FaqList> | undefined,

@@ -9,8 +9,8 @@ import {
 import type { ConversationStatus, SendMessageBody, VisitorMessage } from './types';
 import { VisitorError } from './visitor-error';
 
-export const VISITOR_NAMESPACE = '/visitor';
-export const SEND_TIMEOUT_MS = 15_000;
+const VISITOR_NAMESPACE = '/visitor';
+const SEND_TIMEOUT_MS = 15_000;
 
 export type VisitorSocketHandlers = Readonly<{
   onMessage: (message: VisitorMessage) => void;

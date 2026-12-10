@@ -15,8 +15,7 @@ export type AuditFilters = Readonly<{
   to?: string | undefined;
 }>;
 
-export const auditKey = (orgId: string, filters: AuditFilters) =>
-  [orgId, 'audit', filters] as const;
+const auditKey = (orgId: string, filters: AuditFilters) => [orgId, 'audit', filters] as const;
 
 export function useAuditLog(orgId: string, filters: AuditFilters) {
   return useInfiniteQuery({

@@ -21,11 +21,11 @@ import {
 } from './visitor-error';
 import type { VisitorSocket } from './visitor-socket';
 
-export const SOCKET_READY_TIMEOUT_MS = 8000;
+const SOCKET_READY_TIMEOUT_MS = 8000;
 
 export type ChatError = Readonly<{ code: string; retryAfterSeconds?: number | undefined }>;
 
-export type ChatPage = Readonly<{ origin: string; pageUrl: string }>;
+type ChatPage = Readonly<{ origin: string; pageUrl: string }>;
 
 export type UseChatDependencies = Readonly<{
   api?: VisitorApi;

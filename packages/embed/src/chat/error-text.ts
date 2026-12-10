@@ -3,7 +3,7 @@ import { RATE_LIMITED } from './visitor-error';
 
 const SECONDS_PER_MINUTE = 60;
 
-export function formatRetryTime(seconds: number): string {
+function formatRetryTime(seconds: number): string {
   return seconds < SECONDS_PER_MINUTE
     ? `${Math.max(1, Math.ceil(seconds))} s`
     : `${Math.ceil(seconds / SECONDS_PER_MINUTE)} min`;

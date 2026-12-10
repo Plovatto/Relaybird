@@ -13,7 +13,7 @@ import { apiClient } from '@/lib/api/client';
 import { unwrap } from '@/lib/api/unwrap';
 import { SIGNUP_LIMITS } from './signup-form';
 
-export const RECOVER_LIMITS = {
+const RECOVER_LIMITS = {
   email: { max: 254 },
   code: { max: 64 },
   password: SIGNUP_LIMITS.password,

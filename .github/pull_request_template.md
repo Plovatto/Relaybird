@@ -13,6 +13,7 @@ Closes #
 ## Checklist
 
 - [ ] `npm run lint` passes
+- [ ] `npm run check:dead`, `npm run check:dupes` and `npm run check:arch` pass
 - [ ] `npm run typecheck` passes
 - [ ] `npm test` passes
 - [ ] `npm run e2e` passes

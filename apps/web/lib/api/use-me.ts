@@ -6,6 +6,7 @@ import { apiClient } from './client';
 import { unwrap } from './unwrap';
 
 export type MeResponse = components['schemas']['MeResponse'];
+export type Membership = MeResponse['memberships'][number];
 
 export const ME_QUERY_KEY = ['me'] as const;
 

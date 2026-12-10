@@ -7,12 +7,10 @@ import { Pill } from '@/components/playground/pill';
 import { RequirePermission } from '@/components/session/require-permission';
 import { type Membership, useCan, useCurrentOrg } from '@/components/session/session-context';
 import { EmptyState } from '@/components/states/empty-state';
-import { ErrorState } from '@/components/states/error-state';
-import { Skeleton } from '@/components/states/skeleton';
+import { QueryFallback } from '@/components/states/query-fallback';
 import { Link, useRouter } from '@/i18n/navigation';
 import { ApiError } from '@/lib/api/api-error';
 import { type DocumentDetail, useDocument } from '@/lib/api/documents';
-import { useApiErrorMessage } from '@/lib/api/use-api-error-message';
 import { cn } from '@/lib/cn';
 import { DocumentActions } from './document-actions';
 import { DocumentActiveSwitch } from './document-active-switch';
@@ -143,7 +141,6 @@ type DocumentDetailLoaderProps = Readonly<{
 
 function DocumentDetailLoader({ organization, documentId }: DocumentDetailLoaderProps) {
   const t = useTranslations('DocumentDetail');
-  const getMessage = useApiErrorMessage();
   const { data, error, refetch } = useDocument(organization.id, documentId);
 
   if (data) {
@@ -152,10 +149,7 @@ function DocumentDetailLoader({ organization, documentId }: DocumentDetailLoader
   if (error instanceof ApiError && error.code === 'NOT_FOUND') {
     return <EmptyState title={t('notFoundTitle')} description={t('notFoundDescription')} />;
   }
-  if (error) {
-    return <ErrorState message={getMessage(error)} onRetry={() => void refetch()} />;
-  }
-  return <Skeleton />;
+  return <QueryFallback error={error} refetch={refetch} />;
 }
 
 export function DocumentDetailPage({ documentId }: Readonly<{ documentId: string }>) {

@@ -3,7 +3,7 @@
 import { useCallback, useRef, useState } from 'react';
 import { useUploadDocument } from '@/lib/api/documents';
 
-export type UploadPhase = 'waiting' | 'uploading' | 'queued' | 'failed';
+type UploadPhase = 'waiting' | 'uploading' | 'queued' | 'failed';
 
 export type UploadEntry = Readonly<{
   id: string;

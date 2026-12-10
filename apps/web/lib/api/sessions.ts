@@ -7,7 +7,7 @@ import { unwrap, unwrapEmpty } from './unwrap';
 
 export type SessionItem = components['schemas']['SessionListResponse']['items'][number];
 
-export const SESSIONS_QUERY_KEY = ['sessions'] as const;
+const SESSIONS_QUERY_KEY = ['sessions'] as const;
 
 export function useSessions() {
   return useQuery({

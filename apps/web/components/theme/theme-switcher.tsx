@@ -7,7 +7,7 @@ import { cn } from '@/lib/cn';
 
 const options = ['light', 'dark', 'system'] as const;
 
-export type ThemeOption = (typeof options)[number];
+type ThemeOption = (typeof options)[number];
 
 const subscribe = () => () => {};
 
