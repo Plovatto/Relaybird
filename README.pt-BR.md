@@ -20,7 +20,7 @@ O app web é publicado na Vercel (plano Hobby) a partir da `main`. O repositóri
 | Framework Preset | Next.js |
 | Versão do Node.js | Vem de `engines.node` em `apps/web/package.json` (`^22.22.2 \|\| ^24.15.0`, o mesmo intervalo do `package.json` da raiz; o `.nvmrc` fixa 22.22.2 no desenvolvimento local) |
 | Install Command | Padrão (`npm install`, executado a partir da raiz do monorepo porque o lockfile do workspace fica lá) |
-| Build Command | `npm run build` (o passo `prebuild` gera o `public/widget.js`, então defina explicitamente) |
+| Build Command | `npm run build` (o passo `prebuild` gera o `public/widget.js`, o `public/embed.js` e o `public/embed.css`, então defina explicitamente) |
 | Output Directory | Padrão |
 
 Variáveis de ambiente (Production e Preview):
@@ -40,6 +40,8 @@ Os cabeçalhos de segurança são definidos no próprio app (`next.config.ts` e 
 
 O `packages/loader` compila o widget de chat em um único script minificado, de no máximo 5 KB com gzip, que o app web serve como `/widget.js`. Os passos `prebuild` e `predev` do `apps/web` geram o `apps/web/public/widget.js` (ignorado pelo git) e gravam nele a origem da API vinda de `NEXT_PUBLIC_API_URL` (padrão `http://localhost:3001`).
 
+O `packages/embed` contém o painel de chat que roda dentro do iframe, escrito com [Preact](https://preactjs.com) para que o primeiro carregamento de `/embed/<chave>` fique abaixo de 100 KB de JavaScript com gzip. Os mesmos passos o compilam em `apps/web/public/embed.js` e `apps/web/public/embed.css` (ignorados pelo git), e o route handler de `/embed/<chave>` responde um documento HTML pequeno que os carrega.
+
 Para instalar o widget, cole este trecho antes do `</body>` do site:
 
 ```html
@@ -58,6 +60,8 @@ O `npm run e2e` compila o app web e o serve em `http://localhost:3100`. Para rod
 ```sh
 NEXT_PUBLIC_API_URL=http://localhost:3001 API_INTERNAL_URL=http://localhost:3001 npm run e2e
 ```
+
+Os testes do widget abrem uma página falsa de cliente em `http://customer.example`. O Chromium bloqueia que uma página pública incorpore um endereço local, então no projeto Chromium o setup serve essa página em `127.0.0.1:3200` e aponta o host para lá com `--host-resolver-rules`; Firefox e WebKit recebem a mesma página por interceptação de requisição.
 
 No CI, o `e2e.yml` baixa a API, sobe com um serviço Postgres pgvector e chaves descartáveis e roda o mesmo comando.
 
