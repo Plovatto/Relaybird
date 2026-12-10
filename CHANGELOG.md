@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Knowledge base and playground screens refined: the document list turns into cards on narrow containers instead of stretching the page sideways, usage meters no longer overlap at tablet widths, the document detail keeps its actions beside the title on phones, FAQ entries and the playground composer stack with the primary action first, and status badges share one pill component (#100).
+
 ### Fixed
 
 - Panel polish: the navigation no longer links to the Inbox and Dashboard pages that do not exist yet, unknown paths under a locale render a translated not-found page inside the app layout, and signing in, signing up or recovering access keeps the language of the page where it started and saves it as the profile language (#96).
