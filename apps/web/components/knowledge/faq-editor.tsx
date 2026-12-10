@@ -7,10 +7,8 @@ import { ConfirmDialog } from '@/components/dialog/confirm-dialog';
 import { secondaryButtonClassName } from '@/components/forms/button-styles';
 import { type Membership, useCan } from '@/components/session/session-context';
 import { EmptyState } from '@/components/states/empty-state';
-import { ErrorState } from '@/components/states/error-state';
-import { Skeleton } from '@/components/states/skeleton';
+import { QueryFallback } from '@/components/states/query-fallback';
 import { type FaqEntry, useDeleteFaqEntry, useFaqEntries } from '@/lib/api/faq';
-import { useApiErrorMessage } from '@/lib/api/use-api-error-message';
 import { FaqCreateForm, FaqEditForm } from './faq-entry-form';
 import { LoadMoreButton } from './load-more-button';
 
@@ -99,10 +97,8 @@ type FaqResultsProps = Readonly<{
 
 function FaqResults({ organization, canWrite, ...editing }: FaqResultsProps) {
   const t = useTranslations('Knowledge.faq');
-  const getMessage = useApiErrorMessage();
-  const { data, error, refetch, hasNextPage, isFetchingNextPage, fetchNextPage } = useFaqEntries(
-    organization.id,
-  );
+  const query = useFaqEntries(organization.id);
+  const { data, error, refetch } = query;
 
   if (data) {
     const entries = data.pages.flatMap((page) => page.items);
@@ -119,18 +115,11 @@ function FaqResults({ organization, canWrite, ...editing }: FaqResultsProps) {
     return (
       <>
         <FaqEntries orgId={organization.id} entries={entries} canWrite={canWrite} {...editing} />
-        <LoadMoreButton
-          hasNextPage={hasNextPage}
-          loading={isFetchingNextPage}
-          onClick={() => void fetchNextPage()}
-        />
+        <LoadMoreButton pagination={query} />
       </>
     );
   }
-  if (error) {
-    return <ErrorState message={getMessage(error)} onRetry={() => void refetch()} />;
-  }
-  return <Skeleton />;
+  return <QueryFallback error={error} refetch={refetch} />;
 }
 
 export function FaqEditor({

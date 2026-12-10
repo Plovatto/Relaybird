@@ -4,26 +4,28 @@ import { useTranslations } from 'next-intl';
 import { controlClassName } from '@/components/team/control-class-name';
 
 type LoadMoreButtonProps = Readonly<{
-  hasNextPage: boolean;
-  loading: boolean;
-  onClick: () => void;
+  pagination: Readonly<{
+    hasNextPage: boolean;
+    isFetchingNextPage: boolean;
+    fetchNextPage: () => Promise<unknown>;
+  }>;
 }>;
 
-export function LoadMoreButton({ hasNextPage, loading, onClick }: LoadMoreButtonProps) {
+export function LoadMoreButton({ pagination }: LoadMoreButtonProps) {
   const t = useTranslations('Knowledge');
 
-  if (!hasNextPage) {
+  if (!pagination.hasNextPage) {
     return null;
   }
 
   return (
     <button
       type="button"
-      onClick={onClick}
-      disabled={loading}
+      onClick={() => void pagination.fetchNextPage()}
+      disabled={pagination.isFetchingNextPage}
       className={`${controlClassName} self-center px-4 font-medium`}
     >
-      {loading ? t('loadingMore') : t('loadMore')}
+      {pagination.isFetchingNextPage ? t('loadingMore') : t('loadMore')}
     </button>
   );
 }

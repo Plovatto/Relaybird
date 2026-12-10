@@ -2,10 +2,8 @@
 
 import { useFormatter, useTranslations } from 'next-intl';
 import { EmptyState } from '@/components/states/empty-state';
-import { ErrorState } from '@/components/states/error-state';
-import { Skeleton } from '@/components/states/skeleton';
+import { QueryFallback } from '@/components/states/query-fallback';
 import { useDocumentChunks } from '@/lib/api/documents';
-import { useApiErrorMessage } from '@/lib/api/use-api-error-message';
 import { LoadMoreButton } from './load-more-button';
 
 type DocumentChunksProps = Readonly<{
@@ -16,9 +14,8 @@ type DocumentChunksProps = Readonly<{
 function ChunkList({ orgId, documentId }: DocumentChunksProps) {
   const t = useTranslations('DocumentDetail');
   const format = useFormatter();
-  const getMessage = useApiErrorMessage();
-  const { data, error, refetch, hasNextPage, isFetchingNextPage, fetchNextPage } =
-    useDocumentChunks(orgId, documentId);
+  const query = useDocumentChunks(orgId, documentId);
+  const { data, error, refetch } = query;
 
   if (data) {
     const chunks = data.pages.flatMap((page) => page.items);
@@ -42,18 +39,11 @@ function ChunkList({ orgId, documentId }: DocumentChunksProps) {
             </li>
           ))}
         </ol>
-        <LoadMoreButton
-          hasNextPage={hasNextPage}
-          loading={isFetchingNextPage}
-          onClick={() => void fetchNextPage()}
-        />
+        <LoadMoreButton pagination={query} />
       </>
     );
   }
-  if (error) {
-    return <ErrorState message={getMessage(error)} onRetry={() => void refetch()} />;
-  }
-  return <Skeleton />;
+  return <QueryFallback error={error} refetch={refetch} />;
 }
 
 export function DocumentChunks(props: DocumentChunksProps) {

@@ -6,12 +6,10 @@ import { LuSearch } from 'react-icons/lu';
 import { Pill } from '@/components/playground/pill';
 import { type Membership, useCan } from '@/components/session/session-context';
 import { EmptyState } from '@/components/states/empty-state';
-import { ErrorState } from '@/components/states/error-state';
-import { Skeleton } from '@/components/states/skeleton';
+import { QueryFallback } from '@/components/states/query-fallback';
 import { controlClassName } from '@/components/team/control-class-name';
 import { Link } from '@/i18n/navigation';
 import { type DocumentSummary, useDocuments } from '@/lib/api/documents';
-import { useApiErrorMessage } from '@/lib/api/use-api-error-message';
 import { cn } from '@/lib/cn';
 import { useDebouncedValue } from '@/lib/use-debounced-value';
 import { DocumentActions } from './document-actions';
@@ -188,12 +186,9 @@ type DocumentResultsProps = Readonly<{
 
 function DocumentResults({ organization, search }: DocumentResultsProps) {
   const t = useTranslations('Knowledge');
-  const getMessage = useApiErrorMessage();
   const canWrite = useCan('documents:write');
-  const { data, error, refetch, hasNextPage, isFetchingNextPage, fetchNextPage } = useDocuments(
-    organization.id,
-    search,
-  );
+  const query = useDocuments(organization.id, search);
+  const { data, error, refetch } = query;
 
   if (data) {
     const documents = data.pages.flatMap((page) => page.items);
@@ -213,18 +208,11 @@ function DocumentResults({ organization, search }: DocumentResultsProps) {
     return (
       <>
         <DocumentsTable organization={organization} documents={documents} />
-        <LoadMoreButton
-          hasNextPage={hasNextPage}
-          loading={isFetchingNextPage}
-          onClick={() => void fetchNextPage()}
-        />
+        <LoadMoreButton pagination={query} />
       </>
     );
   }
-  if (error) {
-    return <ErrorState message={getMessage(error)} onRetry={() => void refetch()} />;
-  }
-  return <Skeleton />;
+  return <QueryFallback error={error} refetch={refetch} />;
 }
 
 export function DocumentList({
