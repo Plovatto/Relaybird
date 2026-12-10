@@ -16,6 +16,7 @@ env:
   NEXT_TELEMETRY_DISABLED: 1
   WEB_ORIGIN: http://localhost:3100
   API_ORIGIN: http://localhost:3001
+  DEMO_PUBLIC_KEY: pk_live_e2edemowidgetkey00000000
 
 jobs:
   e2e:
@@ -82,10 +83,12 @@ jobs:
           STRIPE_SECRET_KEY: sk_test_e2e
           STRIPE_WEBHOOK_SECRET: e2e
           STRIPE_PRICE_PRO: e2e
+          DEMO_WIDGET_PUBLIC_KEY: ${{ env.DEMO_PUBLIC_KEY }}
         run: |
           ENCRYPTION_KEY="$(openssl rand -base64 32)"
           METRICS_TOKEN="$(openssl rand -hex 32)"
           export ENCRYPTION_KEY METRICS_TOKEN WEB_ORIGIN
+          npm run db:seed
           nohup node dist/server.js > "$RUNNER_TEMP/api.log" 2>&1 &
           for attempt in $(seq 1 30); do
             if curl --silent --fail "$API_ORIGIN/health" > /dev/null; then exit 0; fi
@@ -101,6 +104,7 @@ jobs:
         env:
           NEXT_PUBLIC_API_URL: ${{ env.API_ORIGIN }}
           API_INTERNAL_URL: ${{ env.API_ORIGIN }}
+          NEXT_PUBLIC_DEMO_PUBLIC_KEY: ${{ env.DEMO_PUBLIC_KEY }}
       - name: Upload Playwright report
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

@@ -1,5 +1,11 @@
 import { randomInt } from 'node:crypto';
-import { type APIRequestContext, expect, type FrameLocator, type Page } from '@playwright/test';
+import {
+  type APIRequestContext,
+  expect,
+  type Frame,
+  type FrameLocator,
+  type Page,
+} from '@playwright/test';
 import { API_URL, createAccount, currentOrganizationId, type locales, WEB_ORIGIN } from './support';
 
 export const UNKNOWN_PUBLIC_KEY = 'pk_live_unknownkey0000000000000';
@@ -81,7 +87,7 @@ export function isCloseMessage(message: unknown): boolean {
 export const EMBED_COMPOSER_LABELS = { en: 'Your message', pt: 'Sua mensagem' } as const;
 
 export async function askInEmbed(
-  scope: Page | FrameLocator,
+  scope: Page | FrameLocator | Frame,
   locale: (typeof locales)[number],
   question: string,
 ) {
