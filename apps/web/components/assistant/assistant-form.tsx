@@ -17,7 +17,7 @@ import { type AssistantSettings, useUpdateAssistantSettings } from '@/lib/api/as
 const LOCALES = ['pt', 'en'] as const;
 const TONES = ['friendly', 'neutral', 'formal'] as const;
 const NAME_MAX_LENGTH = 40;
-const MESSAGE_MAX_LENGTH = 300;
+export const MESSAGE_MAX_LENGTH = 300;
 const INSTRUCTIONS_MAX_LENGTH = 500;
 const MESSAGE_ROWS = 3;
 const INSTRUCTIONS_ROWS = 5;

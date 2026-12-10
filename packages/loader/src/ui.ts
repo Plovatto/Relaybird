@@ -4,7 +4,9 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
 const MAX_BADGE_COUNT = 99;
 const LUMINANCE_CROSSOVER = 0.179;
 
-const STYLES = `
+export const LAUNCHER_ICON_PATH = 'M4 4h16v12H8l-4 4z';
+
+export const WIDGET_STYLES = `
 :host{all:initial}
 [hidden]{display:none!important}
 .r{position:fixed;right:20px;bottom:20px;z-index:2147483000;display:flex;flex-direction:column-reverse;align-items:flex-end;gap:12px;font:600 15px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -42,7 +44,7 @@ function icon(): SVGElement {
   svg.setAttribute('viewBox', '0 0 24 24');
   svg.setAttribute('aria-hidden', 'true');
   const path = document.createElementNS(SVG_NS, 'path');
-  path.setAttribute('d', 'M4 4h16v12H8l-4 4z');
+  path.setAttribute('d', LAUNCHER_ICON_PATH);
   svg.append(path);
   return svg;
 }
@@ -57,18 +59,20 @@ export function readableOn(hex: string): string {
   return luminance > LUMINANCE_CROSSOVER ? '#000000' : '#ffffff';
 }
 
-function applyStyles(root: ShadowRoot): void {
+export function applyStyles(root: ShadowRoot, ...styles: string[]): void {
   if (
     'adoptedStyleSheets' in root &&
     typeof CSSStyleSheet !== 'undefined' &&
     'replaceSync' in CSSStyleSheet.prototype
   ) {
-    const sheet = new CSSStyleSheet();
-    sheet.replaceSync(STYLES);
-    root.adoptedStyleSheets = [sheet];
+    root.adoptedStyleSheets = styles.map((css) => {
+      const sheet = new CSSStyleSheet();
+      sheet.replaceSync(css);
+      return sheet;
+    });
     return;
   }
-  root.append(el('style', {}, STYLES));
+  root.append(...styles.map((css) => el('style', {}, css)));
 }
 
 export interface WidgetUi {
@@ -89,7 +93,7 @@ export interface UiText {
 export function buildUi(config: LoaderConfig, { label, panelTitle, unread }: UiText): WidgetUi {
   const host = document.createElement('relaybird-widget');
   const root = host.attachShadow({ mode: 'closed' });
-  applyStyles(root);
+  applyStyles(root, WIDGET_STYLES);
 
   const badge = el('span', { class: 'b', hidden: '', 'aria-hidden': 'true' });
   const launcher = el(
