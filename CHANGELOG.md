@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Knowledge base pages show how often each document was cited by the assistant: a right-aligned citations column in the document list and a citations entry in the document detail, with plural-aware pt-BR and English labels and "Not cited yet" for zero (#83).
 
+### Fixed
+
+- Buttons and badges no longer crash the page when the browser translates it: the submit button, the document status badge, the session label and the copy buttons of recovery codes and invite links keep their text in its own element, so the spinner or icon that appears next to it can be inserted after a page translator replaced the text (#87).
+
 ## [0.3.0] - 2026-12-09
 
 ### Added
