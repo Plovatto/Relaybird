@@ -70,4 +70,34 @@ describe('proxy', () => {
     expect(response.headers.get('location')).toBeTruthy();
     expect(response.headers.get('content-security-policy')).toContain("frame-ancestors 'none'");
   });
+
+  describe('embed routes', () => {
+    beforeEach(() => {
+      vi.stubGlobal('fetch', vi.fn<typeof fetch>().mockRejectedValue(new TypeError('down')));
+    });
+
+    afterEach(() => {
+      vi.unstubAllGlobals();
+    });
+
+    it('PRIV-03 /embed skips locale routing, so it never redirects or sets a locale cookie', async () => {
+      const response = await proxy(
+        new NextRequest('http://localhost:3000/embed/pk_live_abc', {
+          headers: { 'accept-language': 'pt-BR' },
+        }),
+      );
+
+      expect(response.headers.get('location')).toBeNull();
+      expect(response.headers.get('set-cookie')).toBeNull();
+      expect(response.status).toBe(200);
+    });
+
+    it('SEG-07 only the embed routes leave the none frame-ancestors of the dashboard', async () => {
+      const embed = await proxy(pathRequest('/embed/pk_live_abc'));
+      const dashboard = await proxy(pathRequest('/pt'));
+
+      expect(embed.headers.get('content-security-policy')).toContain('frame-ancestors *');
+      expect(dashboard.headers.get('content-security-policy')).toContain("frame-ancestors 'none'");
+    });
+  });
 });

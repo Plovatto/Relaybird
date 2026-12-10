@@ -1,13 +1,13 @@
-import { apiWidgetConfig, PUBLIC_KEY, type PublicWidgetConfig } from '@/test-utils/widget-fixture';
-import { parseEmbedConfig } from './config';
+import {
+  apiWidgetConfig,
+  embedConfig,
+  PUBLIC_KEY,
+  type PublicWidgetConfig,
+} from '@/test-utils/widget-fixture';
 import { decodeForwardedConfig, encodeForwardedConfig } from './forwarded-config';
 
 function forwarded(overrides: Partial<PublicWidgetConfig> = {}) {
-  const config = parseEmbedConfig(apiWidgetConfig(overrides));
-  if (!config) {
-    throw new Error('fixture config is invalid');
-  }
-  return { publicKey: PUBLIC_KEY, config };
+  return { publicKey: PUBLIC_KEY, config: embedConfig(overrides) };
 }
 
 function encodeRaw(value: unknown) {

@@ -1,4 +1,5 @@
 import type { components } from '@relaybird/api-types';
+import { type EmbedConfig, parseEmbedConfig } from '@/lib/widget/config';
 
 export type PublicWidgetConfig = components['schemas']['PublicWidgetConfig'];
 
@@ -19,4 +20,12 @@ export function apiWidgetConfig(overrides: Partial<PublicWidgetConfig> = {}): Pu
     handoffEnabled: true,
     ...overrides,
   };
+}
+
+export function embedConfig(overrides: Partial<PublicWidgetConfig> = {}): EmbedConfig {
+  const config = parseEmbedConfig(apiWidgetConfig(overrides));
+  if (!config) {
+    throw new Error('the widget config fixture is invalid');
+  }
+  return config;
 }
