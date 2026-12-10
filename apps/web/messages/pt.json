@@ -61,6 +61,7 @@
     "back": "Voltar ao painel"
   },
   "AppHome": {
+    "title": "Painel",
     "emptyTitle": "Nada por aqui ainda",
     "emptyDescription": "Seu espaço de trabalho está pronto. As seções aparecerão aqui conforme ficarem disponíveis."
   },

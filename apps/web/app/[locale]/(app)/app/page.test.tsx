@@ -11,13 +11,14 @@ vi.mock('next-intl/server', () => ({
 }));
 
 describe('AppHomePage', () => {
-  it('RF-UI-03 renders a translated empty state', async () => {
+  it('RF-UI-03 renders a page heading and a translated empty state', async () => {
     render(
       <NextIntlClientProvider locale="en" messages={en}>
         {await AppHomePage({ params: Promise.resolve({ locale: 'en' }) })}
       </NextIntlClientProvider>,
     );
 
+    expect(screen.getByRole('heading', { level: 1, name: en.AppHome.title })).toBeInTheDocument();
     expect(screen.getByText(en.AppHome.emptyTitle)).toBeInTheDocument();
     expect(screen.getByText(en.AppHome.emptyDescription)).toBeInTheDocument();
   });

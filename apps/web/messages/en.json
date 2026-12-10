@@ -61,6 +61,7 @@
     "back": "Back to the panel"
   },
   "AppHome": {
+    "title": "Panel",
     "emptyTitle": "Nothing here yet",
     "emptyDescription": "Your workspace is ready. Sections will appear here as they become available."
   },
