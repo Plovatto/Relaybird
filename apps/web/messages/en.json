@@ -440,6 +440,7 @@
   },
   "Knowledge": {
     "title": "Knowledge base",
+    "description": "Upload documents and write FAQ answers that the assistant uses to reply.",
     "tabs": "Knowledge base sections",
     "tabDocuments": "Documents",
     "tabFaq": "FAQ",

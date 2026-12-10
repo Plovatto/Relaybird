@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { LuLoaderCircle } from 'react-icons/lu';
+import { PageHeader } from '@/components/layout/page-header';
 import { RequirePermission } from '@/components/session/require-permission';
 import { useCurrentOrg } from '@/components/session/session-context';
 import { usePlaygroundAsk } from '@/lib/api/assistant';
@@ -67,10 +68,7 @@ export function PlaygroundPage() {
   return (
     <RequirePermission permission="assistant:test">
       <section aria-labelledby="playground-title" className="flex max-w-6xl flex-col gap-4">
-        <h1 id="playground-title" className="text-xl font-semibold">
-          {t('title')}
-        </h1>
-        <p className="text-muted-foreground max-w-3xl text-sm">{t('description')}</p>
+        <PageHeader titleId="playground-title" title={t('title')} description={t('description')} />
         {currentOrg ? (
           <PlaygroundSession key={currentOrg.organization.id} orgId={currentOrg.organization.id} />
         ) : null}

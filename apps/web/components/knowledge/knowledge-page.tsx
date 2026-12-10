@@ -3,6 +3,7 @@
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import type { KeyboardEvent } from 'react';
+import { PageHeader } from '@/components/layout/page-header';
 import { RequirePermission } from '@/components/session/require-permission';
 import { useCurrentOrg } from '@/components/session/session-context';
 import { usePathname, useRouter } from '@/i18n/navigation';
@@ -49,9 +50,7 @@ export function KnowledgePage() {
   return (
     <RequirePermission permission="documents:read">
       <section aria-labelledby="knowledge-title" className="flex flex-col gap-4">
-        <h1 id="knowledge-title" className="text-xl font-semibold">
-          {t('title')}
-        </h1>
+        <PageHeader titleId="knowledge-title" title={t('title')} description={t('description')} />
         {currentOrg ? <UsageSummary orgId={currentOrg.organization.id} /> : null}
         <div role="tablist" aria-label={t('tabs')} className="border-border flex gap-1 border-b">
           {TABS.map((tab) => {
