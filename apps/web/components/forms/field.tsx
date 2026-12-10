@@ -1,8 +1,9 @@
 import { type ReactNode, useId } from 'react';
+import { LuCircleAlert } from 'react-icons/lu';
 import { cn } from '@/lib/cn';
 
 export const inputClassName =
-  'border-border bg-background text-foreground placeholder:text-muted-foreground focus-visible:ring-ring aria-invalid:border-red-600 dark:aria-invalid:border-red-400 block min-h-11 w-full rounded-md border px-3 text-base focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:opacity-60';
+  'border-border bg-background text-foreground placeholder:text-muted-foreground focus-visible:ring-ring aria-invalid:border-red-600 aria-invalid:focus-visible:ring-red-600 dark:aria-invalid:border-red-400 dark:aria-invalid:focus-visible:ring-red-400 block min-h-11 w-full min-w-0 rounded-md border px-3 text-base shadow-xs transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60';
 
 export type FieldControlProps = Readonly<{
   id: string;
@@ -43,7 +44,8 @@ export function Field({ label, error, hint, className, children }: FieldFramePro
         </p>
       ) : null}
       {error ? (
-        <p id={errorId} className="text-sm text-red-700 dark:text-red-300">
+        <p id={errorId} className="flex items-start gap-1.5 text-sm text-red-700 dark:text-red-300">
+          <LuCircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
           {error}
         </p>
       ) : null}

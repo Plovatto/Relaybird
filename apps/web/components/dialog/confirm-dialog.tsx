@@ -2,7 +2,10 @@
 
 import { useTranslations } from 'next-intl';
 import { type ReactNode, useState } from 'react';
-import { secondaryButtonClassName } from '@/components/forms/button-styles';
+import {
+  destructiveButtonClassName,
+  secondaryButtonClassName,
+} from '@/components/forms/button-styles';
 import { FormError } from '@/components/forms/form-error';
 import { SubmitButton } from '@/components/forms/submit-button';
 import { cn } from '@/lib/cn';
@@ -57,7 +60,7 @@ export function ConfirmDialog({
             data-autofocus
             disabled={pending}
             onClick={onClose}
-            className={cn(secondaryButtonClassName, 'disabled:opacity-60')}
+            className={secondaryButtonClassName}
           >
             {t('cancel')}
           </button>
@@ -65,10 +68,7 @@ export function ConfirmDialog({
             pending={pending}
             disabled={confirmDisabled}
             onClick={() => void confirm()}
-            className={cn(
-              'sm:w-auto',
-              destructive && 'bg-red-700 text-white hover:bg-red-800 dark:bg-red-600',
-            )}
+            className={cn('sm:w-auto', destructive && destructiveButtonClassName)}
           >
             {confirmLabel}
           </SubmitButton>

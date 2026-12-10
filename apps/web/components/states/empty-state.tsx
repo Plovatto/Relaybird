@@ -13,16 +13,18 @@ export function EmptyState({ title, description, action, className }: EmptyState
   return (
     <div
       className={cn(
-        'border-border bg-card flex flex-col items-center gap-3 rounded-xl border border-dashed p-8 text-center',
+        'border-border bg-card flex flex-col items-center gap-2 rounded-xl border border-dashed px-6 py-10 text-center',
         className,
       )}
     >
-      <LuInbox aria-hidden="true" className="text-muted-foreground size-8" />
-      <p className="text-foreground text-base font-semibold">{title}</p>
+      <span className="bg-muted text-muted-foreground mb-1 flex size-12 items-center justify-center rounded-full">
+        <LuInbox aria-hidden="true" className="size-6" />
+      </span>
+      <p className="text-foreground text-base font-semibold text-balance">{title}</p>
       {description ? (
-        <p className="text-muted-foreground max-w-prose text-sm">{description}</p>
+        <p className="text-muted-foreground max-w-prose text-sm text-pretty">{description}</p>
       ) : undefined}
-      {action ? <div className="mt-2">{action}</div> : undefined}
+      {action ? <div className="mt-3">{action}</div> : undefined}
     </div>
   );
 }

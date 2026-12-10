@@ -5,7 +5,7 @@ import { useApiErrorMessage } from '@/lib/api/use-api-error-message';
 import { cn } from '@/lib/cn';
 
 export const formErrorClassName =
-  'border-border bg-muted flex items-start gap-2 rounded-md border p-3 text-sm text-red-700 dark:text-red-300';
+  'flex items-start gap-2 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-800 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-200';
 
 type FormErrorProps = Readonly<{
   error: unknown;

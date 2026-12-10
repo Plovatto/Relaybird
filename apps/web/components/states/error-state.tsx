@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { LuCircleAlert, LuRefreshCw } from 'react-icons/lu';
+import { primaryButtonClassName } from '@/components/forms/button-styles';
 import { cn } from '@/lib/cn';
 
 type ErrorStateProps = Readonly<{
@@ -17,17 +18,17 @@ export function ErrorState({ message, onRetry, className }: ErrorStateProps) {
     <div
       role="alert"
       className={cn(
-        'border-border bg-card flex flex-col items-center gap-3 rounded-xl border p-8 text-center',
+        'border-border bg-card flex flex-col items-center gap-3 rounded-xl border px-6 py-10 text-center',
         className,
       )}
     >
-      <LuCircleAlert aria-hidden="true" className="text-muted-foreground size-8" />
-      <p className="text-foreground text-sm font-medium">{message ?? t('errorMessage')}</p>
-      <button
-        type="button"
-        onClick={onRetry}
-        className="bg-primary text-primary-foreground focus-visible:ring-ring mt-2 inline-flex min-h-11 items-center gap-2 rounded-md px-4 text-sm font-medium focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
-      >
+      <span className="flex size-12 items-center justify-center rounded-full bg-red-50 text-red-700 dark:bg-red-950/50 dark:text-red-300">
+        <LuCircleAlert aria-hidden="true" className="size-6" />
+      </span>
+      <p className="text-foreground max-w-prose text-sm font-medium text-pretty">
+        {message ?? t('errorMessage')}
+      </p>
+      <button type="button" onClick={onRetry} className={cn(primaryButtonClassName, 'mt-1')}>
         <LuRefreshCw aria-hidden="true" className="size-4" />
         {t('retry')}
       </button>
