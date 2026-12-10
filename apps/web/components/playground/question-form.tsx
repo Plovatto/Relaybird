@@ -94,7 +94,7 @@ export function QuestionForm({ onSubmit, onClear, canClear }: QuestionFormProps)
             </option>
           ))}
         </SelectField>
-        <div className="flex flex-col gap-2 sm:flex-row">
+        <div className="flex flex-col-reverse gap-2 sm:flex-row">
           {canClear ? (
             <button type="button" onClick={clear} className={secondaryButtonClassName}>
               {t('clear')}
