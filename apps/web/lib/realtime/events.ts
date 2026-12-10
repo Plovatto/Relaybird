@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import '@/lib/zod/jitless';
 
 export const STAFF_NAMESPACE = '/staff';
 
