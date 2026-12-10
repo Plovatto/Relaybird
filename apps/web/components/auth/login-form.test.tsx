@@ -12,9 +12,10 @@ vi.mock('@/i18n/navigation', async () => {
   return { ...navigationMock, useRouter: () => ({ push }) };
 });
 
-vi.mock('@/lib/api/client', () => ({ apiClient: { POST: vi.fn() } }));
+vi.mock('@/lib/api/client', () => ({ apiClient: { POST: vi.fn(), PATCH: vi.fn() } }));
 
 const post = vi.mocked(apiClient.POST) as unknown as ReturnType<typeof vi.fn>;
+const patch = vi.mocked(apiClient.PATCH) as unknown as ReturnType<typeof vi.fn>;
 
 function loginResponse(locale: 'en' | 'pt' = 'en') {
   return {
@@ -45,6 +46,8 @@ describe('LoginForm', () => {
   beforeEach(() => {
     post.mockReset();
     push.mockReset();
+    patch.mockReset();
+    patch.mockResolvedValue({ data: {}, response: new Response(null, { status: 200 }) });
   });
 
   it('requires both fields', async () => {
@@ -56,13 +59,14 @@ describe('LoginForm', () => {
     expect(post).not.toHaveBeenCalled();
   });
 
-  it('RF-AUTH-03 posts trimmed credentials and goes to the app in the profile locale', async () => {
-    post.mockResolvedValue(loginResponse('pt'));
+  it('RF-AUTH-03 posts trimmed credentials and goes to the app in the page locale', async () => {
+    post.mockResolvedValue(loginResponse('en'));
     renderForm();
 
     fillAndSubmit(' ana@example.com ');
 
-    await waitFor(() => expect(push).toHaveBeenCalledWith('/app', { locale: 'pt' }));
+    await waitFor(() => expect(push).toHaveBeenCalledWith('/app'));
+    expect(patch).not.toHaveBeenCalled();
     expect(post).toHaveBeenCalledWith('/api/auth/login', {
       body: { email: 'ana@example.com', password: 'whatever-password' },
     });
@@ -74,7 +78,30 @@ describe('LoginForm', () => {
 
     fillAndSubmit();
 
-    await waitFor(() => expect(push).toHaveBeenCalledWith('/invite/abc', { locale: 'en' }));
+    await waitFor(() => expect(push).toHaveBeenCalledWith('/invite/abc'));
+  });
+
+  it('RF-AUTH-03 keeps the sign-in page locale and saves it as the profile locale (#96)', async () => {
+    post.mockResolvedValue(loginResponse('en'));
+    renderForm(undefined, 'pt');
+
+    fireEvent.change(screen.getByLabelText('E-mail'), { target: { value: 'ana@example.com' } });
+    fireEvent.change(screen.getByLabelText('Senha'), { target: { value: 'whatever-password' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Entrar' }));
+
+    await waitFor(() => expect(push).toHaveBeenCalledWith('/app'));
+    expect(patch).toHaveBeenCalledWith('/api/me', { body: { locale: 'pt' } });
+  });
+
+  it('RF-AUTH-03 still signs in when saving the profile locale fails (#96)', async () => {
+    post.mockResolvedValue(loginResponse('pt'));
+    patch.mockRejectedValue(new Error('network'));
+    renderForm();
+
+    fillAndSubmit();
+
+    await waitFor(() => expect(push).toHaveBeenCalledWith('/app'));
+    expect(patch).toHaveBeenCalledWith('/api/me', { body: { locale: 'en' } });
   });
 
   it('RF-AUTH-03 shows the same generic message for INVALID_CREDENTIALS', async () => {

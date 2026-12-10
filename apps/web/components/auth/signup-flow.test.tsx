@@ -13,9 +13,10 @@ vi.mock('@/i18n/navigation', async () => {
   return { ...navigationMock, useRouter: () => ({ push }) };
 });
 
-vi.mock('@/lib/api/client', () => ({ apiClient: { POST: vi.fn() } }));
+vi.mock('@/lib/api/client', () => ({ apiClient: { POST: vi.fn(), PATCH: vi.fn() } }));
 
 const post = vi.mocked(apiClient.POST) as unknown as ReturnType<typeof vi.fn>;
+const patch = vi.mocked(apiClient.PATCH) as unknown as ReturnType<typeof vi.fn>;
 
 const codes = [
   'ABCDE-23456',
@@ -67,6 +68,8 @@ describe('SignupFlow', () => {
   beforeEach(() => {
     post.mockReset();
     push.mockReset();
+    patch.mockReset();
+    patch.mockResolvedValue({ data: {}, response: new Response(null, { status: 200 }) });
   });
 
   it('validates lengths before submitting', async () => {
@@ -148,7 +151,8 @@ describe('SignupFlow', () => {
 
     expect(next).toBeEnabled();
     fireEvent.click(next);
-    expect(push).toHaveBeenCalledWith('/app');
+    await waitFor(() => expect(push).toHaveBeenCalledWith('/app'));
+    expect(patch).toHaveBeenCalledWith('/api/me', { body: { locale: 'en' } });
   });
 
   it('hides the organization field and continues to the invite when next is an invite', async () => {
@@ -165,7 +169,7 @@ describe('SignupFlow', () => {
     });
     fireEvent.click(screen.getByRole('checkbox', { name: 'I saved my codes' }));
     fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
-    expect(push).toHaveBeenCalledWith('/invite/abc123');
+    await waitFor(() => expect(push).toHaveBeenCalledWith('/invite/abc123'));
   });
 
   it('links to the login page', () => {

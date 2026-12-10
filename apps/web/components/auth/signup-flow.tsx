@@ -6,6 +6,7 @@ import { RecoveryCodes } from '@/components/recovery-codes/recovery-codes';
 import { Link, useRouter } from '@/i18n/navigation';
 import { authLinkClass, primaryActionClass } from './auth-styles';
 import { SignupForm } from './signup-form';
+import { useSyncProfileLocale } from './use-sync-profile-locale';
 
 const CONTINUE_PATH = '/app';
 
@@ -16,6 +17,7 @@ type SignupFlowProps = Readonly<{
 export function SignupFlow({ inviteNext }: SignupFlowProps) {
   const t = useTranslations('Auth');
   const router = useRouter();
+  const syncProfileLocale = useSyncProfileLocale();
   const [recoveryCodes, setRecoveryCodes] = useState<string[] | null>(null);
   const [saved, setSaved] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -23,6 +25,11 @@ export function SignupFlow({ inviteNext }: SignupFlowProps) {
   useEffect(() => {
     headingRef.current?.focus();
   }, [recoveryCodes]);
+
+  async function continueToApp() {
+    await syncProfileLocale();
+    router.push(inviteNext ?? CONTINUE_PATH);
+  }
 
   if (recoveryCodes) {
     return (
@@ -38,7 +45,7 @@ export function SignupFlow({ inviteNext }: SignupFlowProps) {
         <button
           type="button"
           disabled={!saved}
-          onClick={() => router.push(inviteNext ?? CONTINUE_PATH)}
+          onClick={() => void continueToApp()}
           className={primaryActionClass}
         >
           {t('continue')}

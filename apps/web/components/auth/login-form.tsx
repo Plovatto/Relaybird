@@ -13,6 +13,7 @@ import { Link, useRouter } from '@/i18n/navigation';
 import { apiClient } from '@/lib/api/client';
 import { unwrap } from '@/lib/api/unwrap';
 import { authLinkClass } from './auth-styles';
+import { useSyncProfileLocale } from './use-sync-profile-locale';
 
 const HOME_PATH = '/app';
 const LOGIN_LIMITS = { email: { max: 254 }, password: { max: 128 } } as const;
@@ -24,6 +25,7 @@ type LoginFormProps = Readonly<{
 export function LoginForm({ next }: LoginFormProps) {
   const t = useTranslations('Auth');
   const router = useRouter();
+  const syncProfileLocale = useSyncProfileLocale();
   const rules = useFieldRules();
 
   const schema = useMemo(
@@ -42,7 +44,8 @@ export function LoginForm({ next }: LoginFormProps) {
 
   const onSubmit = submit(async (body) => {
     const { user } = unwrap(await apiClient.POST('/api/auth/login', { body }));
-    router.push(next ?? HOME_PATH, { locale: user.locale });
+    await syncProfileLocale(user.locale);
+    router.push(next ?? HOME_PATH);
   });
 
   const carryNext = next ? `?next=${encodeURIComponent(next)}` : '';
