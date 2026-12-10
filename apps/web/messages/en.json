@@ -18,10 +18,6 @@
   "Footer": {
     "copyright": "© Relaybird"
   },
-  "HomePage": {
-    "heading": "Relaybird",
-    "tagline": "AI answers from your docs. Humans take it from there."
-  },
   "ThemeSwitcher": {
     "label": "Theme",
     "light": "Light",
