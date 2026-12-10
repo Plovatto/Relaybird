@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Settings and account screens: the organization, assistant, widget, team and account pages share one page header, card frame, save footer and danger styling, the section tabs scroll inside their own row on phones, the members table renders as cards below the sm breakpoint, the widget preview sits beside the forms from the xl breakpoint and stacks below it, and no screen scrolls horizontally at 375 px any more (#101).
 
+- The locale root (`/en`, `/pt`, and `/` through the locale redirect) no longer renders the placeholder landing and redirects to the panel instead, so a signed-in user lands on `/{locale}/app` and anyone without a session ends on the login page through the existing unauthenticated handling; the demo widget moves from the landing to the login page, and the widget end-to-end specs now run there, until the public pages of Phase 7 exist (#95).
+
 ### Fixed
 
 - Panel polish: the navigation no longer links to the Inbox and Dashboard pages that do not exist yet, unknown paths under a locale render a translated not-found page inside the app layout, and signing in, signing up or recovering access keeps the language of the page where it started and saves it as the profile language (#96).

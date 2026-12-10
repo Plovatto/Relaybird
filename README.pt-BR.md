@@ -29,7 +29,7 @@ Variáveis de ambiente (Production e Preview):
 | --- | --- |
 | `NEXT_PUBLIC_API_URL` | URL pública da API, `https://relaybird-api.plovatto.dev` |
 | `NEXT_PUBLIC_SITE_URL` | URL pública do site, `https://relaybird.plovatto.dev` |
-| `NEXT_PUBLIC_DEMO_PUBLIC_KEY` | Chave pública do widget da organização de demonstração, usada na landing |
+| `NEXT_PUBLIC_DEMO_PUBLIC_KEY` | Chave pública do widget da organização de demonstração, exibida na página de login |
 | `API_INTERNAL_URL` | URL da API usada pelo servidor do Next.js na página `/embed` |
 
 Passos manuais, feitos uma vez e fora deste repositório: importar o repositório na Vercel, aplicar as configurações acima e adicionar o domínio próprio `relaybird.plovatto.dev`.
