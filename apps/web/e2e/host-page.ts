@@ -15,11 +15,12 @@ export const HOST_RESOLVER_RULES = HOST_PAGE_HOSTS.map(
 const SNIPPET_PATH = '/snippet';
 
 export function snippetPageHtml(publicKey: string): string {
+  const safeKey = publicKey.replace(/[^A-Za-z0-9_]/g, '');
   return `<!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>Customer site</title></head>
 <body>
-<script async src="${WEB_ORIGIN}/widget.js" data-key="${publicKey}"></script>
+<script async src="${WEB_ORIGIN}/widget.js" data-key="${safeKey}"></script>
 </body>
 </html>`;
 }
