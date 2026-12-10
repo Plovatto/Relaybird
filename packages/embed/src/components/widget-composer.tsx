@@ -2,11 +2,14 @@ import type { Ref } from 'preact';
 import { useId, useState } from 'preact/hooks';
 import { MESSAGE_MAX_LENGTH } from '../chat/types';
 
+const COUNTER_VISIBLE_RATIO = 0.8;
+
 type WidgetComposerProps = Readonly<{
   label: string;
   placeholder: string;
   sendLabel: string;
   charactersLabel: string;
+  limitLabel: string;
   describedBy?: string;
   disabled?: boolean;
   maxLength?: number;
@@ -19,6 +22,7 @@ export function WidgetComposer({
   placeholder,
   sendLabel,
   charactersLabel,
+  limitLabel,
   describedBy,
   disabled = false,
   maxLength = MESSAGE_MAX_LENGTH,
@@ -26,9 +30,10 @@ export function WidgetComposer({
   onSubmit,
 }: WidgetComposerProps) {
   const id = useId();
-  const counterId = useId();
+  const limitId = useId();
   const [value, setValue] = useState('');
   const empty = value.trim() === '';
+  const counterVisible = value.length >= maxLength * COUNTER_VISIBLE_RATIO;
 
   const submit = async () => {
     const text = value.trim();
@@ -53,33 +58,38 @@ export function WidgetComposer({
       <label htmlFor={id} className="rb-sr-only">
         {label}
       </label>
-      <div className="rb-field">
-        <textarea
-          id={id}
-          ref={textareaRef}
-          rows={1}
-          value={value}
-          maxLength={maxLength}
-          readOnly={disabled}
-          placeholder={placeholder}
-          aria-describedby={describedBy ? `${describedBy} ${counterId}` : counterId}
-          className="rb-input"
-          onInput={(event) => setValue(event.currentTarget.value.slice(0, maxLength))}
-          onKeyDown={(event) => {
-            if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
-              event.preventDefault();
-              void submit();
-            }
-          }}
-        />
-        <p id={counterId} className="rb-counter">
-          {value.length}/{maxLength}
-          <span className="rb-sr-only"> {charactersLabel}</span>
-        </p>
-      </div>
+      <textarea
+        id={id}
+        ref={textareaRef}
+        rows={1}
+        value={value}
+        maxLength={maxLength}
+        readOnly={disabled}
+        placeholder={placeholder}
+        aria-describedby={describedBy ? `${describedBy} ${limitId}` : limitId}
+        className="rb-input rb-composer-input"
+        onInput={(event) => setValue(event.currentTarget.value.slice(0, maxLength))}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+            event.preventDefault();
+            void submit();
+          }
+        }}
+      />
       <button type="submit" disabled={disabled || empty} className="rb-send">
         {sendLabel}
       </button>
+      <span id={limitId} className="rb-sr-only">
+        {limitLabel.replace('{max}', String(maxLength))}
+      </span>
+      <p aria-live="polite" className="rb-counter">
+        {counterVisible ? (
+          <>
+            {value.length}/{maxLength}
+            <span className="rb-sr-only"> {charactersLabel}</span>
+          </>
+        ) : null}
+      </p>
     </form>
   );
 }
