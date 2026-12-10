@@ -3585,6 +3585,14 @@ export interface paths {
                         "application/json": components["schemas"]["ErrorBody"];
                     };
                 };
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
             };
         };
         delete?: never;
@@ -3658,6 +3666,14 @@ export interface paths {
                     };
                 };
                 409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                429: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -3745,6 +3761,14 @@ export interface paths {
                         "application/json": components["schemas"]["ErrorBody"];
                     };
                 };
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
             };
         };
         delete?: never;
@@ -3806,6 +3830,14 @@ export interface paths {
                     };
                 };
                 409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                429: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -4280,6 +4312,7 @@ export interface components {
                 }[];
                 offerHandoff: boolean;
                 canRate: boolean;
+                feedback: "helpful" | "not_helpful" | null;
                 createdAt: string;
             };
             answer: {
@@ -4297,6 +4330,7 @@ export interface components {
                 }[];
                 offerHandoff: boolean;
                 canRate: boolean;
+                feedback: "helpful" | "not_helpful" | null;
                 createdAt: string;
             } | null;
             status: "ai" | "waiting" | "assigned" | "closed";
@@ -4320,6 +4354,7 @@ export interface components {
                     }[];
                     offerHandoff: boolean;
                     canRate: boolean;
+                    feedback: "helpful" | "not_helpful" | null;
                     createdAt: string;
                 }[];
             } | null;
