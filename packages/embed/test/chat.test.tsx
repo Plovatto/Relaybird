@@ -208,6 +208,26 @@ describe('embed chat composer', () => {
     expect(composer()).toHaveValue('');
   });
 
+  it('RF-WID-05 sends from a host page that is not a secure context', async () => {
+    const real = globalThis.crypto;
+    vi.stubGlobal('crypto', {
+      getRandomValues: (array: Uint8Array<ArrayBuffer>) => real.getRandomValues(array),
+    });
+    try {
+      const { fake } = setup();
+
+      await sendText('Hello');
+
+      await waitFor(() =>
+        expect(fake.socket.send).toHaveBeenCalledWith(
+          expect.objectContaining({ clientId: expect.stringMatching(/^[0-9a-f-]{36}$/) }),
+        ),
+      );
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('RF-WID-05 Shift+Enter breaks the line instead of sending', async () => {
     const { fake } = setup();
     type('Hello');

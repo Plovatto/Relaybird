@@ -1,6 +1,7 @@
 import type { WidgetLocale } from '@relaybird/loader/config';
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'preact/hooks';
 import { chatReducer, initialChatState } from './chat-state';
+import { newClientId } from './client-id';
 import { connectLazily, type SocketConnector } from './lazy-socket';
 import { createTokenStore, type TokenStore } from './token-store';
 import { MESSAGE_MAX_LENGTH } from './types';
@@ -223,7 +224,7 @@ export function useChat({
       if (content === '' || content.length > MESSAGE_MAX_LENGTH) {
         return Promise.resolve(false);
       }
-      const clientId = crypto.randomUUID();
+      const clientId = newClientId();
       setError(null);
       dispatch({ type: 'pending', clientId, content });
       const run = queueRef.current.then(async () => {
