@@ -174,6 +174,7 @@ export function EmbedChat({
                 placeholder={dictionary.composerPlaceholder}
                 sendLabel={dictionary.sendLabel}
                 charactersLabel={dictionary.charactersLabel}
+                limitLabel={dictionary.limitLabel}
                 describedBy={noticeId}
                 textareaRef={composerRef}
                 disabled={chat.unavailable}

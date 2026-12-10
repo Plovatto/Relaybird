@@ -14,6 +14,7 @@ export type WidgetDictionary = Readonly<{
   visitorAuthor: string;
   typingLabel: string;
   charactersLabel: string;
+  limitLabel: string;
   sourceLabel: string;
   openSource: string;
   newTab: string;
@@ -60,6 +61,7 @@ export const WIDGET_DICTIONARY: Readonly<Record<WidgetLocale, WidgetDictionary>>
     visitorAuthor: 'You',
     typingLabel: 'The assistant is typing',
     charactersLabel: 'characters',
+    limitLabel: 'Maximum {max} characters',
     sourceLabel: 'Source: {title}',
     openSource: 'Open source',
     newTab: '(opens in a new tab)',
@@ -104,6 +106,7 @@ export const WIDGET_DICTIONARY: Readonly<Record<WidgetLocale, WidgetDictionary>>
     visitorAuthor: 'Você',
     typingLabel: 'O assistente está digitando',
     charactersLabel: 'caracteres',
+    limitLabel: 'Máximo de {max} caracteres',
     sourceLabel: 'Fonte: {title}',
     openSource: 'Abrir fonte',
     newTab: '(abre em uma nova aba)',
