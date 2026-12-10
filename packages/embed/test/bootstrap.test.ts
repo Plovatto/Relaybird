@@ -5,6 +5,7 @@ const bootstrap = {
   publicKey: PUBLIC_KEY,
   locale: 'pt' as const,
   siteUrl: 'https://relaybird.example',
+  apiUrl: 'https://api.relaybird.example',
   config: embedConfig(),
 };
 
@@ -41,5 +42,15 @@ describe('embed bootstrap', () => {
 
     expect(parseEmbedBootstrap(unsafe)?.siteUrl).toBeUndefined();
     expect(parseEmbedBootstrap(withPath)?.siteUrl).toBe('https://relaybird.example');
+  });
+
+  it('RF-WID-04 keeps only the origin of an http or https API address', () => {
+    const unsafe = JSON.stringify({ ...bootstrap, apiUrl: 'javascript:alert(1)' });
+    const withPath = JSON.stringify({ ...bootstrap, apiUrl: 'https://api.relaybird.example/v1?x' });
+    const missing = JSON.stringify({ ...bootstrap, apiUrl: undefined });
+
+    expect(parseEmbedBootstrap(unsafe)?.apiUrl).toBeUndefined();
+    expect(parseEmbedBootstrap(withPath)?.apiUrl).toBe('https://api.relaybird.example');
+    expect(parseEmbedBootstrap(missing)?.apiUrl).toBeUndefined();
   });
 });

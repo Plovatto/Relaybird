@@ -16,6 +16,7 @@ export async function GET(request: Request, { params }: RouteContext<'/embed/[pu
     publicKey,
     nonce: request.headers.get(NONCE_HEADER) ?? undefined,
     siteUrl: safeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
+    apiUrl: safeSiteUrl(process.env.NEXT_PUBLIC_API_URL),
   });
 
   return new Response(html, {

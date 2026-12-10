@@ -11,6 +11,7 @@ function documentFor(overrides: Partial<Parameters<typeof renderEmbedDocument>[0
     publicKey: PUBLIC_KEY,
     nonce: NONCE,
     siteUrl: 'https://relaybird.example',
+    apiUrl: 'https://api.relaybird.example',
     ...overrides,
   });
 }
@@ -43,6 +44,7 @@ describe('renderEmbedDocument', () => {
       publicKey: PUBLIC_KEY,
       locale: 'pt',
       siteUrl: 'https://relaybird.example',
+      apiUrl: 'https://api.relaybird.example',
       config: embedConfig(),
     });
   });
