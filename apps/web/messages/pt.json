@@ -55,6 +55,11 @@
     "settings": "Configurações",
     "account": "Minha conta"
   },
+  "NotFound": {
+    "title": "Página não encontrada",
+    "description": "A página que você procura não existe ou foi movida.",
+    "back": "Voltar ao painel"
+  },
   "AppHome": {
     "emptyTitle": "Nada por aqui ainda",
     "emptyDescription": "Seu espaço de trabalho está pronto. As seções aparecerão aqui conforme ficarem disponíveis."
