@@ -36,6 +36,9 @@ Thanks for your interest. This guide covers how work flows from an issue to a me
 Run these before asking for review; CI runs them too:
 
 - `npm run lint`
+- `npm run check:dead` (knip: unused files, exports and dependencies)
+- `npm run check:dupes` (jscpd: copied code)
+- `npm run check:arch` (dependency-cruiser: circular imports, orphan files and layer rules)
 - `npm run typecheck`
 - `npm test`
 - `npm run e2e`
