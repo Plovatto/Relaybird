@@ -16,6 +16,7 @@ export function mountEmbed(doc: Document): boolean {
       locale={bootstrap.locale}
       dictionary={WIDGET_DICTIONARY[bootstrap.locale]}
       siteUrl={bootstrap.siteUrl}
+      apiUrl={bootstrap.apiUrl}
     />,
     root,
   );

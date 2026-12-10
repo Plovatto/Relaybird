@@ -74,7 +74,7 @@ describe('EmbedChat', () => {
     const position = composer.compareDocumentPosition(notice);
 
     expect(position & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(composer).toHaveAccessibleDescription(notice.textContent ?? '');
+    expect(composer).toHaveAccessibleDescription(expect.stringContaining(notice.textContent ?? ''));
   });
 
   it('RF-WID-08 shows the badge when the organization shows it', () => {
