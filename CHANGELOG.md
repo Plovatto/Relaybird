@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Panel polish: the navigation no longer links to the Inbox and Dashboard pages that do not exist yet, unknown paths under a locale render a translated not-found page inside the app layout, and signing in, signing up or recovering access keeps the language of the page where it started and saves it as the profile language (#96).
+
 ## [0.4.0] - 2026-12-10
 
 ### Added
