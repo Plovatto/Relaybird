@@ -3,7 +3,7 @@
 import { useFormatter, useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import { LuArrowLeft } from 'react-icons/lu';
-import { Pill } from '@/components/playground/pill';
+import { Pill } from '@/components/states/pill';
 import { RequirePermission } from '@/components/session/require-permission';
 import { type Membership, useCan, useCurrentOrg } from '@/components/session/session-context';
 import { EmptyState } from '@/components/states/empty-state';

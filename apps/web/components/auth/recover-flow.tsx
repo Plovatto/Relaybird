@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 import { LuTriangleAlert } from 'react-icons/lu';
+import { PageHeader } from '@/components/layout/page-header';
 import { Link, useRouter } from '@/i18n/navigation';
 import { authLinkClass, primaryActionClass } from './auth-styles';
 import { RecoverForm, type RecoverResult } from './recover-form';
@@ -36,23 +37,19 @@ export function RecoverFlow({ next }: RecoverFlowProps) {
     const low = result.remainingCodes <= LOW_CODES_THRESHOLD;
     return (
       <div className="flex flex-col gap-6">
-        <header className="flex flex-col gap-1">
-          <h1
-            ref={headingRef}
-            tabIndex={-1}
-            className="text-2xl font-semibold tracking-tight focus:outline-none"
-          >
-            {t('recoveredTitle')}
-          </h1>
-          <p className="text-muted-foreground text-sm">{t('recoveredSubtitle')}</p>
-        </header>
+        <PageHeader
+          size="auth"
+          titleRef={headingRef}
+          title={t('recoveredTitle')}
+          description={t('recoveredSubtitle')}
+        />
         <p role="status" className="text-foreground text-sm font-medium">
           {t('remainingCodes', { count: result.remainingCodes })}
         </p>
         {low ? (
           <div
             role="alert"
-            className="border-border bg-muted flex items-start gap-2 rounded-md border p-3 text-sm text-amber-800 dark:text-amber-300"
+            className="flex items-start gap-2 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200"
           >
             <LuTriangleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
             <p>
@@ -78,16 +75,12 @@ export function RecoverFlow({ next }: RecoverFlowProps) {
 
   return (
     <div className="flex flex-col gap-6">
-      <header className="flex flex-col gap-1">
-        <h1
-          ref={headingRef}
-          tabIndex={-1}
-          className="text-2xl font-semibold tracking-tight focus:outline-none"
-        >
-          {t('recoverTitle')}
-        </h1>
-        <p className="text-muted-foreground text-sm">{t('recoverSubtitle')}</p>
-      </header>
+      <PageHeader
+        size="auth"
+        titleRef={headingRef}
+        title={t('recoverTitle')}
+        description={t('recoverSubtitle')}
+      />
       <RecoverForm onRecovered={setResult} />
       <p className="text-muted-foreground text-center text-sm">
         <Link href={`/login${carryNext}`} className={authLinkClass}>

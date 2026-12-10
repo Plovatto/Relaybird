@@ -32,9 +32,9 @@ export function Dialog({ title, onClose, children }: DialogProps) {
         event.preventDefault();
         onClose();
       }}
-      className="bg-card text-foreground border-border m-auto w-full max-w-md rounded-xl border p-6 shadow-lg backdrop:bg-black/50"
+      className="bg-card text-foreground border-border m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md overflow-y-auto overscroll-contain rounded-xl border p-5 shadow-lg backdrop:bg-black/50 sm:p-6"
     >
-      <h2 id={titleId} className="mb-4 text-lg font-semibold">
+      <h2 id={titleId} className="mb-4 text-lg font-semibold text-balance">
         {title}
       </h2>
       {children}

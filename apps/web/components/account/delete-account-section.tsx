@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { PasswordConfirmDialog } from '@/components/dialog/password-confirm-dialog';
 import { useSession } from '@/components/session/session-context';
-import { dangerOutlineButtonClassName } from '@/components/settings/button-styles';
+import { dangerOutlineButtonClassName } from '@/components/forms/button-styles';
 import { SettingsCard } from '@/components/settings/settings-card';
 import { Link, useRouter } from '@/i18n/navigation';
 import { ApiError } from '@/lib/api/api-error';

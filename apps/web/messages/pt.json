@@ -57,6 +57,7 @@
     "back": "Voltar ao painel"
   },
   "AppHome": {
+    "title": "Painel",
     "emptyTitle": "Nada por aqui ainda",
     "emptyDescription": "Seu espaço de trabalho está pronto. As seções aparecerão aqui conforme ficarem disponíveis."
   },
@@ -435,6 +436,7 @@
   },
   "Knowledge": {
     "title": "Base de conhecimento",
+    "description": "Envie documentos e escreva respostas de FAQ que o assistente usa para responder.",
     "tabs": "Seções da base de conhecimento",
     "tabDocuments": "Documentos",
     "tabFaq": "Perguntas frequentes",

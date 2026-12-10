@@ -57,6 +57,7 @@
     "back": "Back to the panel"
   },
   "AppHome": {
+    "title": "Panel",
     "emptyTitle": "Nothing here yet",
     "emptyDescription": "Your workspace is ready. Sections will appear here as they become available."
   },
@@ -435,6 +436,7 @@
   },
   "Knowledge": {
     "title": "Knowledge base",
+    "description": "Upload documents and write FAQ answers that the assistant uses to reply.",
     "tabs": "Knowledge base sections",
     "tabDocuments": "Documents",
     "tabFaq": "FAQ",

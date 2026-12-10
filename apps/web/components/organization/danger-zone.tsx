@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { useCan, useCurrentOrg } from '@/components/session/session-context';
-import { dangerOutlineButtonClassName } from '@/components/settings/button-styles';
+import { dangerOutlineButtonClassName } from '@/components/forms/button-styles';
 import { SettingsCard } from '@/components/settings/settings-card';
 import { DeleteOrganizationDialog } from './delete-organization-dialog';
 import { TransferOwnershipDialog } from './transfer-ownership-dialog';

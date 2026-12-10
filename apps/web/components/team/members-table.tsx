@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { ConfirmDialog } from '@/components/dialog/confirm-dialog';
 import { FormError } from '@/components/forms/form-error';
 import { type Membership, useSession } from '@/components/session/session-context';
-import { dangerOutlineButtonClassName } from '@/components/settings/button-styles';
+import { dangerOutlineButtonClassName } from '@/components/forms/button-styles';
 import {
   type AssignableRole,
   type Member,

@@ -1,8 +1,9 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Link } from '@/i18n/navigation';
 import { secondaryButtonClassName } from '@/components/forms/button-styles';
+import { PageHeader } from '@/components/layout/page-header';
+import { Link } from '@/i18n/navigation';
 
 type InviteNoticeProps = Readonly<{
   title: string;
@@ -14,10 +15,7 @@ export function InviteNotice({ title, message }: InviteNoticeProps) {
 
   return (
     <div className="flex flex-col gap-6">
-      <header className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
-        <p className="text-muted-foreground text-sm">{message}</p>
-      </header>
+      <PageHeader size="auth" title={title} description={message} />
       <Link href="/app" className={secondaryButtonClassName}>
         {t('goToApp')}
       </Link>

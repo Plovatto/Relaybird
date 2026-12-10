@@ -123,6 +123,28 @@ describe('AppShell', () => {
     expect(screen.getByRole('button', { name: 'Open menu' })).toHaveFocus();
   });
 
+  it('RF-UI-01 open drawer is a modal dialog that keeps Tab focus inside', () => {
+    const clientRects = vi
+      .spyOn(HTMLElement.prototype, 'getClientRects')
+      .mockReturnValue([new DOMRect(0, 0, 10, 10)] as unknown as DOMRectList);
+    render(shell());
+    fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
+
+    const dialog = screen.getByRole('dialog', { name: 'Main navigation' });
+    expect(dialog).toHaveAttribute('aria-modal', 'true');
+    const first = within(dialog).getAllByRole('link')[0];
+    const last = within(dialog).getByRole('button', { name: 'Collapse sidebar' });
+
+    last.focus();
+    fireEvent.keyDown(document, { key: 'Tab' });
+    expect(first).toHaveFocus();
+
+    fireEvent.keyDown(document, { key: 'Tab', shiftKey: true });
+    expect(last).toHaveFocus();
+
+    clientRects.mockRestore();
+  });
+
   it('RF-UI-01 drawer closes on route change', () => {
     const { rerender } = render(shell());
     fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));

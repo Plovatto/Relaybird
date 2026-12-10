@@ -3,7 +3,7 @@
 import { useFormatter, useTranslations } from 'next-intl';
 import { type ReactNode, useState } from 'react';
 import { LuSearch } from 'react-icons/lu';
-import { Pill } from '@/components/playground/pill';
+import { Pill } from '@/components/states/pill';
 import { type Membership, useCan } from '@/components/session/session-context';
 import { EmptyState } from '@/components/states/empty-state';
 import { QueryFallback } from '@/components/states/query-fallback';

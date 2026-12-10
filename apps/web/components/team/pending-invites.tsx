@@ -4,10 +4,8 @@ import { useFormatter, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { ConfirmDialog } from '@/components/dialog/confirm-dialog';
 import type { Membership } from '@/components/session/session-context';
-import {
-  dangerOutlineButtonClassName,
-  settingsListClassName,
-} from '@/components/settings/button-styles';
+import { dangerOutlineButtonClassName } from '@/components/forms/button-styles';
+import { settingsListClassName } from '@/components/settings/button-styles';
 import { EmptyState } from '@/components/states/empty-state';
 import { ErrorState } from '@/components/states/error-state';
 import { Skeleton } from '@/components/states/skeleton';

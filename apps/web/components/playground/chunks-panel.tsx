@@ -2,9 +2,9 @@
 
 import { useFormatter, useTranslations } from 'next-intl';
 import { useId } from 'react';
+import { Pill } from '@/components/states/pill';
 import type { PlaygroundResult } from '@/lib/api/assistant';
 import { cn } from '@/lib/cn';
-import { Pill } from './pill';
 
 type Chunk = PlaygroundResult['chunks'][number];
 
