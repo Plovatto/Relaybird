@@ -14,6 +14,8 @@ import {
 } from './widget-support';
 
 const JS_BUDGET_BYTES = 100 * 1024;
+const BLOCKED_FRAME_SETTLE_MS = 1500;
+const DESKTOP_SCREEN_WIDTH = 1280;
 
 test('RF-WID-02 an allowed page frames the embed and the panel shows the assistant', async ({
   page,
@@ -40,9 +42,8 @@ test('SEG-07 a page outside the allowed domains cannot frame the embed', async (
   await page.waitForLoadState('load');
 
   await expect(page.locator('#relaybird')).toBeVisible();
-  const embed = page.frameLocator('#relaybird');
-  await expect(embed.getByRole('heading')).toHaveCount(0);
-  await expect(embed.getByRole('textbox')).toHaveCount(0);
+  await page.waitForTimeout(BLOCKED_FRAME_SETTLE_MS);
+  expect(await receivedMessages(page)).toEqual([]);
 });
 
 test('SEG-07 the embed CSP lists only the allowed domains and the response is private', async ({
@@ -106,6 +107,9 @@ test('RF-WID-03 the embed answers the loader handshake and talks only to its par
 }) => {
   const widget = await createConfiguredWidget(request, ['customer.example']);
   await serveHostPage(page, CUSTOMER_ORIGIN, widget.publicKey);
+  await page.addInitScript((width) => {
+    Object.defineProperty(window.screen, 'width', { value: width });
+  }, DESKTOP_SCREEN_WIDTH);
   await page.goto(`${CUSTOMER_ORIGIN}/`);
   const embed = page.frameLocator('#relaybird');
   await expect(embed.getByRole('heading', { level: 1 })).toBeVisible();

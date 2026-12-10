@@ -72,8 +72,16 @@ window.addEventListener('message', (event) => {
 </html>`;
 }
 
+async function allowLocalNetworkFrames(page: Page) {
+  const context = page.context();
+  if (context.browser()?.browserType().name() === 'chromium') {
+    await context.grantPermissions(['local-network-access']);
+  }
+}
+
 export async function serveHostPage(page: Page, origin: string, publicKey: string) {
   const embedUrl = `${WEB_ORIGIN}/embed/${publicKey}`;
+  await allowLocalNetworkFrames(page);
   await page.route(
     (url) => url.origin === origin,
     (route) => route.fulfill({ contentType: 'text/html', body: hostPageHtml(embedUrl, publicKey) }),
