@@ -20,7 +20,7 @@ test('RF-WID-08 owner changes color and domains and they persist after reload', 
   await page.getByLabel('Color', { exact: true }).fill('#16a34a');
   await page.getByLabel('Side of the screen').selectOption('left');
   await page.getByRole('button', { name: 'Add domain' }).click();
-  await page.getByLabel('Domain 1').fill('Example.com');
+  await page.getByLabel('Domain 1', { exact: true }).fill('Example.com');
   await page.getByRole('button', { name: 'Save changes' }).click();
 
   await expect(page.getByRole('status').filter({ hasText: 'Changes saved.' })).toBeVisible();
@@ -28,7 +28,7 @@ test('RF-WID-08 owner changes color and domains and they persist after reload', 
   await page.reload();
   await expect(page.getByLabel('Color', { exact: true })).toHaveValue('#16a34a');
   await expect(page.getByLabel('Side of the screen')).toHaveValue('left');
-  await expect(page.getByLabel('Domain 1')).toHaveValue('example.com');
+  await expect(page.getByLabel('Domain 1', { exact: true })).toHaveValue('example.com');
 });
 
 test('RF-WID-08 the preview follows the color while the owner edits', async ({ page, request }) => {
