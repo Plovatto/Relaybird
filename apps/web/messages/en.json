@@ -187,6 +187,7 @@
   },
   "OrganizationSettings": {
     "title": "Organization",
+    "description": "Name, time zone and default language of your organization.",
     "name": "Organization name",
     "timezone": "Time zone",
     "defaultLocale": "Assistant default language",
@@ -200,6 +201,7 @@
   },
   "AssistantSettings": {
     "title": "Assistant",
+    "description": "How the assistant introduces itself, speaks and decides when to answer.",
     "name": "Assistant name",
     "tone": "Tone of voice",
     "toneHint": "How the assistant words its replies.",
@@ -222,11 +224,17 @@
     "handoffEnabledHint": "Let visitors ask for a person when the assistant cannot help.",
     "extraInstructions": "Extra instructions (optional)",
     "counter": "{count} of {max} characters",
+    "sections": {
+      "identity": "Identity",
+      "messages": "Messages",
+      "answers": "Answers"
+    },
     "save": "Save changes",
     "saved": "Changes saved."
   },
   "WidgetSettings": {
     "title": "Chat widget",
+    "description": "Customize the widget, preview it live and add it to your site.",
     "appearanceTitle": "Appearance and access",
     "color": "Color",
     "colorPicker": "Pick a color",
@@ -413,6 +421,7 @@
   },
   "Team": {
     "title": "Team",
+    "description": "Members of the organization, their roles and pending invites.",
     "caption": "Members of the organization",
     "name": "Name",
     "email": "Email",
@@ -671,6 +680,7 @@
   },
   "Account": {
     "title": "My account",
+    "description": "Your profile, security and the organizations you belong to.",
     "profile": {
       "title": "Profile",
       "name": "Name",

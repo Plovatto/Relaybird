@@ -2,17 +2,18 @@
 
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
+import { secondaryButtonClassName } from '@/components/forms/button-styles';
 import { useCan, useCurrentOrg } from '@/components/session/session-context';
+import { SettingsCard } from '@/components/settings/settings-card';
 import { EmptyState } from '@/components/states/empty-state';
 import { ErrorState } from '@/components/states/error-state';
 import { Skeleton } from '@/components/states/skeleton';
 import { type AuditFilters as AuditQueryFilters, useAuditLog } from '@/lib/api/audit';
 import { useApiErrorMessage } from '@/lib/api/use-api-error-message';
+import { cn } from '@/lib/cn';
 import { dayEndIso, dayStartIso } from './audit-dates';
 import { AuditFilters, type AuditFilterValues } from './audit-filters';
 import { AuditTable } from './audit-table';
-
-const TITLE_ID = 'audit-log-title';
 
 const EMPTY_FILTERS: AuditFilterValues = { type: '', from: '', to: '' };
 
@@ -59,7 +60,7 @@ function AuditEntries({
           onClick={() => void fetchNextPage()}
           disabled={isFetchingNextPage}
           aria-busy={isFetchingNextPage}
-          className="border-border bg-background text-foreground focus-visible:ring-ring min-h-11 self-start rounded-md border px-4 text-sm font-medium focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:opacity-60"
+          className={cn(secondaryButtonClassName, 'w-full self-start disabled:opacity-60 sm:w-auto')}
         >
           {isFetchingNextPage ? t('loadingMore') : t('loadMore')}
         </button>
@@ -85,12 +86,9 @@ export function AuditLog() {
   };
 
   return (
-    <section aria-labelledby={TITLE_ID} className="flex flex-col gap-4">
-      <h2 id={TITLE_ID} className="text-lg font-semibold">
-        {t('title')}
-      </h2>
+    <SettingsCard title={t('title')}>
       <AuditFilters values={values} onChange={setValues} />
       <AuditEntries orgId={id} timeZone={timezone} filters={filters} />
-    </section>
+    </SettingsCard>
   );
 }
