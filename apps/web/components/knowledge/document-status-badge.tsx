@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Pill, type PillTone } from '@/components/playground/pill';
+import { Pill, type PillTone } from '@/components/states/pill';
 import type { DocumentStatus, DocumentSummary } from '@/lib/api/documents';
 
 const statusTones: Record<DocumentStatus, PillTone> = {

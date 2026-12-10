@@ -1,8 +1,8 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { Pill, type PillTone } from '@/components/states/pill';
 import type { PlaygroundResult } from '@/lib/api/assistant';
-import { Pill, type PillTone } from './pill';
 
 export type PlaygroundOutcome = PlaygroundResult['outcome'];
 
