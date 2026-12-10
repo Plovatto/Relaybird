@@ -57,6 +57,15 @@ describe('SettingsNav', () => {
     );
   });
 
+  it.each(['owner', 'admin'] as const)('RF-UI-02 %s sees the widget section', (role) => {
+    renderNav(role);
+
+    expect(screen.getByRole('link', { name: 'Widget' })).toHaveAttribute(
+      'href',
+      '/en/app/settings/widget',
+    );
+  });
+
   it('RF-UI-02 an agent sees no settings sections', () => {
     renderNav('agent');
 
