@@ -56,14 +56,14 @@ test('RF-AI-10 the visitor rates an answer and the rating survives a reload', as
   await openHostPage(page, CUSTOMER_ORIGIN, widget.publicKey);
   const embed = page.frameLocator('#relaybird');
   await askInEmbed(embed, 'en', ANSWERABLE_QUESTION);
-  const helpful = embed.getByRole('button', { name: LABELS.en.helpful });
+  const helpful = embed.getByRole('button', { name: LABELS.en.helpful, exact: true });
 
   await helpful.click();
 
   await expect(helpful).toHaveAttribute('aria-pressed', 'true');
   await openHostPage(page, CUSTOMER_ORIGIN, widget.publicKey);
   await expect(
-    page.frameLocator('#relaybird').getByRole('button', { name: LABELS.en.helpful }),
+    page.frameLocator('#relaybird').getByRole('button', { name: LABELS.en.helpful, exact: true }),
   ).toHaveAttribute('aria-pressed', 'true');
 });
 
