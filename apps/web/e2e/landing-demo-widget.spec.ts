@@ -25,7 +25,8 @@ test.describe('Phase 4 the widget answers with sources', () => {
 
     const source = frame.getByRole('button', { name: /shipping\.txt/ });
     await expect(source).toBeVisible();
-    await source.click();
+    await source.focus();
+    await page.keyboard.press('Enter');
     await expect(frame.getByRole('dialog', { name: 'shipping.txt' })).toBeVisible();
   });
 
@@ -39,7 +40,8 @@ test.describe('Phase 4 the widget answers with sources', () => {
 
     const source = frame.getByRole('button', { name: new RegExp(DEMO_SOURCE_TITLE) });
     await expect(source).toBeVisible();
-    await source.click();
+    await source.focus();
+    await page.keyboard.press('Enter');
     await expect(frame.getByRole('dialog', { name: DEMO_SOURCE_TITLE })).toBeVisible();
   });
 });
