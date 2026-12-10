@@ -8,13 +8,15 @@
     "node": "^22.22.2 || ^24.15.0"
   },
   "scripts": {
-    "predev": "node ../../packages/loader/scripts/build.mjs public/widget.js && node ../../packages/embed/scripts/build.mjs public",
+    "build:embed": "node ../../packages/loader/scripts/build.mjs public/widget.js && node ../../packages/embed/scripts/build.mjs public && node ../../packages/embed/scripts/build-preview.mjs",
+    "predev": "npm run build:embed",
     "dev": "next dev",
-    "prebuild": "node ../../packages/loader/scripts/build.mjs public/widget.js && node ../../packages/embed/scripts/build.mjs public",
+    "prebuild": "npm run build:embed",
     "build": "next build",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint .",
+    "pretest": "node ../../packages/embed/scripts/build-preview.mjs",
     "test": "vitest run",
     "e2e": "playwright test"
   },
