@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
+import { PageHeader } from '@/components/layout/page-header';
 import { RecoveryCodes } from '@/components/recovery-codes/recovery-codes';
 import { Link, useRouter } from '@/i18n/navigation';
 import { authLinkClass, primaryActionClass } from './auth-styles';
@@ -34,13 +35,7 @@ export function SignupFlow({ inviteNext }: SignupFlowProps) {
   if (recoveryCodes) {
     return (
       <div className="flex flex-col gap-6">
-        <h1
-          ref={headingRef}
-          tabIndex={-1}
-          className="text-2xl font-semibold tracking-tight focus:outline-none"
-        >
-          {t('recoveryTitle')}
-        </h1>
+        <PageHeader size="auth" titleRef={headingRef} title={t('recoveryTitle')} />
         <RecoveryCodes codes={recoveryCodes} saved={saved} onSavedChange={setSaved} />
         <button
           type="button"
@@ -56,16 +51,12 @@ export function SignupFlow({ inviteNext }: SignupFlowProps) {
 
   return (
     <div className="flex flex-col gap-6">
-      <header className="flex flex-col gap-1">
-        <h1
-          ref={headingRef}
-          tabIndex={-1}
-          className="text-2xl font-semibold tracking-tight focus:outline-none"
-        >
-          {t('signupTitle')}
-        </h1>
-        <p className="text-muted-foreground text-sm">{t('signupSubtitle')}</p>
-      </header>
+      <PageHeader
+        size="auth"
+        titleRef={headingRef}
+        title={t('signupTitle')}
+        description={t('signupSubtitle')}
+      />
       <SignupForm withOrganization={!inviteNext} onSignedUp={setRecoveryCodes} />
       <p className="text-muted-foreground text-center text-sm">
         {t('haveAccount')}{' '}
