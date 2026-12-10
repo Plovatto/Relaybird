@@ -4,14 +4,16 @@ import { useFormatter, useTranslations } from 'next-intl';
 import { useEffect, useMemo, useState } from 'react';
 import { useWatch } from 'react-hook-form';
 import { z } from 'zod';
-import { MESSAGE_MAX_LENGTH } from '@/components/assistant/assistant-form';
+import {
+  MESSAGE_MAX_LENGTH,
+  useLocalizedMessageSchema,
+} from '@/components/assistant/use-localized-message-schema';
 import { TextAreaField } from '@/components/forms/textarea-field';
 import { useApiForm } from '@/components/forms/use-api-form';
-import { useFieldRules } from '@/components/forms/use-field-rules';
 import { FormFooter } from '@/components/settings/form-actions';
+import { routing } from '@/i18n/routing';
 import { type AssistantSettings, useUpdateAssistantSettings } from '@/lib/api/assistant';
 
-const LOCALES = ['pt', 'en'] as const;
 const MESSAGE_ROWS = 3;
 
 export type WelcomeDraft = AssistantSettings['welcome'];
@@ -26,14 +28,11 @@ type WelcomeFormProps = Readonly<{
 export function WelcomeForm({ orgId, assistant, canWrite, onDraftChange }: WelcomeFormProps) {
   const t = useTranslations('WidgetSettings');
   const format = useFormatter();
-  const rules = useFieldRules();
+  const localizedMessage = useLocalizedMessageSchema();
   const update = useUpdateAssistantSettings(orgId);
   const [saved, setSaved] = useState(false);
 
-  const schema = useMemo(() => {
-    const message = rules.text(1, MESSAGE_MAX_LENGTH);
-    return z.object({ welcome: z.object({ pt: message, en: message }) });
-  }, [rules]);
+  const schema = useMemo(() => z.object({ welcome: localizedMessage }), [localizedMessage]);
 
   const { form, submit, submitError } = useApiForm(schema, {
     defaultValues: { welcome: assistant.welcome },
@@ -55,7 +54,7 @@ export function WelcomeForm({ orgId, assistant, canWrite, onDraftChange }: Welco
 
   return (
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
-      {LOCALES.map((locale) => (
+      {routing.locales.map((locale) => (
         <TextAreaField
           key={locale}
           label={t(`welcome.${locale}`)}

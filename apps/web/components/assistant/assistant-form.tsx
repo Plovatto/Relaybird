@@ -13,12 +13,12 @@ import { useFieldRules } from '@/components/forms/use-field-rules';
 import { CheckboxField } from '@/components/settings/checkbox-field';
 import { FormFooter } from '@/components/settings/form-actions';
 import { SettingsCard } from '@/components/settings/settings-card';
+import { routing } from '@/i18n/routing';
 import { type AssistantSettings, useUpdateAssistantSettings } from '@/lib/api/assistant';
+import { MESSAGE_MAX_LENGTH, useLocalizedMessageSchema } from './use-localized-message-schema';
 
-const LOCALES = ['pt', 'en'] as const;
 const TONES = ['friendly', 'neutral', 'formal'] as const;
 const NAME_MAX_LENGTH = 40;
-export const MESSAGE_MAX_LENGTH = 300;
 const INSTRUCTIONS_MAX_LENGTH = 500;
 const MESSAGE_ROWS = 3;
 const INSTRUCTIONS_ROWS = 5;
@@ -37,21 +37,23 @@ export function AssistantForm({ orgId, settings, canWrite }: AssistantFormProps)
   const t = useTranslations('AssistantSettings');
   const format = useFormatter();
   const rules = useFieldRules();
+  const localizedMessage = useLocalizedMessageSchema();
   const update = useUpdateAssistantSettings(orgId);
   const [saved, setSaved] = useState(false);
 
-  const schema = useMemo(() => {
-    const message = rules.text(1, MESSAGE_MAX_LENGTH);
-    return z.object({
-      name: rules.text(1, NAME_MAX_LENGTH),
-      tone: z.enum(TONES),
-      welcome: z.object({ pt: message, en: message }),
-      fallback: z.object({ pt: message, en: message }),
-      similarityThreshold: z.number().min(THRESHOLD_MIN).max(THRESHOLD_MAX),
-      handoffEnabled: z.boolean(),
-      extraInstructions: rules.optionalText(INSTRUCTIONS_MAX_LENGTH),
-    });
-  }, [rules]);
+  const schema = useMemo(
+    () =>
+      z.object({
+        name: rules.text(1, NAME_MAX_LENGTH),
+        tone: z.enum(TONES),
+        welcome: localizedMessage,
+        fallback: localizedMessage,
+        similarityThreshold: z.number().min(THRESHOLD_MIN).max(THRESHOLD_MAX),
+        handoffEnabled: z.boolean(),
+        extraInstructions: rules.optionalText(INSTRUCTIONS_MAX_LENGTH),
+      }),
+    [rules, localizedMessage],
+  );
 
   const { form, submit, submitError } = useApiForm(schema, { defaultValues: settings });
   const { errors, isSubmitting } = form.formState;
@@ -94,7 +96,7 @@ export function AssistantForm({ orgId, settings, canWrite }: AssistantFormProps)
       </SettingsCard>
       <SettingsCard title={t('sections.messages')}>
         <div className="grid gap-4 sm:grid-cols-2">
-          {LOCALES.map((locale) => (
+          {routing.locales.map((locale) => (
             <TextAreaField
               key={`welcome-${locale}`}
               label={t(`welcome.${locale}`)}
@@ -105,7 +107,7 @@ export function AssistantForm({ orgId, settings, canWrite }: AssistantFormProps)
               error={errors.welcome?.[locale]?.message}
             />
           ))}
-          {LOCALES.map((locale) => (
+          {routing.locales.map((locale) => (
             <TextAreaField
               key={`fallback-${locale}`}
               label={t(`fallback.${locale}`)}

@@ -5,7 +5,7 @@ import { useMemo, useState } from 'react';
 import { z } from 'zod';
 import { SIGNUP_LIMITS } from '@/components/auth/signup-form';
 import { FormError } from '@/components/forms/form-error';
-import { SelectField } from '@/components/forms/select-field';
+import { LocaleSelectField } from '@/components/forms/locale-select-field';
 import { TextField } from '@/components/forms/text-field';
 import { useApiForm } from '@/components/forms/use-api-form';
 import { useFieldRules } from '@/components/forms/use-field-rules';
@@ -14,9 +14,8 @@ import { FormFooter } from '@/components/settings/form-actions';
 import { SettingsCard } from '@/components/settings/settings-card';
 import { ThemeSwitcher } from '@/components/theme/theme-switcher';
 import { usePathname, useRouter } from '@/i18n/navigation';
+import { routing } from '@/i18n/routing';
 import { useUpdateProfile } from '@/lib/api/profile';
-
-const LOCALES = ['pt', 'en'] as const;
 
 export function ProfileSection() {
   const t = useTranslations('Account.profile');
@@ -32,7 +31,7 @@ export function ProfileSection() {
     () =>
       z.object({
         name: rules.text(SIGNUP_LIMITS.name.min, SIGNUP_LIMITS.name.max),
-        locale: z.enum(LOCALES),
+        locale: z.enum(routing.locales),
       }),
     [rules],
   );
@@ -63,17 +62,12 @@ export function ProfileSection() {
           error={errors.name?.message}
         />
         <TextField label={t('email')} value={user.email} readOnly autoComplete="email" />
-        <SelectField
+        <LocaleSelectField
           label={t('locale')}
+          optionLabel={(locale) => t(`locales.${locale}`)}
           {...form.register('locale')}
           error={errors.locale?.message}
-        >
-          {LOCALES.map((locale) => (
-            <option key={locale} value={locale}>
-              {t(`locales.${locale}`)}
-            </option>
-          ))}
-        </SelectField>
+        />
         <FormFooter
           error={submitError}
           pending={isSubmitting}
