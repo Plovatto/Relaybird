@@ -7,6 +7,7 @@ const withNextIntl = createNextIntlPlugin('./i18n/request.ts');
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  transpilePackages: ['@relaybird/loader'],
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },

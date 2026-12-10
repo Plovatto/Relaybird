@@ -3,6 +3,7 @@ import {
   isRelaybirdMessage,
   MAX_PAGE_URL_LENGTH,
   PROTOCOL_SOURCE,
+  PUBLIC_KEY_PATTERN,
   type RelaybirdMessage,
 } from './protocol';
 import { LOADER_TEXT, pickLocale } from './text';
@@ -36,7 +37,6 @@ export interface LoaderRun {
   destroy(): void;
 }
 
-const KEY_PATTERN = /^[A-Za-z0-9_]{1,64}$/;
 const CONFIG_TIMEOUT_MS = 8000;
 const FRAME_SANDBOX = 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox';
 
@@ -209,7 +209,7 @@ async function boot(script: HTMLScriptElement, page: PageLocation): Promise<Moun
   const key = script.getAttribute('data-key') ?? '';
   const origin = parseOrigin(script.src);
   const apiOrigin = parseOrigin(script.getAttribute('data-api') || RELAYBIRD_API_URL);
-  if (!KEY_PATTERN.test(key) || !origin || !apiOrigin) {
+  if (!PUBLIC_KEY_PATTERN.test(key) || !origin || !apiOrigin) {
     return null;
   }
   const config = await fetchConfig(apiOrigin, key);
