@@ -16,5 +16,6 @@ export default defineConfig([
     'next-env.d.ts',
     'public/widget.js',
     'public/embed.js',
+    'public/embed-*.js',
   ]),
 ]);

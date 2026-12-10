@@ -6,6 +6,7 @@ next-env.d.ts
 apps/web/public/widget.js
 apps/web/public/embed.js
 apps/web/public/embed.css
+apps/web/public/embed-*.js
 package-lock.json
 test-results/
 playwright-report/
