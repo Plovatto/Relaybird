@@ -16,6 +16,7 @@ const ADMIN_PERMISSIONS: PermissionKey[] = [
   'documents:write',
   'assistant:read',
   'assistant:write',
+  'widget:write',
   'org:read',
   'org:write',
   'members:read',

@@ -13,11 +13,15 @@
     "./config": "./src/config.ts",
     "./dictionary": "./src/dictionary.ts",
     "./markdown": "./src/markdown/parse.ts",
+    "./preview": {
+      "types": "./src/preview-types.ts",
+      "default": "./dist/preview.js"
+    },
     "./site-url": "./src/site-url.ts",
     "./test-fixtures": "./test/fixtures.ts"
   },
   "scripts": {
-    "build": "node scripts/build.mjs dist",
+    "build": "node scripts/build.mjs dist && node scripts/build-preview.mjs dist",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run"
