@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Knowledge base pages show how often each document was cited by the assistant: a right-aligned citations column in the document list and a citations entry in the document detail, with plural-aware pt-BR and English labels and "Not cited yet" for zero (#83).
 
+- Embed page at `/embed/[publicKey]`: the proxy fetches the public widget config with a 2 s timeout and answers with a nonce CSP whose `frame-ancestors` lists only the organization's allowed domains (plus localhost in test mode), so any other site is refused; unknown keys, bad answers or an unreachable API render a neutral "chat unavailable" page, and every embed response is `no-store`, noindex and cookie-free. The page has its own root layout, picks Portuguese or English from `Accept-Language` with the organization default as fallback, shows the assistant header, welcome bubble, read-only composer, the "do not share sensitive data" AI notice and the optional Powered by badge from shared `components/widget` pieces, and speaks the loader protocol only with a verified, allowed parent origin (#79).
+
 ## [0.3.0] - 2026-12-09
 
 ### Added
