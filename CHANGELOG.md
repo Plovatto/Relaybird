@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Demo widget on the landing page: when `NEXT_PUBLIC_DEMO_PUBLIC_KEY` is set the landing loads `/widget.js` with that key through a script carrying the request nonce, and renders nothing when it is unset; the end-to-end job seeds the demo organization with a fixed public key and checks that the widget answers with sources on an empty HTML page and on the landing, with axe on the open panel in both languages and themes and a full-screen panel on mobile (#84).
+
 - Widget loader script served as `/widget.js`: a minified bundle of at most 5 KB gzipped, built by `packages/loader` and generated into `apps/web/public/widget.js` by the web `prebuild`, that reads `data-key`, fetches the public widget config from the API (`data-api` or the build-time `NEXT_PUBLIC_API_URL`) and draws nothing for a disabled key or a host outside the allowed domains; otherwise it shows an accessible launcher in a closed shadow root with the configured label, color and side, creates the chat iframe only at the first open, exposes `window.Relaybird.open()`, `.close()` and `.toggle()`, shows an unread badge, returns focus to the launcher on close or Escape, and exchanges origin-checked `postMessage` messages with the iframe through guards shared as `@relaybird/loader/protocol` (#78).
 
 - Knowledge base pages show how often each document was cited by the assistant: a right-aligned citations column in the document list and a citations entry in the document detail, with plural-aware pt-BR and English labels and "Not cited yet" for zero (#83).
