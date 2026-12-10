@@ -50,10 +50,8 @@
     "agent": "Agent"
   },
   "AppNav": {
-    "inbox": "Inbox",
     "knowledge": "Knowledge base",
     "playground": "Playground",
-    "dashboard": "Dashboard",
     "settings": "Settings",
     "account": "Account"
   },

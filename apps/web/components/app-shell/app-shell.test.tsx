@@ -139,7 +139,9 @@ describe('AppShell', () => {
     render(shell());
 
     expect(screen.getByRole('link', { name: 'Settings' })).toHaveAttribute('aria-current', 'page');
-    expect(screen.getByRole('link', { name: 'Inbox' })).not.toHaveAttribute('aria-current');
+    expect(screen.getByRole('link', { name: 'Knowledge base' })).not.toHaveAttribute(
+      'aria-current',
+    );
     expect(screen.getByRole('link', { name: 'Account' })).not.toHaveAttribute('aria-current');
   });
 
@@ -165,7 +167,7 @@ describe('AppShell', () => {
     render(shell(buildMe([buildMembership('agent')])));
 
     expect(screen.queryByRole('link', { name: 'Settings' })).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Inbox' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Knowledge base' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Account' })).toBeInTheDocument();
   });
 

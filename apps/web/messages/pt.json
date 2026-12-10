@@ -50,10 +50,8 @@
     "agent": "Agente"
   },
   "AppNav": {
-    "inbox": "Caixa de entrada",
     "knowledge": "Base de conhecimento",
     "playground": "Testar assistente",
-    "dashboard": "Métricas",
     "settings": "Configurações",
     "account": "Minha conta"
   },
