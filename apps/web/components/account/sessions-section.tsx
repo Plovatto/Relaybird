@@ -3,6 +3,9 @@
 import { useFormatter, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { ConfirmDialog } from '@/components/dialog/confirm-dialog';
+import { secondaryButtonClassName } from '@/components/forms/button-styles';
+import { settingsListClassName } from '@/components/settings/button-styles';
+import { SettingsCard } from '@/components/settings/settings-card';
 import { ErrorState } from '@/components/states/error-state';
 import { Skeleton } from '@/components/states/skeleton';
 import {
@@ -12,10 +15,6 @@ import {
   useSessions,
 } from '@/lib/api/sessions';
 import { parseUserAgent } from '@/lib/user-agent';
-import { AccountSection } from './account-section';
-
-const secondaryButtonClassName =
-  'border-border hover:bg-muted focus-visible:ring-ring inline-flex min-h-11 items-center justify-center rounded-md border px-4 text-sm font-medium focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none';
 
 type Pending = Readonly<{ kind: 'one'; session: SessionItem }> | Readonly<{ kind: 'others' }>;
 
@@ -49,13 +48,13 @@ export function SessionsSection() {
       return <p className="text-muted-foreground text-sm">{t('empty')}</p>;
     }
     return (
-      <ul className="divide-border border-border divide-y rounded-md border">
+      <ul className={settingsListClassName}>
         {items.map((session) => (
           <li
             key={session.id}
             className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between"
           >
-            <div className="flex flex-col gap-1">
+            <div className="flex min-w-0 flex-col gap-1">
               <p className="flex flex-wrap items-center gap-2 text-sm font-medium">
                 <span>{label(session)}</span>
                 {session.current ? (
@@ -92,8 +91,7 @@ export function SessionsSection() {
   };
 
   return (
-    <AccountSection title={t('title')}>
-      <p className="text-muted-foreground text-sm">{t('description')}</p>
+    <SettingsCard title={t('title')} description={t('description')}>
       {renderBody()}
       {hasOthers ? (
         <button
@@ -124,6 +122,6 @@ export function SessionsSection() {
           onClose={() => setPending(null)}
         />
       ) : null}
-    </AccountSection>
+    </SettingsCard>
   );
 }

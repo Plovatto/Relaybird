@@ -4,13 +4,12 @@ import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 import { z } from 'zod';
 import { SIGNUP_LIMITS } from '@/components/auth/signup-form';
-import { FormError } from '@/components/forms/form-error';
 import { PasswordField } from '@/components/forms/password-field';
-import { SubmitButton } from '@/components/forms/submit-button';
 import { useApiForm } from '@/components/forms/use-api-form';
 import { useFieldRules } from '@/components/forms/use-field-rules';
+import { FormFooter } from '@/components/settings/form-actions';
+import { SettingsCard } from '@/components/settings/settings-card';
 import { useChangePassword } from '@/lib/api/profile';
-import { AccountSection } from './account-section';
 
 const EMPTY_VALUES = { currentPassword: '', newPassword: '', confirmPassword: '' };
 
@@ -46,8 +45,8 @@ export function PasswordSection() {
   });
 
   return (
-    <AccountSection title={t('title')}>
-      <form onSubmit={onSubmit} noValidate className="flex max-w-xl flex-col gap-4">
+    <SettingsCard title={t('title')}>
+      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
         <PasswordField
           label={t('current')}
           autoComplete="current-password"
@@ -67,16 +66,14 @@ export function PasswordSection() {
           {...form.register('confirmPassword')}
           error={errors.confirmPassword?.message}
         />
-        <FormError error={submitError} />
-        {saved ? (
-          <p role="status" className="text-sm text-green-800 dark:text-green-300">
-            {t('saved')}
-          </p>
-        ) : null}
-        <SubmitButton pending={isSubmitting} className="sm:w-auto sm:self-start">
-          {t('submit')}
-        </SubmitButton>
+        <FormFooter
+          error={submitError}
+          pending={isSubmitting}
+          submitLabel={t('submit')}
+          savedLabel={t('saved')}
+          saved={saved}
+        />
       </form>
-    </AccountSection>
+    </SettingsCard>
   );
 }
