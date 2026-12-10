@@ -1,15 +1,13 @@
 import { gzipSync } from 'node:zlib';
 import { expect, test } from '@playwright/test';
+import { CUSTOMER_ORIGIN, openHostPage, OTHER_ORIGIN } from './host-page';
 import { expectNoSeriousViolations, locales, themes, WEB_ORIGIN } from './support';
 import {
-  CUSTOMER_ORIGIN,
   createConfiguredWidget,
   cspDirective,
   isCloseMessage,
-  OTHER_ORIGIN,
   postToEmbed,
   receivedMessages,
-  serveHostPage,
   UNKNOWN_PUBLIC_KEY,
 } from './widget-support';
 
@@ -22,9 +20,8 @@ test('RF-WID-02 an allowed page frames the embed and the panel shows the assista
   request,
 }) => {
   const widget = await createConfiguredWidget(request, ['customer.example']);
-  await serveHostPage(page, CUSTOMER_ORIGIN, widget.publicKey);
 
-  await page.goto(`${CUSTOMER_ORIGIN}/`);
+  await openHostPage(page, CUSTOMER_ORIGIN, widget.publicKey);
 
   const embed = page.frameLocator('#relaybird');
   await expect(embed.getByRole('heading', { level: 1, name: widget.assistantName })).toBeVisible();
@@ -36,9 +33,8 @@ test('SEG-07 a page outside the allowed domains cannot frame the embed', async (
   request,
 }) => {
   const widget = await createConfiguredWidget(request, ['customer.example']);
-  await serveHostPage(page, OTHER_ORIGIN, widget.publicKey);
 
-  await page.goto(`${OTHER_ORIGIN}/`);
+  await openHostPage(page, OTHER_ORIGIN, widget.publicKey);
   await page.waitForLoadState('load');
 
   await expect(page.locator('#relaybird')).toBeVisible();
@@ -106,11 +102,10 @@ test('RF-WID-03 the embed answers the loader handshake and talks only to its par
   request,
 }) => {
   const widget = await createConfiguredWidget(request, ['customer.example']);
-  await serveHostPage(page, CUSTOMER_ORIGIN, widget.publicKey);
   await page.addInitScript((width) => {
     Object.defineProperty(window.screen, 'width', { value: width });
   }, DESKTOP_SCREEN_WIDTH);
-  await page.goto(`${CUSTOMER_ORIGIN}/`);
+  await openHostPage(page, CUSTOMER_ORIGIN, widget.publicKey);
   const embed = page.frameLocator('#relaybird');
   await expect(embed.getByRole('heading', { level: 1 })).toBeVisible();
 

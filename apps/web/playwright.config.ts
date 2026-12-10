@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { HOST_RESOLVER_RULES } from './e2e/host-page';
 
 const PORT = 3100;
 const BASE_URL = `http://localhost:${PORT}`;
@@ -6,6 +7,7 @@ const MOBILE_SPEC = /.*\.mobile\.spec\.ts/;
 
 export default defineConfig({
   testDir: './e2e',
+  globalSetup: './e2e/host-page.ts',
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 2 : 0,
@@ -18,7 +20,10 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: {
+        ...devices['Desktop Chrome'],
+        launchOptions: { args: [`--host-resolver-rules=${HOST_RESOLVER_RULES}`] },
+      },
       testIgnore: MOBILE_SPEC,
     },
     {
