@@ -1,11 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { CUSTOMER_ORIGIN, openSnippetPage } from './host-page';
-import {
-  DEMO_QUESTION,
-  DEMO_SOURCE_TITLE,
-  demoPublicKey,
-  openLoaderPanel,
-} from './loader-support';
+import { DEMO_QUESTION, DEMO_SOURCE_TITLE, demoPublicKey, openLoaderPanel } from './loader-support';
 import { ANSWERABLE_QUESTION, uploadShippingNote } from './playground-support';
 import { expectNoSeriousViolations, locales, themes } from './support';
 import { askInEmbed, createConfiguredWidget, giveVisitorOwnAddress } from './widget-support';
