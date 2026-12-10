@@ -73,17 +73,28 @@ export function MembersTable({ organization, actorRole, members }: MembersTableP
                   <th
                     scope="row"
                     title={member.name}
-                    className={cn(textCellClassName, 'font-medium max-sm:col-start-1 max-sm:row-start-1 max-sm:max-w-none')}
+                    className={cn(
+                      textCellClassName,
+                      'font-medium max-sm:col-start-1 max-sm:row-start-1 max-sm:max-w-none',
+                    )}
                   >
                     {member.name}
                   </th>
                   <td
                     title={member.email}
-                    className={cn(textCellClassName, 'max-sm:text-muted-foreground max-sm:col-start-1 max-sm:row-start-2 max-sm:max-w-none')}
+                    className={cn(
+                      textCellClassName,
+                      'max-sm:text-muted-foreground max-sm:col-start-1 max-sm:row-start-2 max-sm:max-w-none',
+                    )}
                   >
                     {member.email}
                   </td>
-                  <td className={cn(cellClassName, 'max-sm:col-start-2 max-sm:row-span-2 max-sm:row-start-1')}>
+                  <td
+                    className={cn(
+                      cellClassName,
+                      'max-sm:col-start-2 max-sm:row-span-2 max-sm:row-start-1',
+                    )}
+                  >
                     {manageable ? (
                       <select
                         aria-label={t('roleOf', { name: member.name })}
@@ -107,13 +118,23 @@ export function MembersTable({ organization, actorRole, members }: MembersTableP
                       tRoles(member.role)
                     )}
                   </td>
-                  <td className={cn(cellClassName, 'max-sm:text-muted-foreground max-sm:col-start-1 max-sm:row-start-3 max-sm:mt-2')}>
+                  <td
+                    className={cn(
+                      cellClassName,
+                      'max-sm:text-muted-foreground max-sm:col-start-1 max-sm:row-start-3 max-sm:mt-2',
+                    )}
+                  >
                     {format.dateTime(new Date(member.joinedAt), {
                       dateStyle: 'medium',
                       timeZone: organization.timezone,
                     })}
                   </td>
-                  <td className={cn(cellClassName, 'text-right max-sm:col-start-2 max-sm:row-start-3 max-sm:mt-2')}>
+                  <td
+                    className={cn(
+                      cellClassName,
+                      'text-right max-sm:col-start-2 max-sm:row-start-3 max-sm:mt-2',
+                    )}
+                  >
                     {manageable ? (
                       <button
                         type="button"

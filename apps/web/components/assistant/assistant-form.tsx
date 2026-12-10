@@ -119,53 +119,53 @@ export function AssistantForm({ orgId, settings, canWrite }: AssistantFormProps)
         </div>
       </SettingsCard>
       <SettingsCard title={t('sections.answers')}>
-      <Field
-        label={t('similarityThreshold')}
-        hint={t('similarityThresholdHint')}
-        error={errors.similarityThreshold?.message}
-      >
-        {(control) => (
-          <div className="flex items-center gap-3">
-            <input
-              type="range"
-              min={THRESHOLD_MIN}
-              max={THRESHOLD_MAX}
-              step={THRESHOLD_STEP}
-              disabled={!canWrite}
-              {...control}
-              {...form.register('similarityThreshold', { valueAsNumber: true })}
-              className="accent-primary focus-visible:ring-ring min-h-11 flex-1 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:opacity-60"
-            />
-            <span aria-hidden="true" className="w-12 text-end text-sm font-medium tabular-nums">
-              {(values.similarityThreshold ?? settings.similarityThreshold).toFixed(
-                THRESHOLD_DIGITS,
-              )}
-            </span>
-          </div>
-        )}
-      </Field>
-      <CheckboxField
-        label={t('handoffEnabled')}
-        hint={t('handoffEnabledHint')}
-        disabled={!canWrite}
-        {...form.register('handoffEnabled')}
-      />
-      <TextAreaField
-        label={t('extraInstructions')}
-        hint={counter(values.extraInstructions, INSTRUCTIONS_MAX_LENGTH)}
-        rows={INSTRUCTIONS_ROWS}
-        disabled={!canWrite}
-        {...form.register('extraInstructions')}
-        error={errors.extraInstructions?.message}
-      />
-      <FormFooter
-        error={submitError}
-        pending={isSubmitting}
-        submitLabel={t('save')}
-        savedLabel={t('saved')}
-        saved={saved}
-        canSubmit={canWrite}
-      />
+        <Field
+          label={t('similarityThreshold')}
+          hint={t('similarityThresholdHint')}
+          error={errors.similarityThreshold?.message}
+        >
+          {(control) => (
+            <div className="flex items-center gap-3">
+              <input
+                type="range"
+                min={THRESHOLD_MIN}
+                max={THRESHOLD_MAX}
+                step={THRESHOLD_STEP}
+                disabled={!canWrite}
+                {...control}
+                {...form.register('similarityThreshold', { valueAsNumber: true })}
+                className="accent-primary focus-visible:ring-ring min-h-11 flex-1 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:opacity-60"
+              />
+              <span aria-hidden="true" className="w-12 text-end text-sm font-medium tabular-nums">
+                {(values.similarityThreshold ?? settings.similarityThreshold).toFixed(
+                  THRESHOLD_DIGITS,
+                )}
+              </span>
+            </div>
+          )}
+        </Field>
+        <CheckboxField
+          label={t('handoffEnabled')}
+          hint={t('handoffEnabledHint')}
+          disabled={!canWrite}
+          {...form.register('handoffEnabled')}
+        />
+        <TextAreaField
+          label={t('extraInstructions')}
+          hint={counter(values.extraInstructions, INSTRUCTIONS_MAX_LENGTH)}
+          rows={INSTRUCTIONS_ROWS}
+          disabled={!canWrite}
+          {...form.register('extraInstructions')}
+          error={errors.extraInstructions?.message}
+        />
+        <FormFooter
+          error={submitError}
+          pending={isSubmitting}
+          submitLabel={t('save')}
+          savedLabel={t('saved')}
+          saved={saved}
+          canSubmit={canWrite}
+        />
       </SettingsCard>
     </form>
   );

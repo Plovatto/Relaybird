@@ -60,7 +60,10 @@ function AuditEntries({
           onClick={() => void fetchNextPage()}
           disabled={isFetchingNextPage}
           aria-busy={isFetchingNextPage}
-          className={cn(secondaryButtonClassName, 'w-full self-start disabled:opacity-60 sm:w-auto')}
+          className={cn(
+            secondaryButtonClassName,
+            'w-full self-start disabled:opacity-60 sm:w-auto',
+          )}
         >
           {isFetchingNextPage ? t('loadingMore') : t('loadMore')}
         </button>

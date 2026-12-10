@@ -4,7 +4,10 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { ConfirmDialog } from '@/components/dialog/confirm-dialog';
 import { type Membership, useSession } from '@/components/session/session-context';
-import { dangerOutlineButtonClassName, settingsListClassName } from '@/components/settings/button-styles';
+import {
+  dangerOutlineButtonClassName,
+  settingsListClassName,
+} from '@/components/settings/button-styles';
 import { SettingsCard } from '@/components/settings/settings-card';
 import { useLeaveOrganization } from '@/lib/api/members';
 

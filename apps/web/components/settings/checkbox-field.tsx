@@ -14,7 +14,7 @@ export function CheckboxField({ label, hint, ...inputProps }: CheckboxFieldProps
         id={id}
         type="checkbox"
         aria-describedby={hintId}
-        className='accent-primary focus-visible:ring-ring mt-0.5 size-6 shrink-0 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:opacity-60'
+        className="accent-primary focus-visible:ring-ring mt-0.5 size-6 shrink-0 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:opacity-60"
       />
       <div>
         <label htmlFor={id} className="text-foreground block font-medium">

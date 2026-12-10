@@ -59,48 +59,48 @@ export function OrganizationForm({ organization, canWrite }: OrganizationFormPro
 
   return (
     <SettingsCard>
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
-      <TextField
-        label={t('name')}
-        autoComplete="organization"
-        disabled={!canWrite}
-        {...form.register('name')}
-        error={errors.name?.message}
-      />
-      <SelectField
-        label={t('timezone')}
-        disabled={!canWrite}
-        {...form.register('timezone')}
-        error={errors.timezone?.message}
-      >
-        {timeZones.map((zone) => (
-          <option key={zone} value={zone}>
-            {zone}
-          </option>
-        ))}
-      </SelectField>
-      <SelectField
-        label={t('defaultLocale')}
-        hint={t('defaultLocaleHint')}
-        disabled={!canWrite}
-        {...form.register('defaultLocale')}
-        error={errors.defaultLocale?.message}
-      >
-        {LOCALES.map((locale) => (
-          <option key={locale} value={locale}>
-            {t(`locales.${locale}`)}
-          </option>
-        ))}
-      </SelectField>
-      <FormFooter
-        error={submitError}
-        pending={isSubmitting}
-        submitLabel={t('save')}
-        savedLabel={t('saved')}
-        saved={saved}
-        canSubmit={canWrite}
-      />
-    </form>
+      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
+        <TextField
+          label={t('name')}
+          autoComplete="organization"
+          disabled={!canWrite}
+          {...form.register('name')}
+          error={errors.name?.message}
+        />
+        <SelectField
+          label={t('timezone')}
+          disabled={!canWrite}
+          {...form.register('timezone')}
+          error={errors.timezone?.message}
+        >
+          {timeZones.map((zone) => (
+            <option key={zone} value={zone}>
+              {zone}
+            </option>
+          ))}
+        </SelectField>
+        <SelectField
+          label={t('defaultLocale')}
+          hint={t('defaultLocaleHint')}
+          disabled={!canWrite}
+          {...form.register('defaultLocale')}
+          error={errors.defaultLocale?.message}
+        >
+          {LOCALES.map((locale) => (
+            <option key={locale} value={locale}>
+              {t(`locales.${locale}`)}
+            </option>
+          ))}
+        </SelectField>
+        <FormFooter
+          error={submitError}
+          pending={isSubmitting}
+          submitLabel={t('save')}
+          savedLabel={t('saved')}
+          saved={saved}
+          canSubmit={canWrite}
+        />
+      </form>
     </SettingsCard>
   );
 }

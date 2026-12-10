@@ -5,10 +5,7 @@ import { SubmitButton } from '@/components/forms/submit-button';
 
 function SavedMessage({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <p
-      role="status"
-      className="flex items-center gap-2 text-sm text-green-800 dark:text-green-300"
-    >
+    <p role="status" className="flex items-center gap-2 text-sm text-green-800 dark:text-green-300">
       <LuCheck aria-hidden="true" className="size-4 shrink-0" />
       <span>{children}</span>
     </p>

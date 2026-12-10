@@ -44,10 +44,7 @@ export function AuditTable({ events, timeZone }: AuditTableProps) {
           {events.map((event) => (
             <tr key={event.id}>
               <td className={cellClassName}>{t(`types.${AUDIT_EVENT_LABEL_KEYS[event.type]}`)}</td>
-              <td
-                title={event.actor?.name}
-                className={cn(cellClassName, 'max-w-32 truncate')}
-              >
+              <td title={event.actor?.name} className={cn(cellClassName, 'max-w-32 truncate')}>
                 {event.actor?.name ?? t('unknownActor')}
               </td>
               <td className={cn(cellClassName, 'min-w-32 break-all')}>{event.ip ?? t('noIp')}</td>

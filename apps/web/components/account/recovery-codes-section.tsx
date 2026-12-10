@@ -47,9 +47,7 @@ export function RecoveryCodesSection() {
         />
         <FormFooter error={submitError} pending={isSubmitting} submitLabel={t('submit')} />
       </form>
-      {codes ? (
-        <RecoveryCodes codes={codes} saved={saved} onSavedChange={setSaved} />
-      ) : null}
+      {codes ? <RecoveryCodes codes={codes} saved={saved} onSavedChange={setSaved} /> : null}
     </SettingsCard>
   );
 }
