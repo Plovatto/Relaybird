@@ -5,11 +5,10 @@ import { useEffect, useMemo, useState } from 'react';
 import { useWatch } from 'react-hook-form';
 import { z } from 'zod';
 import { MESSAGE_MAX_LENGTH } from '@/components/assistant/assistant-form';
-import { FormError } from '@/components/forms/form-error';
-import { SubmitButton } from '@/components/forms/submit-button';
 import { TextAreaField } from '@/components/forms/textarea-field';
 import { useApiForm } from '@/components/forms/use-api-form';
 import { useFieldRules } from '@/components/forms/use-field-rules';
+import { FormFooter } from '@/components/settings/form-actions';
 import { type AssistantSettings, useUpdateAssistantSettings } from '@/lib/api/assistant';
 
 const LOCALES = ['pt', 'en'] as const;
@@ -70,17 +69,14 @@ export function WelcomeForm({ orgId, assistant, canWrite, onDraftChange }: Welco
           error={errors.welcome?.[locale]?.message}
         />
       ))}
-      <FormError error={submitError} />
-      {saved ? (
-        <p role="status" className="text-sm text-green-800 dark:text-green-300">
-          {t('welcomeSaved')}
-        </p>
-      ) : null}
-      {canWrite ? (
-        <SubmitButton pending={isSubmitting} className="sm:w-auto sm:self-start">
-          {t('welcomeSave')}
-        </SubmitButton>
-      ) : null}
+      <FormFooter
+        error={submitError}
+        pending={isSubmitting}
+        submitLabel={t('welcomeSave')}
+        savedLabel={t('welcomeSaved')}
+        saved={saved}
+        canSubmit={canWrite}
+      />
     </form>
   );
 }
