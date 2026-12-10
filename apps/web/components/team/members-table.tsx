@@ -5,18 +5,21 @@ import { useState } from 'react';
 import { ConfirmDialog } from '@/components/dialog/confirm-dialog';
 import { FormError } from '@/components/forms/form-error';
 import { type Membership, useSession } from '@/components/session/session-context';
+import { dangerOutlineButtonClassName } from '@/components/settings/button-styles';
 import {
   type AssignableRole,
   type Member,
   useChangeMemberRole,
   useRemoveMember,
 } from '@/lib/api/members';
+import { cn } from '@/lib/cn';
 import { canManageMember } from '@/lib/members/can-manage-member';
 import { controlClassName } from './control-class-name';
 
 const ASSIGNABLE_ROLES: readonly AssignableRole[] = ['admin', 'agent'];
 
-const cellClassName = 'px-3 py-2 text-left align-middle';
+const cellClassName = 'min-w-0 px-3 py-2 text-left align-middle max-sm:p-0';
+const textCellClassName = cn(cellClassName, 'max-w-56 truncate');
 
 type MembersTableProps = Readonly<{
   organization: Membership['organization'];
@@ -36,10 +39,10 @@ export function MembersTable({ organization, actorRole, members }: MembersTableP
   return (
     <>
       <FormError error={changeRole.error} />
-      <div className="border-border overflow-x-auto rounded-xl border">
-        <table className="w-full text-sm">
+      <div className="border-border bg-card overflow-x-auto rounded-xl border">
+        <table className="w-full text-sm max-sm:block">
           <caption className="sr-only">{t('caption')}</caption>
-          <thead className="bg-muted text-muted-foreground">
+          <thead className="bg-muted text-muted-foreground max-sm:sr-only">
             <tr>
               <th scope="col" className={cellClassName}>
                 {t('name')}
@@ -58,17 +61,29 @@ export function MembersTable({ organization, actorRole, members }: MembersTableP
               </th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className="max-sm:block">
             {members.map((member) => {
               const manageable = canManageMember(actorRole, member.role, member.userId === user.id);
 
               return (
-                <tr key={member.id} className="border-border border-t">
-                  <th scope="row" className={`${cellClassName} font-medium`}>
+                <tr
+                  key={member.id}
+                  className="border-border border-t max-sm:grid max-sm:grid-cols-[minmax(0,1fr)_auto] max-sm:items-center max-sm:gap-x-3 max-sm:gap-y-1 max-sm:p-4"
+                >
+                  <th
+                    scope="row"
+                    title={member.name}
+                    className={cn(textCellClassName, 'font-medium max-sm:col-start-1 max-sm:row-start-1 max-sm:max-w-none')}
+                  >
                     {member.name}
                   </th>
-                  <td className={cellClassName}>{member.email}</td>
-                  <td className={cellClassName}>
+                  <td
+                    title={member.email}
+                    className={cn(textCellClassName, 'max-sm:text-muted-foreground max-sm:col-start-1 max-sm:row-start-2 max-sm:max-w-none')}
+                  >
+                    {member.email}
+                  </td>
+                  <td className={cn(cellClassName, 'max-sm:col-start-2 max-sm:row-span-2 max-sm:row-start-1')}>
                     {manageable ? (
                       <select
                         aria-label={t('roleOf', { name: member.name })}
@@ -92,19 +107,19 @@ export function MembersTable({ organization, actorRole, members }: MembersTableP
                       tRoles(member.role)
                     )}
                   </td>
-                  <td className={cellClassName}>
+                  <td className={cn(cellClassName, 'max-sm:text-muted-foreground max-sm:col-start-1 max-sm:row-start-3 max-sm:mt-2')}>
                     {format.dateTime(new Date(member.joinedAt), {
                       dateStyle: 'medium',
                       timeZone: organization.timezone,
                     })}
                   </td>
-                  <td className={`${cellClassName} text-right`}>
+                  <td className={cn(cellClassName, 'text-right max-sm:col-start-2 max-sm:row-start-3 max-sm:mt-2')}>
                     {manageable ? (
                       <button
                         type="button"
                         aria-label={t('removeNamed', { name: member.name })}
                         onClick={() => setRemoving(member)}
-                        className={`${controlClassName} font-medium text-red-700 dark:text-red-300`}
+                        className={dangerOutlineButtonClassName}
                       >
                         {t('remove')}
                       </button>
