@@ -1,5 +1,8 @@
 import { NextRequest } from 'next/server';
-import proxy from './proxy';
+import { unstable_doesMiddlewareMatch } from 'next/experimental/testing/server';
+import { embedConfig, PUBLIC_KEY } from '@/test-utils/widget-fixture';
+import { EMBED_CONFIG_HEADER, encodeForwardedConfig } from '@/lib/widget/forwarded-config';
+import proxy, { config } from './proxy';
 
 async function redirectLocationFor(acceptLanguage?: string) {
   const headers = acceptLanguage ? { 'accept-language': acceptLanguage } : undefined;
@@ -90,6 +93,37 @@ describe('proxy', () => {
       expect(response.headers.get('location')).toBeNull();
       expect(response.headers.get('set-cookie')).toBeNull();
       expect(response.status).toBe(200);
+    });
+
+    it('SEG-07 the matcher runs the proxy on every embed path, dotted or not', () => {
+      for (const path of ['/embed', '/embed/pk_live_abc', '/embed/a.b', '/embed/pk_live_abc/x.y']) {
+        expect(unstable_doesMiddlewareMatch({ config, url: `http://localhost:3000${path}` })).toBe(
+          true,
+        );
+      }
+      for (const path of ['/favicon.ico', '/_next/static/app.js', '/logo.png']) {
+        expect(unstable_doesMiddlewareMatch({ config, url: `http://localhost:3000${path}` })).toBe(
+          false,
+        );
+      }
+    });
+
+    it('SEG-07 a dotted embed path gets the embed csp, no-store and no forwarded config', async () => {
+      const forged = encodeForwardedConfig({ publicKey: PUBLIC_KEY, config: embedConfig() });
+
+      for (const path of ['/embed/a.b', `/embed/${PUBLIC_KEY}/.`]) {
+        const response = await proxy(
+          new NextRequest(`http://localhost:3000${path}`, {
+            headers: { [EMBED_CONFIG_HEADER]: forged },
+          }),
+        );
+
+        expect(response.headers.get('content-security-policy')).toMatch(
+          /frame-ancestors (\*|'none')/,
+        );
+        expect(response.headers.get('cache-control')).toBe('no-store');
+        expect(response.headers.get(`x-middleware-request-${EMBED_CONFIG_HEADER}`)).toBeNull();
+      }
     });
 
     it('SEG-07 only the embed routes leave the none frame-ancestors of the dashboard', async () => {
