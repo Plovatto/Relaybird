@@ -1,4 +1,4 @@
-import type { ConversationStatus, VisitorMessage } from './types';
+import type { ConversationStatus, FeedbackValue, VisitorMessage } from './types';
 
 export type PendingMessage = Readonly<{ clientId: string; content: string }>;
 
@@ -21,7 +21,9 @@ export type ChatAction =
   | Readonly<{ type: 'delta'; messageId: string; text: string }>
   | Readonly<{ type: 'done'; message: VisitorMessage }>
   | Readonly<{ type: 'typing'; isTyping: boolean }>
-  | Readonly<{ type: 'status'; status: ConversationStatus }>;
+  | Readonly<{ type: 'status'; status: ConversationStatus }>
+  | Readonly<{ type: 'feedback'; messageId: string; value: FeedbackValue | null }>
+  | Readonly<{ type: 'reset' }>;
 
 export const initialChatState: ChatState = {
   messages: [],
@@ -61,6 +63,7 @@ function streamingStub(messageId: string, text: string): VisitorMessage {
     citations: [],
     offerHandoff: false,
     canRate: false,
+    feedback: null,
     createdAt: '',
   };
 }
@@ -123,5 +126,14 @@ export function chatReducer(state: ChatState, action: ChatAction): ChatState {
       return { ...state, typing: action.isTyping };
     case 'status':
       return { ...state, status: action.status };
+    case 'feedback':
+      return {
+        ...state,
+        messages: state.messages.map((message) =>
+          message.id === action.messageId ? { ...message, feedback: action.value } : message,
+        ),
+      };
+    case 'reset':
+      return initialChatState;
   }
 }

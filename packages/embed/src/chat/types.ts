@@ -8,6 +8,12 @@ export type ConversationStatus = Schemas['SendWidgetMessageResponse']['status'];
 export type SendMessageBody = Schemas['SendWidgetMessageBody'];
 export type SendMessageResponse = Schemas['SendWidgetMessageResponse'];
 export type ConversationResponse = Schemas['WidgetConversationResponse'];
+export type FeedbackValue = NonNullable<VisitorMessage['feedback']>;
+export type FeedbackBody = Schemas['WidgetFeedbackBody'];
+export type HandoffBody = Schemas['WidgetHandoffBody'];
+export type HandoffReason = NonNullable<HandoffBody['reason']>;
+export type HandoffResponse = Schemas['WidgetHandoffResponse'];
+export type ContactBody = Schemas['WidgetContactBody'];
 export type SessionBody = Schemas['CreateVisitorSessionBody'];
 export type SessionResponse = Schemas['VisitorSessionResponse'];
 

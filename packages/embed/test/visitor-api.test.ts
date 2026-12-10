@@ -153,4 +153,45 @@ describe('visitor api', () => {
       code: 'INTERNAL_ERROR',
     });
   });
+
+  it('RF-AI-10 posts feedback, handoff, contact and close with both headers', async () => {
+    const { api, fetchImpl } = setup(() =>
+      jsonResponse({ status: 'waiting', agentsOnline: false }),
+    );
+
+    const handoff = await api.handoff('vt_abc', { reason: 'two_fallbacks' });
+    expect(handoff).toEqual({ status: 'waiting', agentsOnline: false });
+    expect(lastCall(fetchImpl).url).toBe(`${API_URL}/api/widget/handoff`);
+    expect(JSON.parse(String(lastCall(fetchImpl).init?.body))).toEqual({ reason: 'two_fallbacks' });
+
+    await api.feedback('vt_abc', { messageId: 'm1', value: null });
+    expect(lastCall(fetchImpl).url).toBe(`${API_URL}/api/widget/feedback`);
+    expect(JSON.parse(String(lastCall(fetchImpl).init?.body))).toEqual({
+      messageId: 'm1',
+      value: null,
+    });
+
+    await api.contact('vt_abc', { name: 'Maria', email: 'maria@example.com', consent: true });
+    expect(lastCall(fetchImpl).url).toBe(`${API_URL}/api/widget/contact`);
+
+    await api.close('vt_abc');
+    const { url, headers } = lastCall(fetchImpl);
+    expect(url).toBe(`${API_URL}/api/widget/close`);
+    expect(headers.get('authorization')).toBe('Bearer vt_abc');
+    expect(headers.get('x-relaybird-key')).toBe(PUBLIC_KEY);
+  });
+
+  it('RN-27 maps CONSENT_REQUIRED and refuses a malformed handoff answer', async () => {
+    const refused = setup(() => jsonResponse({ code: 'CONSENT_REQUIRED' }, 400));
+    await expect(
+      refused.api.contact('vt_abc', { name: 'Maria', email: 'maria@example.com', consent: false }),
+    ).rejects.toMatchObject({ code: 'CONSENT_REQUIRED' });
+
+    const malformed = setup(() => jsonResponse({ status: 'waiting' }));
+    await expect(
+      malformed.api.handoff('vt_abc', { reason: 'visitor_request' }),
+    ).rejects.toMatchObject({
+      code: 'INTERNAL_ERROR',
+    });
+  });
 });

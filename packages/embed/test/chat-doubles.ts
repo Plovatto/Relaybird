@@ -55,6 +55,10 @@ export function fakeApi(overrides: Partial<VisitorApi> = {}): VisitorApi {
         status: 'ai' as const,
       }),
     ),
+    feedback: vi.fn(() => Promise.resolve()),
+    handoff: vi.fn(() => Promise.resolve({ status: 'waiting' as const, agentsOnline: true })),
+    contact: vi.fn(() => Promise.resolve()),
+    close: vi.fn(() => Promise.resolve()),
     ...overrides,
   };
 }

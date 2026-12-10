@@ -4,7 +4,13 @@ import { chatReducer, initialChatState } from './chat-state';
 import { newClientId } from './client-id';
 import { connectLazily, type SocketConnector } from './lazy-socket';
 import { createTokenStore, type TokenStore } from './token-store';
-import { MESSAGE_MAX_LENGTH } from './types';
+import {
+  MESSAGE_MAX_LENGTH,
+  type ContactBody,
+  type FeedbackValue,
+  type HandoffReason,
+  type HandoffResponse,
+} from './types';
 import { createVisitorApi, type VisitorApi } from './visitor-api';
 import {
   codeOf,
@@ -73,12 +79,26 @@ export function useChat({
   const [state, dispatch] = useReducer(chatReducer, initialChatState);
   const [error, setError] = useState<ChatError | null>(null);
   const [unavailable, setUnavailable] = useState(false);
+  const [agentsOnline, setAgentsOnline] = useState<boolean | null>(null);
+  const [contactSaved, setContactSaved] = useState(false);
   const socketRef = useRef<Promise<VisitorSocket | null> | null>(null);
   const queueRef = useRef<Promise<unknown>>(Promise.resolve());
   const onIncomingRef = useRef(onIncoming);
   onIncomingRef.current = onIncoming;
   const getPageRef = useRef(getPage);
   getPageRef.current = getPage;
+
+  const reportFailure = useCallback((failure: unknown) => {
+    const code = codeOf(failure);
+    if (code === WIDGET_DISABLED) {
+      setUnavailable(true);
+      return;
+    }
+    setError({
+      code,
+      retryAfterSeconds: failure instanceof VisitorError ? failure.retryAfterSeconds : undefined,
+    });
+  }, []);
 
   const store = useMemo(() => tokenStore ?? createTokenStore(publicKey), [tokenStore, publicKey]);
   const client = useMemo(
@@ -233,24 +253,97 @@ export function useChat({
           return true;
         } catch (failure) {
           dispatch({ type: 'rejected', clientId });
-          const code = codeOf(failure);
-          if (code === WIDGET_DISABLED) {
-            setUnavailable(true);
-          } else {
-            setError({
-              code,
-              retryAfterSeconds:
-                failure instanceof VisitorError ? failure.retryAfterSeconds : undefined,
-            });
-          }
+          reportFailure(failure);
           return false;
         }
       });
       queueRef.current = run;
       return run;
     },
-    [deliver],
+    [deliver, reportFailure],
   );
+
+  const withSession = useCallback(
+    async <T>(run: (visitorApi: VisitorApi, token: string) => Promise<T>): Promise<T> => {
+      const token = store.get();
+      if (!client || !token) throw new VisitorError(SESSION_INVALID);
+      try {
+        return await run(client, token);
+      } catch (failure) {
+        if (codeOf(failure) === SESSION_INVALID) dropSession();
+        throw failure;
+      }
+    },
+    [store, client, dropSession],
+  );
+
+  const rate = useCallback(
+    async (messageId: string, value: FeedbackValue): Promise<void> => {
+      const previous = state.messages.find((message) => message.id === messageId)?.feedback ?? null;
+      const next = previous === value ? null : value;
+      setError(null);
+      dispatch({ type: 'feedback', messageId, value: next });
+      try {
+        await withSession((visitorApi, token) =>
+          visitorApi.feedback(token, { messageId, value: next }),
+        );
+      } catch (failure) {
+        dispatch({ type: 'feedback', messageId, value: previous });
+        reportFailure(failure);
+      }
+    },
+    [state.messages, withSession, reportFailure],
+  );
+
+  const requestHandoff = useCallback(
+    async (reason: HandoffReason): Promise<HandoffResponse | null> => {
+      setError(null);
+      try {
+        const handoff = await withSession((visitorApi, token) =>
+          visitorApi.handoff(token, { reason }),
+        );
+        setAgentsOnline(handoff.agentsOnline);
+        dispatch({ type: 'status', status: handoff.status });
+        return handoff;
+      } catch (failure) {
+        reportFailure(failure);
+        return null;
+      }
+    },
+    [withSession, reportFailure],
+  );
+
+  const saveContact = useCallback(
+    async (contact: ContactBody): Promise<string | null> => {
+      try {
+        await withSession((visitorApi, token) => visitorApi.contact(token, contact));
+        setContactSaved(true);
+        return null;
+      } catch (failure) {
+        return codeOf(failure);
+      }
+    },
+    [withSession],
+  );
+
+  const closeConversation = useCallback(async (): Promise<boolean> => {
+    setError(null);
+    try {
+      await withSession((visitorApi, token) => visitorApi.close(token));
+      dispatch({ type: 'status', status: 'closed' });
+      return true;
+    } catch (failure) {
+      reportFailure(failure);
+      return false;
+    }
+  }, [withSession, reportFailure]);
+
+  const startNewConversation = useCallback(() => {
+    dispatch({ type: 'reset' });
+    setAgentsOnline(null);
+    setContactSaved(false);
+    setError(null);
+  }, []);
 
   useEffect(() => {
     const token = store.get();
@@ -279,6 +372,13 @@ export function useChat({
     status: state.status,
     error,
     unavailable,
+    agentsOnline,
+    contactSaved,
     sendMessage,
+    rate,
+    requestHandoff,
+    saveContact,
+    closeConversation,
+    startNewConversation,
   };
 }
