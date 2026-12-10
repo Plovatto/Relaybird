@@ -29,6 +29,52 @@ describe('buildCsp', () => {
     );
   });
 
+  it('SEG-07 the embed CSP lists only the given frame ancestors', () => {
+    const csp = buildCsp({
+      nonce: 'abc',
+      isDev: false,
+      frameAncestors: ['customer.example', '*.shop.example', 'http://localhost:*'],
+    });
+
+    expect(directive(csp, 'frame-ancestors')).toBe(
+      'frame-ancestors customer.example *.shop.example http://localhost:*',
+    );
+  });
+
+  it('SEG-07 frame ancestors that could inject directives are dropped', () => {
+    const csp = buildCsp({
+      nonce: 'abc',
+      isDev: false,
+      frameAncestors: [
+        'ok.example',
+        "evil.example; script-src 'unsafe-inline'",
+        'a.example b.example',
+        '',
+      ],
+    });
+
+    expect(directive(csp, 'frame-ancestors')).toBe('frame-ancestors ok.example');
+    expect(csp).not.toContain('unsafe-inline');
+  });
+
+  it('SEG-07 an empty or fully invalid frame ancestor list falls back to none', () => {
+    expect(
+      directive(buildCsp({ nonce: 'abc', isDev: false, frameAncestors: [] }), 'frame-ancestors'),
+    ).toBe("frame-ancestors 'none'");
+    expect(
+      directive(
+        buildCsp({ nonce: 'abc', isDev: false, frameAncestors: ["'self'", 'bad;host'] }),
+        'frame-ancestors',
+      ),
+    ).toBe("frame-ancestors 'none'");
+  });
+
+  it('SEG-07 none never mixes with host sources', () => {
+    const csp = buildCsp({ nonce: 'abc', isDev: false, frameAncestors: ["'none'", 'ok.example'] });
+
+    expect(directive(csp, 'frame-ancestors')).toBe('frame-ancestors ok.example');
+  });
+
   it('allows unsafe-eval only in development', () => {
     expect(directive(buildCsp({ nonce: 'abc', isDev: true }), 'script-src')).toContain(
       "'unsafe-eval'",
