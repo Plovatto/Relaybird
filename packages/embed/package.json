@@ -24,7 +24,8 @@
   },
   "dependencies": {
     "@relaybird/loader": "*",
-    "preact": "^11.3.0"
+    "preact": "^11.3.0",
+    "socket.io-client": "^4.8.4"
   },
   "devDependencies": {
     "@relaybird/api-types": "*",
