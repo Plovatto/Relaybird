@@ -9,7 +9,7 @@ export type WidgetSettings = components['schemas']['WidgetSettings'];
 export type WidgetSettingsBody = components['schemas']['WidgetSettingsBody'];
 export type WidgetInstallation = WidgetSettings['installations'][number];
 
-export const widgetKey = (orgId: string) => [orgId, 'widget'] as const;
+const widgetKey = (orgId: string) => [orgId, 'widget'] as const;
 
 export function useWidgetSettings(orgId: string) {
   return useQuery({

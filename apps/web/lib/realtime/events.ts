@@ -4,9 +4,9 @@ export const STAFF_NAMESPACE = '/staff';
 
 export const ORG_JOIN_EVENT = 'org:join';
 
-export const DOCUMENT_STATUS_VALUES = ['queued', 'processing', 'ready', 'failed'] as const;
+const DOCUMENT_STATUS_VALUES = ['queued', 'processing', 'ready', 'failed'] as const;
 
-export const DOCUMENT_ERROR_CODE_VALUES = [
+const DOCUMENT_ERROR_CODE_VALUES = [
   'DOCUMENT_NO_TEXT',
   'DOCUMENT_ENCRYPTED',
   'DOCUMENT_TOO_LARGE',
@@ -25,7 +25,7 @@ const documentStatusSchema = z.object({
 
 const memberRemovedSchema = z.object({ orgId: z.string().min(1) });
 
-export const realtimeEventSchemas = {
+const realtimeEventSchemas = {
   'document:status': documentStatusSchema,
   'member:removed': memberRemovedSchema,
 } as const;
@@ -53,5 +53,3 @@ export const orgJoinAckSchema = z.discriminatedUnion('ok', [
     code: z.enum(['VALIDATION_FAILED', 'NOT_FOUND', 'RATE_LIMITED', 'INTERNAL_ERROR']),
   }),
 ]);
-
-export type OrgJoinAck = z.infer<typeof orgJoinAckSchema>;

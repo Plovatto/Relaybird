@@ -5,9 +5,9 @@ import { useQuery } from '@tanstack/react-query';
 import { apiClient } from './client';
 import { unwrap } from './unwrap';
 
-export type HealthResponse = components['schemas']['HealthResponse'];
+type HealthResponse = components['schemas']['HealthResponse'];
 
-export const HEALTH_QUERY_KEY = ['health'] as const;
+const HEALTH_QUERY_KEY = ['health'] as const;
 
 const SERVICE_UNAVAILABLE = 503;
 

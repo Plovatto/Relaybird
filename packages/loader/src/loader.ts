@@ -11,7 +11,7 @@ import { buildUi, el } from './ui';
 
 declare const RELAYBIRD_API_URL: string;
 
-export interface RelaybirdApi {
+interface RelaybirdApi {
   open(): void;
   close(): void;
   toggle(): void;

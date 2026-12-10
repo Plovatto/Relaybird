@@ -6,7 +6,7 @@ import {
   type ResizeMode,
 } from '@relaybird/loader/protocol';
 
-export const FULL_SCREEN_BELOW_PX = 480;
+const FULL_SCREEN_BELOW_PX = 480;
 
 export type BridgeTarget = Readonly<{
   postMessage: (message: unknown, targetOrigin: string) => void;
@@ -16,7 +16,7 @@ export type BridgeEvent = Readonly<{ source: unknown; origin: string; data: unkn
 
 export type BridgeInit = Readonly<{ origin: string; pageUrl: string }>;
 
-export type BridgeHandlers = Readonly<{
+type BridgeHandlers = Readonly<{
   onInit?: (init: BridgeInit) => void;
   onOpen?: () => void;
   onClose?: () => void;

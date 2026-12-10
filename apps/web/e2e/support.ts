@@ -72,7 +72,7 @@ export async function createInvite(
   return { url, token };
 }
 
-export async function acceptInvite(request: APIRequestContext, token: string) {
+async function acceptInvite(request: APIRequestContext, token: string) {
   const response = await postJson(request, `/api/invites/${token}/accept`);
   expect(response.status()).toBe(200);
 }

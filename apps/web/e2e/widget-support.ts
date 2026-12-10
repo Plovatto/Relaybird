@@ -84,7 +84,7 @@ export function isCloseMessage(message: unknown): boolean {
   return JSON.stringify(message) === JSON.stringify({ source: 'relaybird', type: 'close' });
 }
 
-export const EMBED_COMPOSER_LABELS = { en: 'Your message', pt: 'Sua mensagem' } as const;
+const EMBED_COMPOSER_LABELS = { en: 'Your message', pt: 'Sua mensagem' } as const;
 
 export async function askInEmbed(
   scope: Page | FrameLocator | Frame,

@@ -1,8 +1,8 @@
 import { ApiError } from './api-error';
 
-export const FAQ_CSV_COLUMNS = ['question', 'answer', 'file'] as const;
+const FAQ_CSV_COLUMNS = ['question', 'answer', 'file'] as const;
 
-export const FAQ_CSV_REASONS = [
+const FAQ_CSV_REASONS = [
   'missing_column',
   'empty',
   'too_long',
@@ -11,7 +11,7 @@ export const FAQ_CSV_REASONS = [
   'malformed',
 ] as const;
 
-export type FaqCsvRowError = Readonly<{
+type FaqCsvRowError = Readonly<{
   row: number;
   column: (typeof FAQ_CSV_COLUMNS)[number];
   reason: (typeof FAQ_CSV_REASONS)[number];
