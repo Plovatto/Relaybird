@@ -12,6 +12,19 @@ export const HOST_RESOLVER_RULES = HOST_PAGE_HOSTS.map(
   (host) => `MAP ${host} 127.0.0.1:${HOST_PAGE_PORT}`,
 ).join(', ');
 
+const SNIPPET_PATH = '/snippet';
+
+export function snippetPageHtml(publicKey: string): string {
+  const safeKey = publicKey.replace(/[^A-Za-z0-9_]/g, '');
+  return `<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Customer site</title></head>
+<body>
+<script async src="${WEB_ORIGIN}/widget.js" data-key="${safeKey}"></script>
+</body>
+</html>`;
+}
+
 export function hostPageHtml(): string {
   return `<!doctype html>
 <html lang="en">
@@ -45,21 +58,39 @@ document.body.append(frame);
 </html>`;
 }
 
-export async function openHostPage(page: Page, origin: string, publicKey: string) {
+function pageHtmlFor(url: URL): string {
+  return url.pathname === SNIPPET_PATH
+    ? snippetPageHtml(url.searchParams.get('key') ?? '')
+    : hostPageHtml();
+}
+
+async function routeHostPages(page: Page, origin: string) {
   if (page.context().browser()?.browserType().name() !== 'chromium') {
     await page.route(
       (url) => url.origin === origin,
-      (route) => route.fulfill({ contentType: 'text/html', body: hostPageHtml() }),
+      (route) =>
+        route.fulfill({
+          contentType: 'text/html',
+          body: pageHtmlFor(new URL(route.request().url())),
+        }),
     );
   }
+}
+
+export async function openHostPage(page: Page, origin: string, publicKey: string) {
+  await routeHostPages(page, origin);
   await page.goto(`${origin}/?key=${encodeURIComponent(publicKey)}`);
 }
 
+export async function openSnippetPage(page: Page, origin: string, publicKey: string) {
+  await routeHostPages(page, origin);
+  await page.goto(`${origin}${SNIPPET_PATH}?key=${encodeURIComponent(publicKey)}`);
+}
+
 export default async function startHostPageServer() {
-  const body = hostPageHtml();
-  const server = createServer((_request, response) => {
+  const server = createServer((request, response) => {
     response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
-    response.end(body);
+    response.end(pageHtmlFor(new URL(request.url ?? '/', 'http://localhost')));
   });
   await new Promise<void>((resolve) => server.listen(HOST_PAGE_PORT, '127.0.0.1', resolve));
   return () => new Promise<void>((resolve) => server.close(() => resolve()));
