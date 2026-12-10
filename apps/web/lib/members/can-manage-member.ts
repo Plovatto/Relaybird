@@ -1,4 +1,4 @@
-import type { Membership } from '@/components/session/session-context';
+import type { Membership } from '@/lib/api/use-me';
 
 type Role = Membership['role'];
 
