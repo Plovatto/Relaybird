@@ -43,7 +43,7 @@ export function InviteLink({ url }: InviteLinkProps) {
         ) : (
           <LuClipboardCopy aria-hidden="true" className="size-4" />
         )}
-        {t('copy')}
+        <span>{t('copy')}</span>
       </button>
       <p role="status" className="text-muted-foreground min-h-5 text-sm">
         {copied ? t('copied') : copyFailed ? t('copyFailed') : ''}

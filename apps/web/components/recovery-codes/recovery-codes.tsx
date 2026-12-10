@@ -55,7 +55,7 @@ export function RecoveryCodes({ codes, saved, onSavedChange, className }: Recove
           ) : (
             <LuClipboardCopy aria-hidden="true" className="size-4" />
           )}
-          {t('copy')}
+          <span>{t('copy')}</span>
         </button>
         <button
           type="button"
