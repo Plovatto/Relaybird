@@ -12,9 +12,10 @@ vi.mock('@/i18n/navigation', async () => {
   return { ...navigationMock, useRouter: () => ({ push }) };
 });
 
-vi.mock('@/lib/api/client', () => ({ apiClient: { POST: vi.fn() } }));
+vi.mock('@/lib/api/client', () => ({ apiClient: { POST: vi.fn(), PATCH: vi.fn() } }));
 
 const post = vi.mocked(apiClient.POST) as unknown as ReturnType<typeof vi.fn>;
+const patch = vi.mocked(apiClient.PATCH) as unknown as ReturnType<typeof vi.fn>;
 
 function recoverResponse(remainingCodes: number, locale: 'en' | 'pt' = 'en') {
   return {
@@ -49,6 +50,8 @@ describe('RecoverFlow', () => {
   beforeEach(() => {
     post.mockReset();
     push.mockReset();
+    patch.mockReset();
+    patch.mockResolvedValue({ data: {}, response: new Response(null, { status: 200 }) });
   });
 
   it('requires every field', async () => {
@@ -86,7 +89,7 @@ describe('RecoverFlow', () => {
     });
   });
 
-  it('RF-AUTH-07 shows the remaining codes and continues to the app in the profile locale', async () => {
+  it('RF-AUTH-07 shows the remaining codes and continues to the app in the page locale and saves it (#96)', async () => {
     post.mockResolvedValue(recoverResponse(7, 'pt'));
     renderFlow();
 
@@ -98,7 +101,8 @@ describe('RecoverFlow', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
 
-    expect(push).toHaveBeenCalledWith('/app', { locale: 'pt' });
+    await waitFor(() => expect(push).toHaveBeenCalledWith('/app'));
+    expect(patch).toHaveBeenCalledWith('/api/me', { body: { locale: 'en' } });
   });
 
   it('RF-AUTH-07 continues to the safe next path', async () => {
@@ -108,7 +112,8 @@ describe('RecoverFlow', () => {
     fillAndSubmit();
     fireEvent.click(await screen.findByRole('button', { name: 'Continue' }));
 
-    expect(push).toHaveBeenCalledWith('/app/account', { locale: 'en' });
+    await waitFor(() => expect(push).toHaveBeenCalledWith('/app/account'));
+    expect(patch).not.toHaveBeenCalled();
   });
 
   it('RF-AUTH-07 does not warn while 3 codes remain', async () => {

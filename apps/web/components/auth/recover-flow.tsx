@@ -6,6 +6,7 @@ import { LuTriangleAlert } from 'react-icons/lu';
 import { Link, useRouter } from '@/i18n/navigation';
 import { authLinkClass, primaryActionClass } from './auth-styles';
 import { RecoverForm, type RecoverResult } from './recover-form';
+import { useSyncProfileLocale } from './use-sync-profile-locale';
 
 const CONTINUE_PATH = '/app';
 const NEW_CODES_PATH = '/app/account';
@@ -18,12 +19,18 @@ type RecoverFlowProps = Readonly<{
 export function RecoverFlow({ next }: RecoverFlowProps) {
   const t = useTranslations('Auth');
   const router = useRouter();
+  const syncProfileLocale = useSyncProfileLocale();
   const [result, setResult] = useState<RecoverResult | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     headingRef.current?.focus();
   }, [result]);
+
+  async function continueToApp(profileLocale: 'pt' | 'en') {
+    await syncProfileLocale(profileLocale);
+    router.push(next ?? CONTINUE_PATH);
+  }
 
   if (result) {
     const low = result.remainingCodes <= LOW_CODES_THRESHOLD;
@@ -58,7 +65,7 @@ export function RecoverFlow({ next }: RecoverFlowProps) {
         ) : null}
         <button
           type="button"
-          onClick={() => router.push(next ?? CONTINUE_PATH, { locale: result.locale })}
+          onClick={() => void continueToApp(result.locale)}
           className={primaryActionClass}
         >
           {t('continue')}
