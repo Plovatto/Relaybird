@@ -1,3 +1,4 @@
+import { randomInt } from 'node:crypto';
 import { type APIRequestContext, expect, type FrameLocator, type Page } from '@playwright/test';
 import { API_URL, createAccount, currentOrganizationId, type locales, WEB_ORIGIN } from './support';
 
@@ -41,6 +42,13 @@ export async function createConfiguredWidget(
   expect(config.ok()).toBe(true);
   const { assistantName, organizationName } = (await config.json()) as PublicConfig;
   return { publicKey, assistantName, organizationName };
+}
+
+export async function giveVisitorOwnAddress(page: Page) {
+  const address = `10.${randomInt(256)}.${randomInt(256)}.${randomInt(256)}`;
+  await page.route(`${API_URL}/api/widget/sessions`, (route) =>
+    route.continue({ headers: { ...route.request().headers(), 'x-forwarded-for': address } }),
+  );
 }
 
 export async function postToEmbed(page: Page, message: object) {

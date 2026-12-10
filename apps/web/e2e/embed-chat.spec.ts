@@ -2,7 +2,12 @@ import { expect, test } from '@playwright/test';
 import { CUSTOMER_ORIGIN, openHostPage } from './host-page';
 import { ANSWERABLE_QUESTION, SHIPPING_SENTENCE, uploadShippingNote } from './playground-support';
 import { expectNoSeriousViolations, locales, themes } from './support';
-import { askInEmbed, createConfiguredWidget, receivedMessages } from './widget-support';
+import {
+  askInEmbed,
+  createConfiguredWidget,
+  giveVisitorOwnAddress,
+  receivedMessages,
+} from './widget-support';
 
 const SOCKET_CHUNK = /\/embed-[\w-]+\.js$/;
 
@@ -12,6 +17,7 @@ test('RF-WID-05 the visitor gets an answer with a source on an allowed page', as
 }) => {
   const widget = await createConfiguredWidget(request, ['customer.example']);
   await uploadShippingNote(request);
+  await giveVisitorOwnAddress(page);
   await openHostPage(page, CUSTOMER_ORIGIN, widget.publicKey);
   const embed = page.frameLocator('#relaybird');
   await expect(embed.getByRole('heading', { level: 1, name: widget.assistantName })).toBeVisible();
@@ -42,6 +48,7 @@ test('RF-WID-04 a reloaded page restores the conversation without a new session'
 }) => {
   const widget = await createConfiguredWidget(request, ['customer.example']);
   await uploadShippingNote(request);
+  await giveVisitorOwnAddress(page);
   await openHostPage(page, CUSTOMER_ORIGIN, widget.publicKey);
   await askInEmbed(page.frameLocator('#relaybird'), 'en', ANSWERABLE_QUESTION);
   await expect(
@@ -74,6 +81,7 @@ for (const locale of locales) {
         await page.emulateMedia({ colorScheme: theme });
         const widget = await createConfiguredWidget(request, ['customer.example']);
         await uploadShippingNote(request);
+        await giveVisitorOwnAddress(page);
         await page.goto(`/embed/${widget.publicKey}`);
 
         await askInEmbed(page, locale, ANSWERABLE_QUESTION);
