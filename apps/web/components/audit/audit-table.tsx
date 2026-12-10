@@ -2,6 +2,7 @@
 
 import { useFormatter, useTranslations } from 'next-intl';
 import type { AuditEvent } from '@/lib/api/audit';
+import { cn } from '@/lib/cn';
 import { AUDIT_EVENT_LABEL_KEYS } from './audit-event-types';
 
 type AuditTableProps = Readonly<{
@@ -43,9 +44,11 @@ export function AuditTable({ events, timeZone }: AuditTableProps) {
           {events.map((event) => (
             <tr key={event.id}>
               <td className={cellClassName}>{t(`types.${AUDIT_EVENT_LABEL_KEYS[event.type]}`)}</td>
-              <td className={cellClassName}>{event.actor?.name ?? t('unknownActor')}</td>
-              <td className={cellClassName}>{event.ip ?? t('noIp')}</td>
-              <td className={cellClassName}>
+              <td title={event.actor?.name} className={cn(cellClassName, 'max-w-32 truncate')}>
+                {event.actor?.name ?? t('unknownActor')}
+              </td>
+              <td className={cn(cellClassName, 'min-w-32 break-all')}>{event.ip ?? t('noIp')}</td>
+              <td className={cn(cellClassName, 'whitespace-nowrap')}>
                 <time dateTime={event.createdAt}>
                   {format.dateTime(new Date(event.createdAt), {
                     dateStyle: 'medium',

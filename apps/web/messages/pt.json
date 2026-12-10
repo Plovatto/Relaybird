@@ -187,6 +187,7 @@
   },
   "OrganizationSettings": {
     "title": "Organização",
+    "description": "Nome, fuso horário e idioma padrão da sua organização.",
     "name": "Nome da organização",
     "timezone": "Fuso horário",
     "defaultLocale": "Idioma padrão do assistente",
@@ -200,6 +201,7 @@
   },
   "AssistantSettings": {
     "title": "Assistente",
+    "description": "Como o assistente se apresenta, fala e decide quando responder.",
     "name": "Nome do assistente",
     "tone": "Tom de voz",
     "toneHint": "Como o assistente redige as respostas.",
@@ -222,11 +224,17 @@
     "handoffEnabledHint": "Permite que o visitante peça uma pessoa quando o assistente não puder ajudar.",
     "extraInstructions": "Instruções extras (opcional)",
     "counter": "{count} de {max} caracteres",
+    "sections": {
+      "identity": "Identidade",
+      "messages": "Mensagens",
+      "answers": "Respostas"
+    },
     "save": "Salvar alterações",
     "saved": "Alterações salvas."
   },
   "WidgetSettings": {
     "title": "Widget de chat",
+    "description": "Personalize o widget, veja a prévia ao vivo e instale no seu site.",
     "appearanceTitle": "Aparência e acesso",
     "color": "Cor",
     "colorPicker": "Escolher uma cor",
@@ -413,6 +421,7 @@
   },
   "Team": {
     "title": "Equipe",
+    "description": "Membros da organização, seus papéis e os convites pendentes.",
     "caption": "Membros da organização",
     "name": "Nome",
     "email": "E-mail",
@@ -671,6 +680,7 @@
   },
   "Account": {
     "title": "Minha conta",
+    "description": "Seu perfil, a segurança e as organizações a que você pertence.",
     "profile": {
       "title": "Perfil",
       "name": "Nome",

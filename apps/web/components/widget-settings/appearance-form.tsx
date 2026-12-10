@@ -1,13 +1,13 @@
 'use client';
 
 import { useFormatter, useTranslations } from 'next-intl';
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useWatch } from 'react-hook-form';
-import { FormError } from '@/components/forms/form-error';
 import { SelectField } from '@/components/forms/select-field';
-import { SubmitButton } from '@/components/forms/submit-button';
 import { TextField } from '@/components/forms/text-field';
 import { useApiForm } from '@/components/forms/use-api-form';
+import { CheckboxField } from '@/components/settings/checkbox-field';
+import { FormFooter } from '@/components/settings/form-actions';
 import { type WidgetSettings, useSaveWidgetSettings } from '@/lib/api/widget';
 import {
   type AppearanceValues,
@@ -45,8 +45,6 @@ export function AppearanceForm({
   const schema = useAppearanceSchema();
   const save = useSaveWidgetSettings(orgId);
   const [saved, setSaved] = useState(false);
-  const badgeId = useId();
-  const testModeId = useId();
 
   const { form, submit, submitError } = useApiForm(schema, {
     defaultValues: toAppearanceValues(settings, canHideBadge),
@@ -103,50 +101,24 @@ export function AppearanceForm({
         error={errors.launcherLabel?.message}
       />
       <DomainsField form={form} />
-      <div className="flex items-start gap-3 text-sm">
-        <input
-          id={testModeId}
-          type="checkbox"
-          aria-describedby={`${testModeId}-hint`}
-          {...form.register('testMode')}
-          className="accent-primary focus-visible:ring-ring mt-0.5 size-5 shrink-0 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
-        />
-        <div>
-          <label htmlFor={testModeId} className="text-foreground block font-medium">
-            {t('testMode')}
-          </label>
-          <p id={`${testModeId}-hint`} className="text-muted-foreground">
-            {t('testModeHint')}
-          </p>
-        </div>
-      </div>
-      <div className="flex items-start gap-3 text-sm">
-        <input
-          id={badgeId}
-          type="checkbox"
-          aria-describedby={`${badgeId}-hint`}
-          disabled={!canHideBadge}
-          {...(canHideBadge ? form.register('hideBadge') : { checked: false })}
-          className="accent-primary focus-visible:ring-ring mt-0.5 size-5 shrink-0 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:opacity-60"
-        />
-        <div>
-          <label htmlFor={badgeId} className="text-foreground block font-medium">
-            {t('hideBadge')}
-          </label>
-          <p id={`${badgeId}-hint`} className="text-muted-foreground">
-            {canHideBadge ? t('hideBadgeHint') : t('hideBadgeFree')}
-          </p>
-        </div>
-      </div>
-      <FormError error={submitError} />
-      {saved ? (
-        <p role="status" className="text-sm text-green-800 dark:text-green-300">
-          {t('saved')}
-        </p>
-      ) : null}
-      <SubmitButton pending={isSubmitting} className="sm:w-auto sm:self-start">
-        {t('save')}
-      </SubmitButton>
+      <CheckboxField
+        label={t('testMode')}
+        hint={t('testModeHint')}
+        {...form.register('testMode')}
+      />
+      <CheckboxField
+        label={t('hideBadge')}
+        hint={canHideBadge ? t('hideBadgeHint') : t('hideBadgeFree')}
+        disabled={!canHideBadge}
+        {...(canHideBadge ? form.register('hideBadge') : { checked: false })}
+      />
+      <FormFooter
+        error={submitError}
+        pending={isSubmitting}
+        submitLabel={t('save')}
+        savedLabel={t('saved')}
+        saved={saved}
+      />
     </form>
   );
 }

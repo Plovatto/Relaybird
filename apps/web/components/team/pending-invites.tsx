@@ -4,12 +4,16 @@ import { useFormatter, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { ConfirmDialog } from '@/components/dialog/confirm-dialog';
 import type { Membership } from '@/components/session/session-context';
+import {
+  dangerOutlineButtonClassName,
+  settingsListClassName,
+} from '@/components/settings/button-styles';
 import { EmptyState } from '@/components/states/empty-state';
 import { ErrorState } from '@/components/states/error-state';
 import { Skeleton } from '@/components/states/skeleton';
 import { type Invite, useInvites, useRevokeInvite } from '@/lib/api/invites';
 import { useApiErrorMessage } from '@/lib/api/use-api-error-message';
-import { controlClassName } from './control-class-name';
+import { cn } from '@/lib/cn';
 
 type PendingInvitesProps = Readonly<{ organization: Membership['organization'] }>;
 
@@ -29,14 +33,19 @@ export function PendingInvites({ organization }: PendingInvitesProps) {
       ) : (
         <ul
           aria-label={t('pendingLabel')}
-          className="border-border divide-border divide-y rounded-xl border"
+          className={cn(settingsListClassName, 'bg-card rounded-xl')}
         >
           {data.items.map((invite) => {
             const name = invite.label ?? t('noLabel');
             return (
-              <li key={invite.id} className="flex items-center justify-between gap-3 px-3 py-2">
+              <li
+                key={invite.id}
+                className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between"
+              >
                 <div className="flex min-w-0 flex-col">
-                  <span className="truncate text-sm font-medium">{name}</span>
+                  <span title={name} className="truncate text-sm font-medium">
+                    {name}
+                  </span>
                   <span className="text-muted-foreground text-sm">
                     {tRoles(invite.role)}
                     {' · '}
@@ -52,7 +61,7 @@ export function PendingInvites({ organization }: PendingInvitesProps) {
                   type="button"
                   onClick={() => setRevoking(invite)}
                   aria-label={t('revokeNamed', { name })}
-                  className={`${controlClassName} font-medium text-red-700 dark:text-red-300`}
+                  className={dangerOutlineButtonClassName}
                 >
                   {t('revoke')}
                 </button>

@@ -34,17 +34,17 @@ export function SettingsNav() {
 
   return (
     <nav aria-label={t('label')} className="mb-6">
-      <ul className="border-border flex gap-1 border-b">
+      <ul className="border-border flex gap-1 overflow-x-auto overscroll-x-contain border-b">
         {items.map((item) => {
           const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
 
           return (
-            <li key={item.key}>
+            <li key={item.key} className="shrink-0">
               <Link
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'focus-visible:ring-ring inline-flex min-h-11 items-center border-b-2 px-3 text-sm font-medium focus-visible:ring-2 focus-visible:outline-none',
+                  'focus-visible:ring-ring inline-flex min-h-11 items-center border-b-2 px-3 text-sm font-medium whitespace-nowrap focus-visible:ring-2 focus-visible:ring-inset focus-visible:outline-none',
                   active
                     ? 'border-primary text-foreground'
                     : 'text-muted-foreground hover:text-foreground border-transparent',

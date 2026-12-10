@@ -5,6 +5,7 @@ import { PasswordSection } from '@/components/account/password-section';
 import { ProfileSection } from '@/components/account/profile-section';
 import { RecoveryCodesSection } from '@/components/account/recovery-codes-section';
 import { SessionsSection } from '@/components/account/sessions-section';
+import { SettingsPage } from '@/components/settings/settings-page';
 
 export default async function AccountPage({
   params,
@@ -14,14 +15,13 @@ export default async function AccountPage({
   const t = await getTranslations('Account');
 
   return (
-    <div className="flex flex-col gap-8">
-      <h1 className="text-xl font-semibold">{t('title')}</h1>
+    <SettingsPage title={t('title')} description={t('description')}>
       <ProfileSection />
       <PasswordSection />
       <SessionsSection />
       <RecoveryCodesSection />
       <MyOrganizations />
       <DeleteAccountSection />
-    </div>
+    </SettingsPage>
   );
 }

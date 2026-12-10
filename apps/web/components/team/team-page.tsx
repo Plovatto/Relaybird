@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { RequirePermission } from '@/components/session/require-permission';
 import { type Membership, useCan, useCurrentOrg } from '@/components/session/session-context';
+import { SettingsPage } from '@/components/settings/settings-page';
 import { EmptyState } from '@/components/states/empty-state';
 import { ErrorState } from '@/components/states/error-state';
 import { Skeleton } from '@/components/states/skeleton';
@@ -67,16 +68,15 @@ export function TeamPage() {
 
   return (
     <RequirePermission permission="members:read">
-      <section aria-labelledby="team-title" className="flex flex-col gap-4">
-        <div className="flex items-center justify-between gap-3">
-          <h1 id="team-title" className="text-xl font-semibold">
-            {t('title')}
-          </h1>
-          {currentOrg && canInvite ? <InviteMemberButton membership={currentOrg} /> : null}
-        </div>
+      <SettingsPage
+        title={t('title')}
+        description={t('description')}
+        width="wide"
+        action={currentOrg && canInvite ? <InviteMemberButton membership={currentOrg} /> : null}
+      >
         {currentOrg ? <TeamMembers membership={currentOrg} /> : null}
         {currentOrg && canInvite ? <PendingInvites organization={currentOrg.organization} /> : null}
-      </section>
+      </SettingsPage>
     </RequirePermission>
   );
 }
