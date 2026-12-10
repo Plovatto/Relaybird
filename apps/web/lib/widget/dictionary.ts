@@ -3,6 +3,7 @@ import type { WidgetLocale } from '@relaybird/loader/config';
 export type WidgetDictionary = Readonly<{
   title: string;
   closeLabel: string;
+  messagesLabel: string;
   composerLabel: string;
   composerPlaceholder: string;
   sendLabel: string;
@@ -16,6 +17,7 @@ export const WIDGET_DICTIONARY: Readonly<Record<WidgetLocale, WidgetDictionary>>
   en: {
     title: 'Support chat',
     closeLabel: 'Close chat',
+    messagesLabel: 'Conversation',
     composerLabel: 'Your message',
     composerPlaceholder: 'Write your message',
     sendLabel: 'Send',
@@ -27,6 +29,7 @@ export const WIDGET_DICTIONARY: Readonly<Record<WidgetLocale, WidgetDictionary>>
   pt: {
     title: 'Chat de suporte',
     closeLabel: 'Fechar chat',
+    messagesLabel: 'Conversa',
     composerLabel: 'Sua mensagem',
     composerPlaceholder: 'Escreva sua mensagem',
     sendLabel: 'Enviar',
