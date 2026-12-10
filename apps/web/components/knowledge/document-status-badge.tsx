@@ -28,7 +28,7 @@ export function DocumentStatusBadge({ status, progress, errorCode }: DocumentSta
           statusClassNames[status],
         )}
       >
-        {t(`statuses.${status}`)}
+        <span>{t(`statuses.${status}`)}</span>
         {status === 'processing' ? <span>{t('progress', { progress })}</span> : null}
       </span>
       {status === 'failed' && errorCode ? (
