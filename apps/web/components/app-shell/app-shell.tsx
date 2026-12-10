@@ -48,6 +48,18 @@ export function AppShell({ children }: Readonly<{ children: ReactNode }>) {
   }, []);
 
   useEffect(() => {
+    if (!open) {
+      return;
+    }
+    const root = document.documentElement;
+    const previous = root.style.overflow;
+    root.style.overflow = 'hidden';
+    return () => {
+      root.style.overflow = previous;
+    };
+  }, [open]);
+
+  useEffect(() => {
     const query = window.matchMedia(DESKTOP_QUERY);
     const onChange = () => {
       if (query.matches) {
@@ -71,17 +83,23 @@ export function AppShell({ children }: Readonly<{ children: ReactNode }>) {
         <div
           aria-hidden="true"
           onClick={() => setOpen(false)}
-          className="bg-foreground/40 fixed inset-0 z-30 md:hidden"
+          className="fixed inset-0 z-30 bg-black/50 md:hidden"
         />
       ) : undefined}
       <div inert={open} className="flex min-w-0 flex-1 flex-col">
         <Topbar menuOpen={open} menuButtonRef={menuButtonRef} onOpenMenu={() => setOpen(true)} />
-        <main id={MAIN_CONTENT_ID} tabIndex={-1} className="flex-1 p-4 focus:outline-none sm:p-6">
-          {memberships.length === 0 && !isAccountPage(pathname) ? (
-            <NoOrganizationState />
-          ) : (
-            children
-          )}
+        <main
+          id={MAIN_CONTENT_ID}
+          tabIndex={-1}
+          className="flex-1 px-4 py-6 focus:outline-none sm:px-6 lg:px-8"
+        >
+          <div className="mx-auto w-full max-w-6xl min-w-0">
+            {memberships.length === 0 && !isAccountPage(pathname) ? (
+              <NoOrganizationState />
+            ) : (
+              children
+            )}
+          </div>
         </main>
       </div>
     </div>

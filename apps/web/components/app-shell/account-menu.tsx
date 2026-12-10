@@ -49,7 +49,7 @@ export function AccountMenu() {
         aria-controls={open ? menuId : undefined}
         onClick={toggle}
         onKeyDown={onButtonKeyDown}
-        className="hover:bg-muted focus-visible:ring-ring inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-2 focus-visible:ring-2 focus-visible:outline-none"
+        className="hover:bg-muted focus-visible:ring-ring inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md px-2 transition-colors focus-visible:ring-2 focus-visible:outline-none"
       >
         <LuCircleUser aria-hidden="true" className="size-6" />
         <span className="sr-only">{t('account')}</span>
