@@ -38,7 +38,8 @@ export interface LoaderRun {
 }
 
 const CONFIG_TIMEOUT_MS = 8000;
-const FRAME_SANDBOX = 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox';
+const FRAME_SANDBOX =
+  'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox';
 
 function parseOrigin(value: string): string | null {
   try {
@@ -110,6 +111,7 @@ function mountWidget(
         title: text.panelTitle,
         allow: '',
         sandbox: FRAME_SANDBOX,
+        referrerpolicy: 'strict-origin',
       });
       frame.addEventListener('load', sendInit);
       ui.addFrame(frame);
