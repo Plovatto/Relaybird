@@ -44,7 +44,7 @@ export function PageHeader({
         ) : undefined}
       </div>
       {actions ? (
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-end">
+        <div className="flex flex-col gap-2 sm:shrink-0 sm:flex-row sm:items-center sm:justify-end">
           {actions}
         </div>
       ) : undefined}
