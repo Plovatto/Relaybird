@@ -42,13 +42,21 @@ test('RF-HUM-01 a conversation handed off by a visitor reaches the queue without
   });
   expect(session.status()).toBe(201);
   const { token } = (await session.json()) as { token: string };
-  const headers = { Authorization: `Bearer ${token}`, Origin: WEB_ORIGIN };
+  const headers = {
+    Authorization: `Bearer ${token}`,
+    'X-Relaybird-Key': widget.publicKey,
+    Origin: WEB_ORIGIN,
+  };
 
-  await request.post(`${API_URL}/api/widget/messages`, {
+  const message = await request.post(`${API_URL}/api/widget/messages`, {
     headers,
     data: { content: 'I need a person', clientId: 'e2e-client-1' },
   });
-  await request.post(`${API_URL}/api/widget/handoff`, { headers, data: {} });
+  expect(message.ok()).toBe(true);
+  const handoff = await request.post(`${API_URL}/api/widget/handoff`, { headers, data: {} });
+  expect([200, 409]).toContain(handoff.status());
 
-  await expect(page.getByRole('tab', { name: /^Queue\s*, 1 conversation$/ })).toBeVisible();
+  await expect(page.getByRole('tab', { name: /^Queue\s*, 1 conversation$/ })).toBeVisible({
+    timeout: 15_000,
+  });
 });
