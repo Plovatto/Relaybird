@@ -133,7 +133,9 @@ function EmitProbe({
   onReady,
 }: Readonly<{ onReady: (api: ReturnType<typeof useRealtimeEmit>) => void }>) {
   const api = useRealtimeEmit();
-  useEffect(() => onReady(api), [api, onReady]);
+  useEffect(() => {
+    onReady(api);
+  }, [api, onReady]);
   return null;
 }
 
