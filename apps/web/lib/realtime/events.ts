@@ -1,5 +1,19 @@
 import { z } from 'zod';
 import '@/lib/zod/jitless';
+import {
+  conversationRefSchema,
+  conversationSeenSchema,
+  conversationUpsertSchema,
+  messageDeltaSchema,
+  messageSendAckSchema,
+  messageSendSchema,
+  presenceSetSchema,
+  presenceUpdateSchema,
+  simpleAckSchema,
+  staffMessageSchema,
+  typingClientSchema,
+  typingPayloadSchema,
+} from './staff-payloads';
 
 export const STAFF_NAMESPACE = '/staff';
 
@@ -29,6 +43,12 @@ const memberRemovedSchema = z.object({ orgId: z.string().min(1) });
 const realtimeEventSchemas = {
   'document:status': documentStatusSchema,
   'member:removed': memberRemovedSchema,
+  'conversation:upsert': conversationUpsertSchema,
+  'message:new': staffMessageSchema,
+  'message:delta': messageDeltaSchema,
+  typing: typingPayloadSchema,
+  'conversation:seen': conversationSeenSchema,
+  'presence:update': presenceUpdateSchema,
 } as const;
 
 export type RealtimeEventName = keyof typeof realtimeEventSchemas;
@@ -54,3 +74,33 @@ export const orgJoinAckSchema = z.discriminatedUnion('ok', [
     code: z.enum(['VALIDATION_FAILED', 'NOT_FOUND', 'RATE_LIMITED', 'INTERNAL_ERROR']),
   }),
 ]);
+
+export const orgJoinPayloadSchema = z.object({ orgId: z.string().min(1) });
+
+const clientEventSchemas = {
+  'org:join': { payload: orgJoinPayloadSchema, ack: orgJoinAckSchema },
+  'conversation:open': { payload: conversationRefSchema, ack: simpleAckSchema },
+  'conversation:leave': { payload: conversationRefSchema, ack: simpleAckSchema },
+  'message:send': { payload: messageSendSchema, ack: messageSendAckSchema },
+  'presence:set': { payload: presenceSetSchema, ack: simpleAckSchema },
+} as const;
+
+export type ClientEventName = keyof typeof clientEventSchemas;
+
+export type ClientEventPayload<E extends ClientEventName> = z.input<
+  (typeof clientEventSchemas)[E]['payload']
+>;
+
+export type ClientEventAck<E extends ClientEventName> = z.infer<
+  (typeof clientEventSchemas)[E]['ack']
+>;
+
+const clientSendSchemas = { typing: typingClientSchema } as const;
+
+export type ClientSendName = keyof typeof clientSendSchemas;
+
+export type ClientSendPayload<E extends ClientSendName> = z.input<(typeof clientSendSchemas)[E]>;
+
+export function getClientEventAckSchema<E extends ClientEventName>(event: E) {
+  return clientEventSchemas[event].ack;
+}
