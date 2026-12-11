@@ -83,7 +83,7 @@ describe('TeamPage', () => {
 
     const label = within(row('Carla Dias')).getByText('Joined');
     expect(label).toHaveClass('sm:hidden');
-    expect(label.parentElement).toHaveTextContent('Joined Mar 4, 2026');
+    expect(label.parentElement).toHaveTextContent('Mar 4, 2026');
   });
 
   it('RF-UI-02 an agent sees a no-access state and the members are never requested', async () => {

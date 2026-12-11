@@ -65,7 +65,8 @@ describe('KnowledgePage', () => {
     mockApi('owner');
     renderInSession(<KnowledgePage />);
 
-    const region = await screen.findByRole('region', { name: 'Knowledge base usage' });
+    await screen.findByText('3 of 10');
+    const region = screen.getByRole('region', { name: 'Knowledge base usage' });
 
     expect(region).toHaveTextContent('3 of 10');
     expect(region).toHaveTextContent('5 MB of 20 MB');
