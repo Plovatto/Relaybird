@@ -49,8 +49,6 @@ export function buildMembership(
       plan: 'free',
       isDemo,
     },
-    membershipId: 'mem-1',
-    displayName: 'Ana Souza',
     role,
     permissions: PERMISSIONS_BY_ROLE[role],
   };
