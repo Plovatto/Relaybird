@@ -503,5 +503,6 @@ describe('widget loader open event', () => {
   it('RF-WID-01 the panel height never exceeds the viewport on short screens', () => {
     expect(WIDGET_STYLES).toContain('height:min(600px,calc(100vh - 104px))');
     expect(WIDGET_STYLES).toContain('max-height:calc(100dvh - 104px)');
+    expect(WIDGET_STYLES.match(/max-height:none/g)).toHaveLength(2);
   });
 });

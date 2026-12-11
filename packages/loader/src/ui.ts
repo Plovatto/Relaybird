@@ -17,8 +17,8 @@ export const WIDGET_STYLES = `
 .b{min-width:20px;padding:2px 6px;border-radius:999px;background:var(--t);color:var(--c);font-size:12px;text-align:center}
 .p{position:relative;width:380px;height:min(600px,calc(100vh - 104px));max-height:calc(100dvh - 104px);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 8px 32px rgba(0,0,0,.3)}
 .p iframe{display:block;width:100%;height:100%;border:0}
-.p[data-mode=full]{position:fixed;inset:0;width:auto;height:auto;border-radius:0}
-@media(max-width:479px){.p{position:fixed;inset:0;width:auto;height:auto;border-radius:0}}
+.p[data-mode=full]{position:fixed;inset:0;width:auto;height:auto;max-height:none;border-radius:0}
+@media(max-width:479px){.p{position:fixed;inset:0;width:auto;height:auto;max-height:none;border-radius:0}}
 .s{position:absolute;width:1px;height:1px;opacity:0;outline:0}
 @media(prefers-color-scheme:dark){.p{background:#18181b}}
 @media(prefers-reduced-motion:no-preference){.p{animation:i .18s ease-out}@keyframes i{from{opacity:0;transform:translateY(8px)}}}
