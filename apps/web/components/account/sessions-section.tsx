@@ -4,6 +4,7 @@ import { useFormatter, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { ConfirmDialog } from '@/components/dialog/confirm-dialog';
 import { secondaryButtonClassName } from '@/components/forms/button-styles';
+import { useSession } from '@/components/session/session-context';
 import { settingsListClassName } from '@/components/settings/button-styles';
 import { SettingsCard } from '@/components/settings/settings-card';
 import { ErrorState } from '@/components/states/error-state';
@@ -21,6 +22,7 @@ type Pending = Readonly<{ kind: 'one'; session: SessionItem }> | Readonly<{ kind
 export function SessionsSection() {
   const t = useTranslations('Account.sessions');
   const format = useFormatter();
+  const { user } = useSession();
   const sessions = useSessions();
   const revokeOne = useRevokeSession();
   const revokeOthers = useRevokeOtherSessions();
@@ -35,7 +37,8 @@ export function SessionsSection() {
   };
 
   const items = sessions.data?.items ?? [];
-  const hasOthers = items.some((session) => !session.current);
+  const canRevoke = !user.isDemo;
+  const hasOthers = canRevoke && items.some((session) => !session.current);
 
   const renderBody = () => {
     if (sessions.isPending) {
@@ -74,7 +77,7 @@ export function SessionsSection() {
                 })}
               </p>
             </div>
-            {session.current ? null : (
+            {session.current || !canRevoke ? null : (
               <button
                 type="button"
                 onClick={() => setPending({ kind: 'one', session })}
