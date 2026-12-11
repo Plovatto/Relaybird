@@ -2,7 +2,7 @@ import type { EmbedConfig } from '@relaybird/embed/config';
 import type { WidgetLocale } from '@relaybird/loader/config';
 import { readableTextOn, safeAccentColor } from './color';
 import { decodeForwardedConfig } from './forwarded-config';
-import { pickEmbedLocale } from './locale';
+import { parseRequestedLocale, pickEmbedLocale } from './locale';
 
 const FALLBACK_LOCALE: WidgetLocale = 'en';
 
@@ -12,18 +12,22 @@ type EmbedViewInput = Readonly<{
   publicKey: string;
   forwardedHeader: string | null;
   acceptLanguage: string | null;
+  locale: string | null;
 }>;
 
 export function resolveEmbedView({
   publicKey,
   forwardedHeader,
   acceptLanguage,
+  locale,
 }: EmbedViewInput): EmbedView {
   const forwarded = decodeForwardedConfig(forwardedHeader);
   const config = forwarded?.publicKey === publicKey ? forwarded.config : null;
   return {
     config,
-    locale: pickEmbedLocale(acceptLanguage, config?.defaultLocale ?? FALLBACK_LOCALE),
+    locale:
+      parseRequestedLocale(locale) ??
+      pickEmbedLocale(acceptLanguage, config?.defaultLocale ?? FALLBACK_LOCALE),
   };
 }
 

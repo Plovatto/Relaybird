@@ -10,6 +10,7 @@ export async function GET(request: Request, { params }: RouteContext<'/embed/[pu
     publicKey,
     forwardedHeader: request.headers.get(EMBED_CONFIG_HEADER),
     acceptLanguage: request.headers.get('accept-language'),
+    locale: new URL(request.url).searchParams.get('locale'),
   });
   const html = renderEmbedDocument({
     ...view,

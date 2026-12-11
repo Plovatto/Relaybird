@@ -5,8 +5,8 @@ import { GET } from './route';
 
 const NONCE = 'bm9uY2U=';
 
-function embedRequest(headers: Record<string, string>, publicKey = PUBLIC_KEY) {
-  return GET(new Request(`http://localhost:3000/embed/${publicKey}`, { headers }), {
+function embedRequest(headers: Record<string, string>, publicKey = PUBLIC_KEY, query = '') {
+  return GET(new Request(`http://localhost:3000/embed/${publicKey}${query}`, { headers }), {
     params: Promise.resolve({ publicKey }),
   });
 }
@@ -60,6 +60,14 @@ describe('GET /embed/[publicKey]', () => {
     const html = await (await embedRequest(forwardedHeaders('pt-BR,pt;q=0.9'))).text();
 
     expect(html).toContain('<html lang="pt-BR">');
+  });
+
+  it('RF-WID-10 the locale query picks the document language and an invalid value is ignored', async () => {
+    const picked = await (await embedRequest(forwardedHeaders('en-US'), PUBLIC_KEY, '?locale=pt')).text();
+    const ignored = await (await embedRequest(forwardedHeaders('en-US'), PUBLIC_KEY, '?locale=xx')).text();
+
+    expect(picked).toContain('<html lang="pt-BR">');
+    expect(ignored).toContain('<html lang="en">');
   });
 
   it('RN-19 renders the unavailable page without a forwarded config', async () => {
