@@ -55,11 +55,9 @@
     "organizationButton": "Organization: {name}",
     "organizationList": "Organizations",
     "noOrganization": "No organization",
-    "presence": "Presence",
     "account": "Account menu",
     "accountLink": "My account",
     "logout": "Log out",
-    "comingSoon": "Coming soon",
     "createOrganization": "Create organization"
   },
   "Demo": {
@@ -68,6 +66,20 @@
     "unavailable": "The demo is not available right now.",
     "banner": "Public demo: anyone using the demo account sees these conversations. Data resets every day at 04:00 (São Paulo).",
     "nameLocked": "The demo account name cannot be changed."
+  },
+  "Presence": {
+    "label": "Presence",
+    "button": "Your status: {status}",
+    "choose": "Set your status",
+    "status": {
+      "online": "Online",
+      "away": "Away",
+      "offline": "Offline"
+    },
+    "team": "Team",
+    "teamError": "Could not load the team.",
+    "you": "(you)",
+    "failed": "Could not change your status. Try again."
   },
   "Roles": {
     "owner": "Owner",
@@ -254,7 +266,8 @@
     "organization": "Organization",
     "assistant": "Assistant",
     "widget": "Widget",
-    "team": "Team"
+    "team": "Team",
+    "webhooks": "Webhooks"
   },
   "NoAccess": {
     "title": "You do not have access to this page",
@@ -729,13 +742,93 @@
     "emptyTitle": "No pending invitations",
     "emptyDescription": "Invitations you create will appear here until they are accepted or expire."
   },
+  "Webhooks": {
+    "title": "Webhooks",
+    "description": "Send signed events from Relaybird to your own systems, such as n8n, Make or Zapier.",
+    "create": "Add endpoint",
+    "upgrade": "Upgrade to Pro",
+    "limitReached": "Endpoint limit reached",
+    "usage": "{used} of {limit} endpoints used",
+    "listLabel": "Webhook endpoints",
+    "emptyTitle": "No webhook endpoints yet",
+    "emptyDescription": "Add an endpoint to receive conversation, message, contact and document events.",
+    "card": {
+      "active": "Active",
+      "disabled": "Disabled",
+      "events": "Subscribed events",
+      "lastDelivery": "Last delivery:",
+      "noDeliveries": "No deliveries yet"
+    },
+    "deliveryStatus": {
+      "pending": "Pending",
+      "succeeded": "Delivered",
+      "failed": "Failed",
+      "canceled": "Canceled"
+    },
+    "groups": {
+      "conversations": "Conversations",
+      "messages": "Messages",
+      "contacts": "Contacts",
+      "documents": "Documents"
+    },
+    "events": {
+      "conversationCreated": "Conversation created",
+      "conversationHandoffRequested": "Handoff requested",
+      "conversationAssigned": "Conversation assigned",
+      "conversationClosed": "Conversation closed",
+      "messageCreated": "Visitor message received",
+      "contactCaptured": "Contact captured",
+      "documentReady": "Document ready",
+      "documentFailed": "Document failed"
+    },
+    "form": {
+      "createTitle": "Add webhook endpoint",
+      "url": "Endpoint URL",
+      "urlHint": "A public https address on port 443.",
+      "description": "Description (optional)",
+      "events": "Events",
+      "selectAll": "Select all events",
+      "selectGroup": "Select all {group} events",
+      "eventsRequired": "Choose at least one event.",
+      "cancel": "Cancel",
+      "create": "Add endpoint"
+    },
+    "urlBlocked": {
+      "invalid": "This address cannot receive webhooks. Enter a full URL without a fragment, up to 2,048 characters.",
+      "scheme": "Only https addresses are accepted.",
+      "port": "Only port 443 is accepted.",
+      "credentials": "Remove the user name and password from the address.",
+      "private_address": "This address points to a private or internal network. Use a public address.",
+      "unresolvable": "We could not reach this address. Check the host name."
+    },
+    "secret": {
+      "createdTitle": "Endpoint created",
+      "label": "Signing secret",
+      "description": "Use this secret to verify that every request really comes from Relaybird.",
+      "warning": "You will not see this secret again. Copy it now.",
+      "copy": "Copy secret",
+      "copied": "Secret copied",
+      "copyFailed": "Could not copy. Select the secret and copy it manually.",
+      "verifyTitle": "Verify the signature",
+      "verifyDescription": "Each request carries a Relaybird-Signature header with a timestamp and an HMAC. Reject requests whose timestamp is older than 5 minutes.",
+      "done": "Done"
+    }
+  },
   "MyOrganizations": {
     "title": "My organizations",
     "leave": "Leave",
     "leaveNamed": "Leave {name}",
     "leaveTitle": "Leave organization",
     "leaveDescription": "You will lose access to {name} and will need a new invite to come back.",
-    "leaveConfirm": "Leave organization"
+    "leaveConfirm": "Leave organization",
+    "displayName": {
+      "formLabel": "Display name in {name}",
+      "label": "Display name",
+      "hint": "Shown to your team and to visitors. Leave empty to use your account name.",
+      "save": "Save display name",
+      "saved": "Display name saved.",
+      "reset": "Use my account name"
+    }
   },
   "PasswordConfirmDialog": {
     "password": "Your password"

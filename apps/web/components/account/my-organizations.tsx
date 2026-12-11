@@ -8,6 +8,7 @@ import { dangerOutlineButtonClassName } from '@/components/forms/button-styles';
 import { settingsListClassName } from '@/components/settings/button-styles';
 import { SettingsCard } from '@/components/settings/settings-card';
 import { useLeaveOrganization } from '@/lib/api/members';
+import { DisplayNameForm } from './display-name-form';
 
 export function MyOrganizations() {
   const t = useTranslations('MyOrganizations');
@@ -40,6 +41,7 @@ export function MyOrganizations() {
                 {t('leave')}
               </button>
             )}
+            {user.isDemo ? null : <DisplayNameForm membership={membership} />}
           </li>
         ))}
       </ul>

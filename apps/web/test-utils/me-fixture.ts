@@ -22,6 +22,7 @@ const ADMIN_PERMISSIONS: PermissionKey[] = [
   'members:read',
   'members:write',
   'audit:read',
+  'webhooks:write',
 ];
 
 const PERMISSIONS_BY_ROLE: Record<Role, PermissionKey[]> = {
@@ -37,6 +38,8 @@ export function buildMembership(
   isDemo = false,
 ): Membership {
   return {
+    membershipId: `membership-${id}`,
+    displayName: 'Ana Souza',
     organization: {
       id,
       name,

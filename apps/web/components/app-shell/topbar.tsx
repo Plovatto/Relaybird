@@ -5,7 +5,7 @@ import type { RefObject } from 'react';
 import { LuMenu } from 'react-icons/lu';
 import { AccountMenu } from './account-menu';
 import { BrandLink } from './brand-link';
-import { PresenceIndicatorPlaceholder } from './placeholders';
+import { PresenceControl } from './presence-control';
 import { SIDEBAR_ID } from './sidebar';
 
 type TopbarProps = Readonly<{
@@ -32,7 +32,7 @@ export function Topbar({ menuOpen, menuButtonRef, onOpenMenu }: TopbarProps) {
       </button>
       <BrandLink className="px-1 md:hidden" />
       <div className="ml-auto flex shrink-0 items-center gap-1">
-        <PresenceIndicatorPlaceholder />
+        <PresenceControl />
         <AccountMenu />
       </div>
     </header>
