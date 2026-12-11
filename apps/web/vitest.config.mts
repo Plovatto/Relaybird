@@ -3,6 +3,7 @@ import { defineConfig } from 'vitest/config';
 
 const nodeTests = [
   'proxy.test.ts',
+  'workflows.test.ts',
   'messages/**/*.test.ts',
   'lib/**/*.test.ts',
   'app/embed/**/*.test.ts',
