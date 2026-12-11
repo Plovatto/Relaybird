@@ -60,7 +60,7 @@ test('RF-ORG-05 existing user logs in from the invite link and joins', async ({
   await guestRequest.dispose();
 
   await openPage(page, `/en/invite/${token}`);
-  await page.getByRole('link', { name: 'Sign in' }).click();
+  await page.getByRole('main').getByRole('link', { name: 'Sign in' }).click();
   await page.getByLabel('Email', { exact: true }).fill(guest.email);
   await page.getByLabel('Password', { exact: true }).fill(guest.password);
   await page.getByRole('button', { name: 'Sign in' }).click();
