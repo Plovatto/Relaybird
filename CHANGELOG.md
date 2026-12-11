@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Realtime client for the inbox: Zod mirrors of every staff event and ack of the human handoff catalog, an `emit` with a typed ack and a timeout, `openConversation` and `closeConversation` whose registry is sent again after every reconnect and organization join, a `member:removed` handler that drops the organization's queries, refetches the session and leaves the inbox, and a server-side disconnect that reconnects only while the session is alive (#111).
+- Inbox at `/app/inbox`, first in the navigation for members who can read conversations: Queue, Mine, All and Closed tabs with live counters, conversation items with preview, waiting time, language, contact label and assignee, debounced search kept in the URL, load more, responsive panes, and live list updates from `conversation:upsert` with a debounced counter refetch (#112).
 
 ### Changed
 
