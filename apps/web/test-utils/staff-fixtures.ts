@@ -25,7 +25,9 @@ export function buildConversationUpsert(
   };
 }
 
-export function buildStaffMessage(overrides: Partial<StaffMessagePayload> = {}): StaffMessagePayload {
+export function buildStaffMessage(
+  overrides: Partial<StaffMessagePayload> = {},
+): StaffMessagePayload {
   return {
     id: 'msg-1',
     conversationId: 'conv-1',

@@ -107,7 +107,10 @@ const framesOf = (socket: FakeSocket, event: string) =>
 
 const ackLast = async (socket: FakeSocket, event: string, raw: unknown) => {
   const frames = framesOf(socket, event);
-  const callback = frames[frames.length - 1]?.args[1] as (error: Error | null, raw: unknown) => void;
+  const callback = frames[frames.length - 1]?.args[1] as (
+    error: Error | null,
+    raw: unknown,
+  ) => void;
   await act(async () => callback(null, raw));
 };
 
@@ -126,7 +129,9 @@ function Controls() {
   );
 }
 
-function EmitProbe({ onReady }: Readonly<{ onReady: (api: ReturnType<typeof useRealtimeEmit>) => void }>) {
+function EmitProbe({
+  onReady,
+}: Readonly<{ onReady: (api: ReturnType<typeof useRealtimeEmit>) => void }>) {
   const api = useRealtimeEmit();
   useEffect(() => onReady(api), [api, onReady]);
   return null;
@@ -452,8 +457,7 @@ describe('RealtimeProvider', () => {
   it('RF-ORG-07 a server disconnect with an expired session does not reconnect', async () => {
     const client = buildClient();
     client.setQueryDefaults(ME_QUERY_KEY, {
-      queryFn: () =>
-        Promise.reject(new ApiError({ status: 401, code: 'UNAUTHENTICATED' })),
+      queryFn: () => Promise.reject(new ApiError({ status: 401, code: 'UNAUTHENTICATED' })),
     });
     client.setQueryData(ME_QUERY_KEY, twoOrgs);
     render(
@@ -503,7 +507,14 @@ describe('RealtimeProvider', () => {
 
     const valid = { documentId: 'doc-1', status: 'ready', progress: 100, errorCode: null };
     act(() => socket.trigger('document:status', valid));
-    act(() => socket.trigger('typing', { conversationId: 'c', isTyping: true, by: 'agent', membershipId: null }));
+    act(() =>
+      socket.trigger('typing', {
+        conversationId: 'c',
+        isTyping: true,
+        by: 'agent',
+        membershipId: null,
+      }),
+    );
 
     expect(handler).toHaveBeenCalledTimes(1);
   });

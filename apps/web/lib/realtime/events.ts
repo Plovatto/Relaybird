@@ -17,8 +17,6 @@ import {
 
 export const STAFF_NAMESPACE = '/staff';
 
-export const ORG_JOIN_EVENT = 'org:join';
-
 const DOCUMENT_STATUS_VALUES = ['queued', 'processing', 'ready', 'failed'] as const;
 
 const DOCUMENT_ERROR_CODE_VALUES = [
@@ -75,7 +73,7 @@ export const orgJoinAckSchema = z.discriminatedUnion('ok', [
   }),
 ]);
 
-export const orgJoinPayloadSchema = z.object({ orgId: z.string().min(1) });
+const orgJoinPayloadSchema = z.object({ orgId: z.string().min(1) });
 
 const clientEventSchemas = {
   'org:join': { payload: orgJoinPayloadSchema, ack: orgJoinAckSchema },

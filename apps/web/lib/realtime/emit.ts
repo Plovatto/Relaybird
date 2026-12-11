@@ -1,7 +1,7 @@
 import { type ClientEventAck, type ClientEventName, getClientEventAckSchema } from './events';
 import type { StaffSocket } from './socket';
 
-export const DEFAULT_ACK_TIMEOUT_MS = 10_000;
+const DEFAULT_ACK_TIMEOUT_MS = 10_000;
 
 export type RealtimeEmitFailure = 'not_connected' | 'timeout' | 'invalid_ack';
 

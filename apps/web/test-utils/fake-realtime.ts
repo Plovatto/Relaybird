@@ -18,7 +18,9 @@ export function createNoopRealtimeValue(status: RealtimeStatus = 'connected'): R
 
 export function createFakeRealtime(status: RealtimeStatus = 'connected') {
   const listeners = new Map<RealtimeEventName, Set<Listener>>();
-  const emit = vi.fn<RealtimeValue['emit']>(() => Promise.resolve({ ok: true } as never));
+  const emit = vi.fn((_event: string, _payload: unknown, _options?: { timeoutMs?: number }) =>
+    Promise.resolve({ ok: true }),
+  );
   const send = vi.fn<RealtimeValue['send']>();
   const openConversation = vi.fn<RealtimeValue['openConversation']>();
   const closeConversation = vi.fn<RealtimeValue['closeConversation']>();
@@ -35,7 +37,7 @@ export function createFakeRealtime(status: RealtimeStatus = 'connected') {
         set.delete(listener);
       };
     },
-    emit,
+    emit: emit as unknown as RealtimeValue['emit'],
     send,
     openConversation,
     closeConversation,

@@ -59,9 +59,9 @@ describe('emitWithAck', () => {
   });
 
   it('rejects without a connected socket', async () => {
-    await expect(
-      emitWithAck(undefined, 'presence:set', { status: 'away' }),
-    ).rejects.toMatchObject({ reason: 'not_connected' });
+    await expect(emitWithAck(undefined, 'presence:set', { status: 'away' })).rejects.toMatchObject({
+      reason: 'not_connected',
+    });
     await expect(
       emitWithAck(buildSocket(false).socket, 'presence:set', { status: 'away' }),
     ).rejects.toMatchObject({ reason: 'not_connected' });

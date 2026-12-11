@@ -55,7 +55,7 @@ const staffMemberRefSchema = z.object({
   displayName: z.string(),
 });
 
-export const conversationSummarySchema = z.object({
+const conversationSummarySchema = z.object({
   id: idSchema,
   status: conversationStatusSchema,
   locale: z.enum(['en', 'pt']),

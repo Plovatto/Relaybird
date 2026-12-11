@@ -170,8 +170,7 @@ export function RealtimeProvider({
   }, []);
 
   const emit = useCallback<RealtimeValue['emit']>(
-    (event, payload, options) =>
-      emitWithAck(socketRef.current, event, payload, options?.timeoutMs),
+    (event, payload, options) => emitWithAck(socketRef.current, event, payload, options?.timeoutMs),
     [],
   );
 
