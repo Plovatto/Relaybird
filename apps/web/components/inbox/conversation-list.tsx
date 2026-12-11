@@ -17,7 +17,13 @@ type ConversationListProps = Readonly<{
   onSelect: (id: string) => void;
 }>;
 
-export function ConversationList({ orgId, tab, search, selectedId, onSelect }: ConversationListProps) {
+export function ConversationList({
+  orgId,
+  tab,
+  search,
+  selectedId,
+  onSelect,
+}: ConversationListProps) {
   const t = useTranslations('Inbox');
   const now = useNow({ updateInterval: WAITING_TIME_REFRESH_MS });
   const query = useConversations(orgId, tab, search);
@@ -39,7 +45,10 @@ export function ConversationList({ orgId, tab, search, selectedId, onSelect }: C
 
   return (
     <div className="flex flex-col gap-3">
-      <ul aria-label={t(`tabs.${tab}`)} className="border-border divide-border divide-y rounded-xl border">
+      <ul
+        aria-label={t(`tabs.${tab}`)}
+        className="border-border divide-border divide-y rounded-xl border"
+      >
         {conversations.map((conversation) => (
           <ConversationItem
             key={conversation.id}

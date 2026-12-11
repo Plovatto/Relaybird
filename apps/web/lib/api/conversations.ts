@@ -76,7 +76,9 @@ export const belongsToTab = (
       return status === 'waiting';
     case 'mine':
       return (
-        status === 'assigned' && membershipId !== undefined && assignee?.membershipId === membershipId
+        status === 'assigned' &&
+        membershipId !== undefined &&
+        assignee?.membershipId === membershipId
       );
     case 'all':
       return status !== 'closed';

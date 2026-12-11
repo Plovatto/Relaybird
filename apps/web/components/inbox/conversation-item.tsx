@@ -19,7 +19,13 @@ const waitingSince = (conversation: ConversationSummary, tab: InboxTab) =>
     ? conversation.handoffAt
     : conversation.lastMessageAt;
 
-export function ConversationItem({ conversation, tab, now, selected, onSelect }: ConversationItemProps) {
+export function ConversationItem({
+  conversation,
+  tab,
+  now,
+  selected,
+  onSelect,
+}: ConversationItemProps) {
   const t = useTranslations('Inbox.item');
   const format = useFormatter();
   const { visitor, assignee, lastMessage } = conversation;

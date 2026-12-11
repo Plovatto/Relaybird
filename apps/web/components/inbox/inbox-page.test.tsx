@@ -43,16 +43,18 @@ let lists: Lists = {};
 let counts = { queue: 1, mine: 0, all: 3, closed: 2 };
 
 function mockApi(role: 'owner' | 'agent' = 'agent') {
-  get.mockImplementation(async (path: string, options?: { params?: { query?: { tab?: string } } }) => {
-    if (path === '/api/me') {
-      return apiData(buildMe([buildMembership(role)]));
-    }
-    if (path === '/api/orgs/{orgId}/conversations/counts') {
-      return apiData(counts);
-    }
-    const tab = (options?.params?.query?.tab ?? 'queue') as keyof Lists;
-    return apiData({ items: lists[tab] ?? [], nextCursor: null });
-  });
+  get.mockImplementation(
+    async (path: string, options?: { params?: { query?: { tab?: string } } }) => {
+      if (path === '/api/me') {
+        return apiData(buildMe([buildMembership(role)]));
+      }
+      if (path === '/api/orgs/{orgId}/conversations/counts') {
+        return apiData(counts);
+      }
+      const tab = (options?.params?.query?.tab ?? 'queue') as keyof Lists;
+      return apiData({ items: lists[tab] ?? [], nextCursor: null });
+    },
+  );
 }
 
 function listCalls() {
@@ -73,7 +75,12 @@ describe('InboxPage', () => {
     lists = {
       queue: [conversation({ id: 'q1', visitor: { id: 'v1', name: 'Ana', hasContact: true } })],
       all: [
-        conversation({ id: 'a1', status: 'ai', handoffAt: null, visitor: { id: 'v2', name: null, hasContact: false } }),
+        conversation({
+          id: 'a1',
+          status: 'ai',
+          handoffAt: null,
+          visitor: { id: 'v2', name: null, hasContact: false },
+        }),
       ],
       closed: [conversation({ id: 'c1', status: 'closed', closedAt: '2026-12-10T10:30:00.000Z' })],
     };
