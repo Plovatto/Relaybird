@@ -14,8 +14,31 @@
     "pt": "Português",
     "en": "English"
   },
+  "Nav": {
+    "label": "Principal",
+    "menu": "Menu",
+    "demo": "Demonstração",
+    "pricing": "Preços",
+    "login": "Entrar",
+    "startFree": "Começar grátis"
+  },
   "Footer": {
-    "copyright": "© Relaybird"
+    "label": "Rodapé",
+    "copyright": "© Relaybird",
+    "groups": {
+      "product": "Produto",
+      "legal": "Legal",
+      "developers": "Desenvolvedores"
+    },
+    "links": {
+      "demo": "Demonstração",
+      "pricing": "Preços",
+      "privacy": "Privacidade",
+      "terms": "Termos",
+      "apiDocs": "Documentação da API",
+      "webRepository": "Repositório web no GitHub",
+      "apiRepository": "Repositório da API no GitHub"
+    }
   },
   "ThemeSwitcher": {
     "label": "Tema",
