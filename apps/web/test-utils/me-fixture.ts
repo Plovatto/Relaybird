@@ -40,6 +40,8 @@ export function buildMembership(role: Role, id = 'org-1', name = 'Acme'): Member
       defaultLocale: 'en',
       plan: 'free',
     },
+    membershipId: 'mem-1',
+    displayName: 'Ana Souza',
     role,
     permissions: PERMISSIONS_BY_ROLE[role],
   };
