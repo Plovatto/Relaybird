@@ -43,7 +43,7 @@ export function PresenceControl() {
   const membershipId = currentOrg?.membershipId;
   const realtimeStatus = useRealtimeStatus();
   const { emit } = useRealtimeEmit();
-  const presence = usePresence(orgId);
+  const presence = usePresence(orgId, realtimeStatus === 'connected');
   const { menuId, open, toggle, rootRef, buttonRef, menuRef, onButtonKeyDown, onMenuKeyDown } =
     usePopupMenu(ITEM_SELECTOR);
 

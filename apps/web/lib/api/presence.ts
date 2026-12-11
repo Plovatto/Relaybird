@@ -11,10 +11,10 @@ export type PresenceStatus = PresenceMember['status'];
 
 export const presenceKey = (orgId: string) => [orgId, 'presence'] as const;
 
-export function usePresence(orgId: string | undefined) {
+export function usePresence(orgId: string | undefined, enabled: boolean) {
   return useQuery({
     queryKey: presenceKey(orgId ?? ''),
-    enabled: orgId !== undefined,
+    enabled: enabled && orgId !== undefined,
     queryFn: async () =>
       unwrap(
         await apiClient.GET('/api/orgs/{orgId}/presence', {
