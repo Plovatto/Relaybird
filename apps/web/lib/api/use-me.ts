@@ -1,7 +1,7 @@
 'use client';
 
 import type { components } from '@relaybird/api-types';
-import { useQuery } from '@tanstack/react-query';
+import { type QueryClient, useQuery } from '@tanstack/react-query';
 import { apiClient } from './client';
 import { unwrap } from './unwrap';
 
@@ -15,4 +15,9 @@ export function useMe() {
     queryKey: ME_QUERY_KEY,
     queryFn: async () => unwrap(await apiClient.GET('/api/me')),
   });
+}
+
+export async function refetchMe(queryClient: QueryClient): Promise<boolean> {
+  await queryClient.refetchQueries({ queryKey: ME_QUERY_KEY });
+  return queryClient.getQueryState(ME_QUERY_KEY)?.status === 'success';
 }

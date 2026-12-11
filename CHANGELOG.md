@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Realtime client for the inbox: Zod mirrors of every staff event and ack of the human handoff catalog, an `emit` with a typed ack and a timeout, `openConversation` and `closeConversation` whose registry is sent again after every reconnect and organization join, a `member:removed` handler that drops the organization's queries, refetches the session and leaves the inbox, and a server-side disconnect that reconnects only while the session is alive (#111).
+
 ### Changed
 
 - The web app deploys to Cloudflare Workers through the OpenNext adapter instead of Vercel: a `Deploy` workflow builds the Worker with `npm run build:worker` and deploys it with `npm run deploy:worker` on every push to `main`, served on the custom domain `relaybird.plovatto.dev`, with `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_SITE_URL` and the `NEXT_PUBLIC_DEMO_PUBLIC_KEY` repository variable at build time; the job is skipped until the `CLOUDFLARE_DEPLOY_ENABLED` repository variable is `true`, so `main` stays green before the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets exist (#109).

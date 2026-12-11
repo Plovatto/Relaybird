@@ -29,3 +29,8 @@ export function useRealtimeEvent<E extends RealtimeEventName>(
 
   useEffect(() => subscribe(event, (payload) => handlerRef.current(payload)), [event, subscribe]);
 }
+
+export function useRealtimeEmit() {
+  const { emit, send } = useRealtimeContext();
+  return { emit, send };
+}
