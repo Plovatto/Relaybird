@@ -3,10 +3,10 @@ import { LAUNCHER_ICON_PATH, readableOn } from '@relaybird/loader/ui';
 import { useId } from 'preact/hooks';
 import { WIDGET_DICTIONARY } from '../dictionary';
 import type { PreviewProps } from '../preview-types';
-import { PoweredByBadge } from './powered-by-badge';
 import { PrivacyNotice } from './privacy-notice';
 import { WelcomeBubble } from './welcome-bubble';
 import { WidgetComposer } from './widget-composer';
+import { WidgetFooterLinks } from './widget-footer-links';
 import { WidgetHeader } from './widget-header';
 import { WidgetPanel } from './widget-panel';
 
@@ -69,11 +69,7 @@ export function PreviewWidget({
                   disabled
                 />
                 <PrivacyNotice id={noticeId} text={dictionary.privacyNotice} />
-                {showBadge ? (
-                  <PoweredByBadge label={dictionary.poweredBy} />
-                ) : (
-                  <div className="rb-badge-space" />
-                )}
+                <WidgetFooterLinks showBadge={showBadge} dictionary={dictionary} locale={locale} />
               </>
             }
           >

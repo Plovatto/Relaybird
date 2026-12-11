@@ -421,8 +421,15 @@ p {
   color: inherit;
 }
 
-.rb-badge-space {
-  padding-bottom: 0.5rem;
+.rb-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+
+.rb-badge a {
+  text-decoration: underline;
 }
 
 .rb-input:focus-visible,
