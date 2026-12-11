@@ -5,7 +5,7 @@ import { giveVisitorOwnAddress } from './widget-support';
 test('RF-WID-11 the panel goes full screen on a phone', async ({ page }) => {
   const publicKey = demoPublicKey();
   await giveVisitorOwnAddress(page);
-  await page.goto('/en/login');
+  await page.goto('/en/demo');
 
   const frame = await openLoaderPanel(page, publicKey);
 

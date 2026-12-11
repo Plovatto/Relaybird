@@ -25,10 +25,10 @@ test.describe('Phase 4 the widget answers with sources', () => {
     await expect(frame.getByRole('dialog', { name: 'shipping.txt' })).toBeVisible();
   });
 
-  test('on the login page with the demo key', async ({ page }) => {
+  test('on the demo page with the demo key', async ({ page }) => {
     const publicKey = demoPublicKey();
     await giveVisitorOwnAddress(page);
-    await page.goto('/en/login');
+    await page.goto('/en/demo');
 
     const frame = await openLoaderPanel(page, publicKey);
     await askInEmbed(frame, 'en', DEMO_QUESTION);
@@ -63,13 +63,13 @@ for (const locale of locales) {
         await expectNoSeriousViolations(page);
       });
 
-      test(`RNF-07 the open panel on the login page has no serious axe violations in ${locale} ${theme}`, async ({
+      test(`RNF-07 the open panel on the demo page has no serious axe violations in ${locale} ${theme}`, async ({
         page,
       }) => {
         const publicKey = demoPublicKey();
         await page.emulateMedia({ colorScheme: theme });
         await giveVisitorOwnAddress(page);
-        await page.goto(`/${locale}/login`);
+        await page.goto(`/${locale}/demo`);
 
         const frame = await openLoaderPanel(page, publicKey);
         await askInEmbed(frame, locale, DEMO_QUESTION);

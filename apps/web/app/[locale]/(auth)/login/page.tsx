@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { LoginForm } from '@/components/auth/login-form';
-import { DemoWidget } from '@/components/landing/demo-widget';
 import { PageHeader } from '@/components/layout/page-header';
 import { safeNext } from '@/lib/navigation/safe-next';
 
@@ -24,11 +23,7 @@ export default async function LoginPage({ params, searchParams }: LoginPageProps
   return (
     <div className="flex flex-col gap-6">
       <PageHeader size="auth" title={t('loginTitle')} description={t('loginSubtitle')} />
-      <LoginForm
-        next={safeNext(typeof next === 'string' ? next : undefined)}
-        demo={Boolean(process.env.NEXT_PUBLIC_DEMO_PUBLIC_KEY)}
-      />
-      {await DemoWidget()}
+      <LoginForm next={safeNext(typeof next === 'string' ? next : undefined)} />
     </div>
   );
 }

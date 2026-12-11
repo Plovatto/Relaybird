@@ -28,10 +28,10 @@ function failure(status: number, code: string, details: Record<string, unknown> 
   return { error: { code, details }, response: new Response(null, { status }) };
 }
 
-function renderForm(next?: string, locale: 'en' | 'pt' = 'en', demo = false) {
+function renderForm(next?: string, locale: 'en' | 'pt' = 'en') {
   return render(
     <NextIntlClientProvider locale={locale} messages={locale === 'en' ? en : pt}>
-      <LoginForm next={next} demo={demo} />
+      <LoginForm next={next} />
     </NextIntlClientProvider>,
   );
 }
@@ -165,64 +165,12 @@ describe('LoginForm', () => {
     expect(screen.getByRole('link', { name: 'Esqueceu a senha?' })).toBeInTheDocument();
   });
 
-  it('RF-UI-06 the demo button is absent unless the demo is enabled', () => {
+  it('links to the live demo page', () => {
     renderForm();
 
-    expect(screen.queryByRole('button', { name: 'Try the demo as an agent' })).toBeNull();
-  });
-
-  it('RF-UI-06 the demo button signs in and opens the inbox', async () => {
-    post.mockResolvedValue(loginResponse('en'));
-    renderForm(undefined, 'en', true);
-
-    fireEvent.click(screen.getByRole('button', { name: 'Try the demo as an agent' }));
-
-    await waitFor(() => expect(push).toHaveBeenCalledWith('/app/inbox'));
-    expect(post).toHaveBeenCalledWith('/api/auth/demo');
-    expect(patch).not.toHaveBeenCalled();
-  });
-
-  it('RF-UI-06 the demo sign-in follows the page language', async () => {
-    post.mockResolvedValue(loginResponse('en'));
-    renderForm(undefined, 'pt', true);
-
-    fireEvent.click(screen.getByRole('button', { name: 'Experimente a demo como atendente' }));
-
-    await waitFor(() => expect(push).toHaveBeenCalledWith('/app/inbox'));
-    expect(patch).toHaveBeenCalledWith('/api/me', { body: { locale: 'pt' } });
-  });
-
-  it('RF-UI-06 NOT_FOUND says the demo is not available right now', async () => {
-    post.mockResolvedValue(failure(404, 'NOT_FOUND'));
-    renderForm(undefined, 'en', true);
-
-    fireEvent.click(screen.getByRole('button', { name: 'Try the demo as an agent' }));
-
-    expect(await screen.findByRole('alert')).toHaveTextContent(
-      'The demo is not available right now.',
+    expect(screen.getByRole('link', { name: 'Try the live demo' })).toHaveAttribute(
+      'href',
+      '/en/demo',
     );
-    expect(push).not.toHaveBeenCalled();
-    expect(screen.getByRole('button', { name: 'Try the demo as an agent' })).toBeEnabled();
-  });
-
-  it('RF-UI-06 RATE_LIMITED shows the retry time', async () => {
-    post.mockResolvedValue(failure(429, 'RATE_LIMITED', { retryAfterSeconds: 600 }));
-    renderForm(undefined, 'en', true);
-
-    fireEvent.click(screen.getByRole('button', { name: 'Try the demo as an agent' }));
-
-    expect(await screen.findByRole('alert')).toHaveTextContent(
-      'Too many attempts. Try again in 10 minutes.',
-    );
-    expect(push).not.toHaveBeenCalled();
-  });
-
-  it('RF-UI-06 DEMO_READ_ONLY maps to its message', async () => {
-    post.mockResolvedValue(failure(403, 'DEMO_READ_ONLY'));
-    renderForm(undefined, 'en', true);
-
-    fireEvent.click(screen.getByRole('button', { name: 'Try the demo as an agent' }));
-
-    expect(await screen.findByRole('alert')).toHaveTextContent(en.Errors.DEMO_READ_ONLY);
   });
 });
