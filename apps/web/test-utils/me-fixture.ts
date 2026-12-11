@@ -22,6 +22,7 @@ const ADMIN_PERMISSIONS: PermissionKey[] = [
   'members:read',
   'members:write',
   'audit:read',
+  'webhooks:write',
 ];
 
 const PERMISSIONS_BY_ROLE: Record<Role, PermissionKey[]> = {
