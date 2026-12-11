@@ -160,6 +160,7 @@ describe('widget loader drawing', () => {
     cleanupWidgets();
     roots.length = 0;
     vi.spyOn(navigator, 'languages', 'get').mockReturnValue(['de-DE']);
+    vi.spyOn(navigator, 'language', 'get').mockReturnValue('de-DE');
     await startWidget({ config: configFixture({ defaultLocale: 'pt' }) });
     expect(readDom(roots).launcher.getAttribute('aria-label')).toBe('Fale conosco');
   });
