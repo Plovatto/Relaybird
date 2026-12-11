@@ -24,6 +24,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanupWidgets();
+  document.documentElement.removeAttribute('lang');
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
@@ -56,7 +57,7 @@ describe('widget loader drawing', () => {
   it('RF-WID-01 the first click creates the iframe on the Relaybird embed address', async () => {
     const { dom, frame } = await openedWidget();
     expect(dom.panel.hidden).toBe(false);
-    expect(frame.getAttribute('src')).toBe(`${RELAYBIRD_ORIGIN}/embed/${PUBLIC_KEY}`);
+    expect(frame.getAttribute('src')).toBe(`${RELAYBIRD_ORIGIN}/embed/${PUBLIC_KEY}?locale=en`);
     expect(frame.getAttribute('title')).toBe('Support chat');
     expect(frame.getAttribute('allow')).toBe('');
     const sandbox = frame.getAttribute('sandbox') ?? '';
@@ -140,6 +141,38 @@ describe('widget loader drawing', () => {
     await startWidget();
     expect(readDom(roots).launcher.getAttribute('aria-label')).toBe('Fale conosco');
     expect(readDom(roots).panel.getAttribute('aria-label')).toBe('Chat de suporte');
+  });
+
+  it('RF-WID-10 the page language wins over the browser language', async () => {
+    vi.spyOn(navigator, 'languages', 'get').mockReturnValue(['en-US']);
+    document.documentElement.lang = 'pt-BR';
+    const { dom, frame } = await openedWidget();
+    expect(dom.launcher.getAttribute('aria-label')).toBe('Fale conosco');
+    expect(dom.panel.getAttribute('aria-label')).toBe('Chat de suporte');
+    expect(frame.getAttribute('src')).toBe(`${RELAYBIRD_ORIGIN}/embed/${PUBLIC_KEY}?locale=pt`);
+  });
+
+  it('RF-WID-10 an unsupported page language falls back to the browser, then to the organization default', async () => {
+    document.documentElement.lang = 'fr';
+    vi.spyOn(navigator, 'languages', 'get').mockReturnValue(['de-DE', 'pt-BR']);
+    await startWidget();
+    expect(readDom(roots).launcher.getAttribute('aria-label')).toBe('Fale conosco');
+    cleanupWidgets();
+    roots.length = 0;
+    vi.spyOn(navigator, 'languages', 'get').mockReturnValue(['de-DE']);
+    await startWidget({ config: configFixture({ defaultLocale: 'pt' }) });
+    expect(readDom(roots).launcher.getAttribute('aria-label')).toBe('Fale conosco');
+  });
+
+  it('RF-WID-10 changing the page language updates the launcher label and the iframe address', async () => {
+    vi.spyOn(navigator, 'languages', 'get').mockReturnValue(['en-US']);
+    const { dom, frame } = await openedWidget();
+    expect(dom.launcher.getAttribute('aria-label')).toBe('Chat with us');
+    document.documentElement.lang = 'pt';
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(dom.launcher.getAttribute('aria-label')).toBe('Fale conosco');
+    expect(dom.panel.getAttribute('aria-label')).toBe('Chat de suporte');
+    expect(frame.getAttribute('src')).toBe(`${RELAYBIRD_ORIGIN}/embed/${PUBLIC_KEY}?locale=pt`);
   });
 
   it('RF-WID-01 the launcher side and color follow the configuration', async () => {
