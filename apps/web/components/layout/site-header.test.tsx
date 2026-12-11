@@ -1,5 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import { ThemeProvider } from '@/components/theme/theme-provider';
 import en from '@/messages/en.json';
@@ -66,8 +65,7 @@ describe('SiteHeader', () => {
     expect(within(nav).getByRole('link', { name: 'Começar grátis' })).toBeInTheDocument();
   });
 
-  it('RNF-07 the mobile menu opens with aria-expanded, closes on Escape and returns focus', async () => {
-    const user = userEvent.setup();
+  it('RNF-07 the mobile menu opens with aria-expanded, closes on Escape and returns focus', () => {
     renderHeader();
 
     const button = screen.getByRole('button', { name: 'Menu' });
@@ -75,7 +73,7 @@ describe('SiteHeader', () => {
     expect(button).toHaveAttribute('aria-expanded', 'false');
     expect(document.getElementById(menuId ?? '')).not.toBeVisible();
 
-    await user.click(button);
+    fireEvent.click(button);
     expect(button).toHaveAttribute('aria-expanded', 'true');
     expect(document.getElementById(menuId ?? '')).toBeVisible();
 
@@ -84,7 +82,7 @@ describe('SiteHeader', () => {
       { name: 'Demo' },
     );
     mobileLink.focus();
-    await user.keyboard('{Escape}');
+    fireEvent.keyDown(mobileLink, { key: 'Escape' });
 
     expect(button).toHaveAttribute('aria-expanded', 'false');
     expect(button).toHaveFocus();
