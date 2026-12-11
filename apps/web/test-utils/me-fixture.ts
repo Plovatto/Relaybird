@@ -37,6 +37,8 @@ export function buildMembership(
   isDemo = false,
 ): Membership {
   return {
+    membershipId: `membership-${id}`,
+    displayName: 'Ana Souza',
     organization: {
       id,
       name,

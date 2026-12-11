@@ -55,11 +55,9 @@
     "organizationButton": "Organização: {name}",
     "organizationList": "Organizações",
     "noOrganization": "Nenhuma organização",
-    "presence": "Presença",
     "account": "Menu da conta",
     "accountLink": "Minha conta",
     "logout": "Sair",
-    "comingSoon": "Em breve",
     "createOrganization": "Criar organização"
   },
   "Demo": {
@@ -68,6 +66,20 @@
     "unavailable": "A demo não está disponível no momento.",
     "banner": "Demo pública: quem usa a conta de demonstração vê estas conversas. Os dados são reiniciados todos os dias às 04:00 (São Paulo).",
     "nameLocked": "O nome da conta de demonstração não pode ser alterado."
+  },
+  "Presence": {
+    "label": "Presença",
+    "button": "Seu status: {status}",
+    "choose": "Definir seu status",
+    "status": {
+      "online": "Online",
+      "away": "Ausente",
+      "offline": "Offline"
+    },
+    "team": "Equipe",
+    "teamError": "Não foi possível carregar a equipe.",
+    "you": "(você)",
+    "failed": "Não foi possível alterar seu status. Tente novamente."
   },
   "Roles": {
     "owner": "Proprietário",
@@ -686,7 +698,15 @@
     "leaveNamed": "Sair de {name}",
     "leaveTitle": "Sair da organização",
     "leaveDescription": "Você perderá o acesso a {name} e precisará de um novo convite para voltar.",
-    "leaveConfirm": "Sair da organização"
+    "leaveConfirm": "Sair da organização",
+    "displayName": {
+      "formLabel": "Nome de exibição em {name}",
+      "label": "Nome de exibição",
+      "hint": "Mostrado à sua equipe e aos visitantes. Deixe vazio para usar o nome da conta.",
+      "save": "Salvar nome de exibição",
+      "saved": "Nome de exibição salvo.",
+      "reset": "Usar o nome da minha conta"
+    }
   },
   "PasswordConfirmDialog": {
     "password": "Sua senha"

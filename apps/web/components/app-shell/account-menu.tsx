@@ -33,7 +33,8 @@ export function AccountMenu() {
 
   const logout = useMutation({
     mutationFn: async () => unwrapEmpty(await apiClient.POST('/api/auth/logout')),
-    onSuccess: () => {
+    onSuccess: async () => {
+      await queryClient.cancelQueries();
       queryClient.clear();
       router.push('/login');
     },
