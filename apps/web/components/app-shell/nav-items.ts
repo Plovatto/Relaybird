@@ -1,9 +1,9 @@
 import type { IconType } from 'react-icons';
-import { LuBookOpen, LuCircleUser, LuFlaskConical, LuSettings } from 'react-icons/lu';
+import { LuBookOpen, LuCircleUser, LuFlaskConical, LuInbox, LuSettings } from 'react-icons/lu';
 import type { PermissionKey } from '@/components/session/session-context';
 
 export type NavItem = Readonly<{
-  key: 'knowledge' | 'playground' | 'settings' | 'account';
+  key: 'inbox' | 'knowledge' | 'playground' | 'settings' | 'account';
   href: string;
   matchPrefix: string;
   icon: IconType;
@@ -18,6 +18,13 @@ const accountItem: NavItem = {
 };
 
 export const navItems: readonly NavItem[] = [
+  {
+    key: 'inbox',
+    href: '/app/inbox',
+    matchPrefix: '/app/inbox',
+    icon: LuInbox,
+    permission: 'conversations:read',
+  },
   {
     key: 'knowledge',
     href: '/app/knowledge',

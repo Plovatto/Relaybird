@@ -87,10 +87,59 @@
     "agent": "Agent"
   },
   "AppNav": {
+    "inbox": "Inbox",
     "knowledge": "Knowledge base",
     "playground": "Playground",
     "settings": "Settings",
     "account": "Account"
+  },
+  "Inbox": {
+    "title": "Inbox",
+    "description": "Follow conversations that need a person and search through all of them.",
+    "searchLabel": "Search conversations",
+    "searchPlaceholder": "Search by message, name or email",
+    "noResultsTitle": "No conversations found",
+    "noResultsDescription": "Try another name, email or word from the message.",
+    "selectTitle": "Select a conversation",
+    "selectDescription": "Pick a conversation from the list to read it here.",
+    "back": "Back to the list",
+    "tabs": {
+      "label": "Inbox sections",
+      "queue": "Queue",
+      "mine": "Mine",
+      "all": "All",
+      "closed": "Closed",
+      "countSuffix": ", {count, plural, one {# conversation} other {# conversations}}"
+    },
+    "empty": {
+      "queue": {
+        "title": "The queue is empty",
+        "description": "Conversations waiting for a person show up here as soon as they arrive."
+      },
+      "mine": {
+        "title": "Nothing assigned to you",
+        "description": "Conversations you claim will be listed here."
+      },
+      "all": {
+        "title": "No open conversations",
+        "description": "Open conversations with visitors appear here."
+      },
+      "closed": {
+        "title": "No closed conversations",
+        "description": "Conversations that were closed will be kept here."
+      }
+    },
+    "item": {
+      "anonymousVisitor": "Visitor",
+      "hasContact": "Contact details shared",
+      "noContact": "No contact details",
+      "noMessages": "No messages yet",
+      "assignedTo": "With {name}",
+      "locale": {
+        "en": "EN",
+        "pt": "PT"
+      }
+    }
   },
   "NotFound": {
     "title": "Page not found",

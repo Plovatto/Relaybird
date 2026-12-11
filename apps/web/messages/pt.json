@@ -87,10 +87,59 @@
     "agent": "Agente"
   },
   "AppNav": {
+    "inbox": "Caixa de entrada",
     "knowledge": "Base de conhecimento",
     "playground": "Testar assistente",
     "settings": "Configurações",
     "account": "Minha conta"
+  },
+  "Inbox": {
+    "title": "Caixa de entrada",
+    "description": "Acompanhe as conversas que precisam de uma pessoa e pesquise em todas elas.",
+    "searchLabel": "Pesquisar conversas",
+    "searchPlaceholder": "Pesquisar por mensagem, nome ou e-mail",
+    "noResultsTitle": "Nenhuma conversa encontrada",
+    "noResultsDescription": "Tente outro nome, e-mail ou palavra da mensagem.",
+    "selectTitle": "Selecione uma conversa",
+    "selectDescription": "Escolha uma conversa da lista para lê-la aqui.",
+    "back": "Voltar para a lista",
+    "tabs": {
+      "label": "Seções da caixa de entrada",
+      "queue": "Fila",
+      "mine": "Minhas",
+      "all": "Todas",
+      "closed": "Encerradas",
+      "countSuffix": ", {count, plural, one {# conversa} other {# conversas}}"
+    },
+    "empty": {
+      "queue": {
+        "title": "A fila está vazia",
+        "description": "As conversas que esperam por uma pessoa aparecem aqui assim que chegam."
+      },
+      "mine": {
+        "title": "Nada atribuído a você",
+        "description": "As conversas que você assumir serão listadas aqui."
+      },
+      "all": {
+        "title": "Nenhuma conversa aberta",
+        "description": "As conversas abertas com visitantes aparecem aqui."
+      },
+      "closed": {
+        "title": "Nenhuma conversa encerrada",
+        "description": "As conversas que forem encerradas ficam guardadas aqui."
+      }
+    },
+    "item": {
+      "anonymousVisitor": "Visitante",
+      "hasContact": "Contato informado",
+      "noContact": "Sem contato informado",
+      "noMessages": "Ainda sem mensagens",
+      "assignedTo": "Com {name}",
+      "locale": {
+        "en": "EN",
+        "pt": "PT"
+      }
+    }
   },
   "NotFound": {
     "title": "Página não encontrada",

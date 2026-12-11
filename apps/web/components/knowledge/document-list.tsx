@@ -2,12 +2,11 @@
 
 import { useFormatter, useTranslations } from 'next-intl';
 import { type ReactNode, useState } from 'react';
-import { LuSearch } from 'react-icons/lu';
+import { SearchInput } from '@/components/forms/search-input';
 import { Pill } from '@/components/states/pill';
 import { type Membership, useCan } from '@/components/session/session-context';
 import { EmptyState } from '@/components/states/empty-state';
 import { QueryFallback } from '@/components/states/query-fallback';
-import { controlClassName } from '@/components/team/control-class-name';
 import { Link } from '@/i18n/navigation';
 import { type DocumentSummary, useDocuments } from '@/lib/api/documents';
 import { cn } from '@/lib/cn';
@@ -226,20 +225,13 @@ export function DocumentList({
   return (
     <div className="flex flex-col gap-4">
       {canWrite ? <DocumentUpload orgId={organization.id} /> : null}
-      <div className="relative w-full sm:max-w-sm">
-        <LuSearch
-          aria-hidden="true"
-          className="text-muted-foreground pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2"
-        />
-        <input
-          type="search"
-          aria-label={t('searchLabel')}
-          placeholder={t('searchPlaceholder')}
-          value={searchInput}
-          onChange={(event) => setSearchInput(event.target.value)}
-          className={`${controlClassName} w-full ps-9`}
-        />
-      </div>
+      <SearchInput
+        label={t('searchLabel')}
+        placeholder={t('searchPlaceholder')}
+        value={searchInput}
+        onChange={setSearchInput}
+        className="sm:max-w-sm"
+      />
       <DocumentResults organization={organization} search={search} />
     </div>
   );
