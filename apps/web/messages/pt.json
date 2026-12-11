@@ -22,6 +22,124 @@
     "login": "Entrar",
     "startFree": "Começar grátis"
   },
+  "Legal": {
+    "privacy": {
+      "title": "Política de privacidade",
+      "updated": "Rascunho. A data da última atualização é definida na publicação.",
+      "intro": "Esta página explica quais dados o Relaybird trata, por quê, por quanto tempo e o que você pode fazer a respeito. É um rascunho para revisão do responsável e não é aconselhamento jurídico.",
+      "sections": [
+        {
+          "id": "roles",
+          "heading": "Quem somos e nossos papéis",
+          "paragraphs": [
+            "O Relaybird é um serviço de demonstração mantido pela pessoa indicada na LICENSE do projeto.",
+            "Nos dados das contas da equipe, o Relaybird é o controlador. Nas conversas de visitantes, cada organização que usa o Relaybird é a controladora e o Relaybird atua como operador em nome dela."
+          ]
+        },
+        {
+          "id": "data",
+          "heading": "O que tratamos",
+          "paragraphs": ["Tratamos estes dados para operar o serviço:"],
+          "items": [
+            "Contas: e-mail, nome, hash da senha, idioma e tema.",
+            "Sessões com endereço IP e user agent, e eventos de auditoria com endereço IP.",
+            "Dados da organização e os arquivos de conhecimento que você envia.",
+            "Conversas. O nome ou e-mail do visitante só é guardado com o consentimento dele.",
+            "Um token aleatório que identifica o visitante no navegador.",
+            "Um identificador de cliente do Stripe em modo de teste. Dados de cartão nunca chegam ao Relaybird."
+          ]
+        },
+        {
+          "id": "ai",
+          "heading": "Provedores de IA",
+          "paragraphs": [
+            "As mensagens e os trechos recuperados da base de conhecimento são enviados ao Google Gemini, com o Groq como alternativa, para escrever as respostas.",
+            "Nos planos gratuitos, esses provedores podem usar o conteúdo para melhorar seus serviços, inclusive para treinar modelos. Não compartilhe dados sensíveis. O widget mostra o mesmo aviso."
+          ]
+        },
+        {
+          "id": "cookies",
+          "heading": "Cookies e armazenamento local",
+          "paragraphs": ["O Relaybird usa apenas o que o serviço precisa:"],
+          "items": [
+            "rb_session: o cookie HttpOnly de login do domínio da API.",
+            "NEXT_LOCALE: lembra o seu idioma.",
+            "Armazenamento local: seu tema, o estado da barra lateral e o token do visitante.",
+            "Não há cookies de rastreamento, de análise ou de publicidade, nem fingerprinting nem geolocalização.",
+            "Os endereços IP dos visitantes são usados apenas em memória para limites de uso e nunca são guardados.",
+            "Os endereços IP da equipe são guardados com as sessões e os eventos de auditoria, conforme a retenção abaixo."
+          ]
+        },
+        {
+          "id": "retention",
+          "heading": "Por quanto tempo guardamos os dados",
+          "paragraphs": [
+            "Uma rotina diária apaga os dados que passaram do prazo de retenção:"
+          ],
+          "items": [
+            "Conversas, com mensagens, citações e perguntas sem resposta: 30 dias após a última mensagem no plano Free e 365 dias no plano Pro, com 7 dias de carência após um downgrade.",
+            "Visitantes sem conversa: 30 dias após a última visita.",
+            "Sessões: 7 dias após expirarem ou serem encerradas.",
+            "Tentativas de login que falharam (e-mail e IP): 24 horas.",
+            "Entregas de webhook que não estão mais pendentes: 30 dias.",
+            "Eventos de auditoria: 1 ano.",
+            "Tarefas em segundo plano concluídas: 7 dias, e as que falharam: 30 dias.",
+            "Registros de exportação de conversas: 7 dias, e o arquivo exportado em si após 24 horas.",
+            "Respostas em cache: quando expiram.",
+            "Identificadores de eventos do Stripe já processados: 90 dias.",
+            "Contadores diários da plataforma: 90 dias.",
+            "Organizações excluídas e todos os seus dados: 24 horas após a exclusão.",
+            "Arquivos órfãos no armazenamento: removidos por uma limpeza periódica.",
+            "Os contadores mensais de uso, que não têm dados pessoais, e as versões da base de conhecimento são mantidos."
+          ]
+        },
+        {
+          "id": "rights",
+          "heading": "Seus direitos",
+          "paragraphs": [
+            "Pela LGPD você pode acessar, exportar e excluir seus dados.",
+            "Quem faz parte da equipe exporta os dados da conta em Conta, Exportar meus dados, e pode excluir a conta ali mesmo. A exportação não inclui o conteúdo das mensagens, que pertence à organização controladora.",
+            "Visitantes devem pedir à organização com quem conversaram. Proprietários e administradores podem excluir de forma permanente uma conversa encerrada e exportar conversas em CSV."
+          ]
+        },
+        {
+          "id": "security",
+          "heading": "Segurança e armazenamento",
+          "paragraphs": [
+            "Os dados são criptografados em repouso no Neon (banco de dados) e no Cloudflare R2 (arquivos) e em trânsito com TLS. Os segredos de webhook são guardados lacrados.",
+            "Os backups seguem o plano gratuito do Neon, que oferece uma janela curta de restauração. Isso é uma limitação da instalação de demonstração. Os provedores podem tratar dados fora do Brasil."
+          ]
+        },
+        {
+          "id": "subprocessors",
+          "heading": "Suboperadores",
+          "paragraphs": ["O Relaybird depende destes serviços:"],
+          "items": [
+            "Neon: banco de dados.",
+            "Cloudflare: armazenamento de arquivos (R2), hospedagem (Workers) e o túnel até a API.",
+            "Google (Gemini) e Groq: respostas de IA.",
+            "Stripe: cobrança, apenas em modo de teste.",
+            "Amazon Web Services: a hospedagem da API.",
+            "GitHub: código e registro de imagens de contêiner, sem dados pessoais."
+          ]
+        },
+        {
+          "id": "demo",
+          "heading": "Demonstração pública",
+          "paragraphs": [
+            "A demonstração usa uma única conta compartilhada. Quem a usa vê as mesmas conversas, e os dados são reiniciados todos os dias."
+          ]
+        },
+        {
+          "id": "contact",
+          "heading": "Alterações e contato",
+          "paragraphs": [
+            "Esta política pode ser atualizada, e a data acima muda quando isso acontecer. Relate problemas de segurança por meio dos avisos de segurança privados do GitHub. Um e-mail de contato só aparece aqui se o responsável informar um."
+          ]
+        }
+      ]
+    }
+  },
   "Footer": {
     "label": "Rodapé",
     "copyright": "© Relaybird",

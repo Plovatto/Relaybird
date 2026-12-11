@@ -22,6 +22,124 @@
     "login": "Sign in",
     "startFree": "Start free"
   },
+  "Legal": {
+    "privacy": {
+      "title": "Privacy policy",
+      "updated": "Draft. The last update date is set at release.",
+      "intro": "This page explains what data Relaybird processes, why, for how long and what you can do about it. It is a draft for the owner to review and is not legal advice.",
+      "sections": [
+        {
+          "id": "roles",
+          "heading": "Who we are and our roles",
+          "paragraphs": [
+            "Relaybird is a demonstration service run by the person named in the project LICENSE.",
+            "For the data of team accounts, Relaybird is the controller. For visitor conversations, each organization that uses Relaybird is the controller and Relaybird is the processor acting on its behalf."
+          ]
+        },
+        {
+          "id": "data",
+          "heading": "What we process",
+          "paragraphs": ["We process the following data to run the service:"],
+          "items": [
+            "Accounts: email, name, password hash, language and theme.",
+            "Sessions with IP address and user agent, and audit events with IP address.",
+            "Organization data and the knowledge files you upload.",
+            "Conversations. The visitor name or email is stored only with the visitor's consent.",
+            "A random token that identifies the visitor in the browser.",
+            "A Stripe test-mode customer id. Card data never reaches Relaybird."
+          ]
+        },
+        {
+          "id": "ai",
+          "heading": "AI providers",
+          "paragraphs": [
+            "Messages and the retrieved excerpts of the knowledge base are sent to Google Gemini, with Groq as a fallback, to write the answers.",
+            "On free tiers these providers may use the content to improve their services, including model training. Do not share sensitive data. The widget shows the same notice."
+          ]
+        },
+        {
+          "id": "cookies",
+          "heading": "Cookies and local storage",
+          "paragraphs": ["Relaybird uses only what the service needs:"],
+          "items": [
+            "rb_session: the HttpOnly sign-in cookie of the API domain.",
+            "NEXT_LOCALE: remembers your language.",
+            "Local storage: your theme, the sidebar state and the visitor token.",
+            "There are no tracking, analytics or advertising cookies, no fingerprinting and no geolocation.",
+            "Visitor IP addresses are used in memory for rate limits and are never stored.",
+            "Staff IP addresses are stored with sessions and audit events, as described under retention."
+          ]
+        },
+        {
+          "id": "retention",
+          "heading": "How long we keep data",
+          "paragraphs": [
+            "A daily job deletes data that passed its retention period:"
+          ],
+          "items": [
+            "Conversations, with their messages, citations and unanswered questions: 30 days after the last message on the Free plan and 365 days on the Pro plan, with a 7-day grace period after a downgrade.",
+            "Visitors without a conversation: 30 days after they were last seen.",
+            "Sessions: 7 days after they expire or are revoked.",
+            "Failed sign-in attempts (email and IP): 24 hours.",
+            "Webhook deliveries that are no longer pending: 30 days.",
+            "Audit events: 1 year.",
+            "Finished background jobs: 7 days, and failed ones: 30 days.",
+            "Conversation export rows: 7 days, and the exported file itself after 24 hours.",
+            "Cached answers: when they expire.",
+            "Processed Stripe event ids: 90 days.",
+            "Daily platform counters: 90 days.",
+            "Deleted organizations and all their data: 24 hours after deletion.",
+            "Orphaned stored files: removed by a periodic cleanup.",
+            "Monthly usage counters, which hold no personal data, and knowledge base versions are kept."
+          ]
+        },
+        {
+          "id": "rights",
+          "heading": "Your rights",
+          "paragraphs": [
+            "Under the Brazilian LGPD you can access, export and delete your data.",
+            "Team members export their account data in Account, Export my data, and can delete the account there. The export does not include message content, which belongs to the organization that is the controller.",
+            "Visitors should ask the organization they wrote to. Owners and admins can permanently delete a closed conversation and export conversations as CSV."
+          ]
+        },
+        {
+          "id": "security",
+          "heading": "Security and storage",
+          "paragraphs": [
+            "Data is encrypted at rest at Neon (database) and Cloudflare R2 (files) and in transit with TLS. Webhook secrets are stored sealed.",
+            "Backups follow the Neon free plan, which offers a short restore window. This is a limit of the demonstration setup. Providers may process data outside Brazil."
+          ]
+        },
+        {
+          "id": "subprocessors",
+          "heading": "Subprocessors",
+          "paragraphs": ["Relaybird relies on these services:"],
+          "items": [
+            "Neon: database.",
+            "Cloudflare: file storage (R2), hosting (Workers) and the tunnel to the API.",
+            "Google (Gemini) and Groq: AI answers.",
+            "Stripe: billing, in test mode only.",
+            "Amazon Web Services: the API host.",
+            "GitHub: code and container image registry, with no personal data."
+          ]
+        },
+        {
+          "id": "demo",
+          "heading": "Public demo",
+          "paragraphs": [
+            "The demo uses one shared account. Anyone using it sees the same conversations, and its data resets every day."
+          ]
+        },
+        {
+          "id": "contact",
+          "heading": "Changes and contact",
+          "paragraphs": [
+            "We may update this policy and will change the date above when we do. Report security issues through GitHub private security advisories. A contact email appears here only if the owner provides one."
+          ]
+        }
+      ]
+    }
+  },
   "Footer": {
     "label": "Footer",
     "copyright": "© Relaybird",
