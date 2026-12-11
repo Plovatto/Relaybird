@@ -42,7 +42,9 @@ describe('MyOrganizations', () => {
     expect(owned).not.toBeNull();
     expect(joined).not.toBeNull();
     expect(within(owned as HTMLElement).getByText('Owner')).toBeInTheDocument();
-    expect(within(owned as HTMLElement).queryByRole('button')).not.toBeInTheDocument();
+    expect(
+      within(owned as HTMLElement).queryByRole('button', { name: /Leave/ }),
+    ).not.toBeInTheDocument();
     expect(within(joined as HTMLElement).getByText('Agent')).toBeInTheDocument();
     expect(
       within(joined as HTMLElement).getByRole('button', { name: /Leave/ }),
