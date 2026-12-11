@@ -5,6 +5,7 @@ const nonRuntime = [
   '(^|/)vitest\\.(config|setup)\\.[cm]?[jt]s$',
   '(^|/)(playwright|eslint|postcss)\\.config\\.[cm]?[jt]s$',
   '^packages/[^/]+/scripts/',
+  '^apps/web/open-next\\.config\\.ts$',
 ];
 
 module.exports = {
@@ -67,7 +68,9 @@ module.exports = {
   ],
   options: {
     doNotFollow: { path: 'node_modules' },
-    exclude: { path: '^(apps|packages)/[^/]+/(\\.next|dist|coverage|public)/' },
+    exclude: {
+      path: '^(apps|packages)/[^/]+/(\\.next|\\.open-next|\\.wrangler|dist|coverage|public)/',
+    },
     tsPreCompilationDeps: true,
     combinedDependencies: true,
     tsConfig: { fileName: 'apps/web/tsconfig.json' },

@@ -10,31 +10,39 @@ Web app for Relaybird, a multi-tenant AI customer-support SaaS: Next.js dashboar
 - Companion repository: [API-Relaybird](https://github.com/Plovatto/API-Relaybird), the API (REST and Socket.IO).
 - Requirements are tracked by stable IDs (`RF-`, `RN-`, `SEG-`, `RNF-`, `PRIV-`) cited in issues, commits, tests and pull requests.
 
-## Deploy (Vercel)
+## Deploy (Cloudflare Workers)
 
-The web app is deployed on Vercel (Hobby plan) from `main`. The repository ships no `vercel.json`: Vercel detects Next.js and npm workspaces on its own, so everything below is project configuration.
+The web app runs on Cloudflare Workers through the OpenNext adapter (`@opennextjs/cloudflare`). On every push to `main`, and on a manual run, the `Deploy` workflow (`.github/workflows/deploy.yml`) builds the Worker with `npm run build:worker -w @relaybird/web` (the Next.js build, including the `prebuild` step that writes `public/widget.js`, `public/embed.js` and `public/embed.css`, followed by the OpenNext bundle) and deploys it with `npm run deploy:worker -w @relaybird/web`.
 
-| Setting | Value |
+| File | Purpose |
 | --- | --- |
-| Root Directory | `apps/web` |
-| Framework Preset | Next.js |
-| Node.js version | Taken from `engines.node` in `apps/web/package.json` (`^22.22.2 \|\| ^24.15.0`, the same range as the root `package.json`; `.nvmrc` pins 22.22.2 for local development) |
-| Install Command | Default (`npm install`, run from the monorepo root because the workspace lockfile lives there) |
-| Build Command | `npm run build` (its `prebuild` step writes `public/widget.js`, `public/embed.js` and `public/embed.css`, so set it explicitly) |
-| Output Directory | Default |
+| `apps/web/wrangler.json` | Worker `relaybird-web`, served only on the custom domain `relaybird.plovatto.dev` (`workers_dev` is off), with the `nodejs_compat` and `fetch_redirect_error` compatibility flags |
+| `apps/web/open-next.config.ts` | Serves prerendered pages from the Worker static assets, so no R2 bucket is needed |
 
-Environment variables (Production and Preview):
+Build-time environment, set in the workflow:
 
-| Variable | Purpose |
+| Variable | Value |
 | --- | --- |
-| `NEXT_PUBLIC_API_URL` | Public URL of the API, `https://relaybird-api.plovatto.dev` |
-| `NEXT_PUBLIC_SITE_URL` | Public URL of the site, `https://relaybird.plovatto.dev` |
-| `NEXT_PUBLIC_DEMO_PUBLIC_KEY` | Public widget key of the demo organization, shown on the login page |
-| `API_INTERNAL_URL` | API URL used by the Next.js server on the `/embed` page |
+| `NEXT_PUBLIC_API_URL` | `https://relaybird-api.plovatto.dev` |
+| `NEXT_PUBLIC_SITE_URL` | `https://relaybird.plovatto.dev` |
+| `NEXT_PUBLIC_DEMO_PUBLIC_KEY` | The repository variable of the same name; when it is empty the login page renders no demo widget |
 
-Manual steps, done once and outside this repository: import the repository in Vercel, apply the settings above, and add the custom domain `relaybird.plovatto.dev`.
+`API_INTERNAL_URL` is not set on Workers, so the `/embed` proxy reaches the API through `NEXT_PUBLIC_API_URL`.
 
-The security headers are defined in the app itself (`next.config.ts` and `proxy.ts`), so preview deployments send exactly the same headers as production.
+Repository settings (Settings, Secrets and variables, Actions):
+
+| Name | Kind | Purpose |
+| --- | --- | --- |
+| `CLOUDFLARE_DEPLOY_ENABLED` | Variable | `true` turns the deploy job on; while it is unset the job is skipped, so `main` stays green |
+| `CLOUDFLARE_API_TOKEN` | Secret | API token from the "Edit Cloudflare Workers" template, limited to the account and the `plovatto.dev` zone, plus Zone DNS Edit on that zone |
+| `CLOUDFLARE_ACCOUNT_ID` | Secret | ID of the Cloudflare account that owns the `plovatto.dev` zone |
+| `NEXT_PUBLIC_DEMO_PUBLIC_KEY` | Variable | Public widget key of the demo organization (optional) |
+
+The first deploy attaches `relaybird.plovatto.dev` to the Worker, and Cloudflare creates its DNS record and certificate. A custom domain cannot be created on a hostname that already has a CNAME record, so remove any old record for that hostname first.
+
+Local preview in the Workers runtime: `npm run build:worker -w @relaybird/web`, then `npm run preview:worker -w @relaybird/web`. OpenNext does not fully support Windows, and its build fails there when the project path has non-ASCII characters, so build on Linux or in WSL.
+
+The security headers are defined in the app itself (`next.config.ts` and `proxy.ts`), so the Worker sends the same headers as `next start`.
 
 ## Widget
 
