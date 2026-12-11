@@ -13,6 +13,7 @@ import { Link, useRouter } from '@/i18n/navigation';
 import { apiClient } from '@/lib/api/client';
 import { unwrap } from '@/lib/api/unwrap';
 import { authLinkClass } from './auth-styles';
+import { DemoLoginButton } from './demo-login-button';
 import { useSyncProfileLocale } from './use-sync-profile-locale';
 
 const HOME_PATH = '/app';
@@ -20,9 +21,10 @@ const LOGIN_LIMITS = { email: { max: 254 }, password: { max: 128 } } as const;
 
 type LoginFormProps = Readonly<{
   next?: string | undefined;
+  demo?: boolean;
 }>;
 
-export function LoginForm({ next }: LoginFormProps) {
+export function LoginForm({ next, demo = false }: LoginFormProps) {
   const t = useTranslations('Auth');
   const router = useRouter();
   const syncProfileLocale = useSyncProfileLocale();
@@ -70,6 +72,7 @@ export function LoginForm({ next }: LoginFormProps) {
         <FormError error={submitError} />
         <SubmitButton pending={isSubmitting}>{t('login')}</SubmitButton>
       </form>
+      {demo ? <DemoLoginButton /> : null}
       <div className="text-muted-foreground flex flex-col items-center gap-2 text-sm">
         <Link href={`/recover${carryNext}`} className={authLinkClass}>
           {t('forgotPassword')}

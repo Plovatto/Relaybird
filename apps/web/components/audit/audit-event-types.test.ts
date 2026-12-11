@@ -18,6 +18,15 @@ const EVENT_TYPES = [
   'assistant.updated',
   'widget.updated',
   'widget.key_rotated',
+  'conversations.exported',
+  'billing.checkout_started',
+  'billing.portal_opened',
+  'billing.plan_changed',
+  'webhook.created',
+  'webhook.updated',
+  'webhook.deleted',
+  'webhook.secret_rotated',
+  'webhook.disabled',
 ];
 
 describe('audit event types', () => {

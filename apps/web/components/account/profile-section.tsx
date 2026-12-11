@@ -19,6 +19,7 @@ import { useUpdateProfile } from '@/lib/api/profile';
 
 export function ProfileSection() {
   const t = useTranslations('Account.profile');
+  const tDemo = useTranslations('Demo');
   const rules = useFieldRules();
   const router = useRouter();
   const pathname = usePathname();
@@ -43,7 +44,9 @@ export function ProfileSection() {
 
   const onSubmit = submit(async (values) => {
     setSaved(false);
-    const { user: updated } = await update.mutateAsync(values);
+    const { user: updated } = await update.mutateAsync(
+      user.isDemo ? { locale: values.locale } : values,
+    );
     form.reset({ name: updated.name, locale: updated.locale });
     if (updated.locale !== user.locale) {
       router.replace(pathname, { locale: updated.locale });
@@ -58,6 +61,8 @@ export function ProfileSection() {
         <TextField
           label={t('name')}
           autoComplete="name"
+          readOnly={user.isDemo}
+          hint={user.isDemo ? tDemo('nameLocked') : undefined}
           {...form.register('name')}
           error={errors.name?.message}
         />

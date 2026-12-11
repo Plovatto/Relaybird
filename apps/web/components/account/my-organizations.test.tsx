@@ -95,4 +95,19 @@ describe('MyOrganizations', () => {
     );
     expect(within(screen.getByRole('list')).getByText('Globex')).toBeInTheDocument();
   });
+
+  it('RF-UI-06 Leave and Create organization are hidden for the demo user', async () => {
+    get.mockResolvedValue(
+      apiData(buildMe([buildMembership('agent', 'org-demo', 'Fernwood', true)], true)),
+    );
+    renderSection();
+
+    await screen.findByText('Fernwood', { selector: 'span[title]' });
+    expect(screen.queryByRole('button', { name: /Leave/ })).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Organization:/ }));
+
+    expect(await screen.findByRole('listbox')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Create organization' })).not.toBeInTheDocument();
+  });
 });

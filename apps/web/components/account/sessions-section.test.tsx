@@ -1,7 +1,7 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { apiClient } from '@/lib/api/client';
 import { apiData, apiFailure } from '@/test-utils/api-result';
-import { buildMe } from '@/test-utils/me-fixture';
+import { buildMe, buildMembership } from '@/test-utils/me-fixture';
 import { renderInSession } from '@/test-utils/render-in-session';
 import { SessionsSection } from './sessions-section';
 
@@ -153,5 +153,17 @@ describe('SessionsSection', () => {
     expect(
       screen.queryByRole('button', { name: 'End all other sessions' }),
     ).not.toBeInTheDocument();
+  });
+
+  it('RF-UI-06 session revoke buttons are hidden for the demo user', async () => {
+    get.mockImplementation(async (path: string) =>
+      path === '/api/me/sessions'
+        ? apiData({ items: [CURRENT, OTHER], nextCursor: null })
+        : apiData(buildMe([buildMembership('agent', 'org-demo', 'Fernwood', true)], true)),
+    );
+    renderInSession(<SessionsSection />);
+
+    expect(await screen.findByText('This device')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /End/ })).not.toBeInTheDocument();
   });
 });

@@ -5,6 +5,7 @@ import { PasswordSection } from '@/components/account/password-section';
 import { ProfileSection } from '@/components/account/profile-section';
 import { RecoveryCodesSection } from '@/components/account/recovery-codes-section';
 import { SessionsSection } from '@/components/account/sessions-section';
+import { HideForDemo } from '@/components/session/hide-for-demo';
 import { SettingsPage } from '@/components/settings/settings-page';
 
 export default async function AccountPage({
@@ -17,11 +18,17 @@ export default async function AccountPage({
   return (
     <SettingsPage title={t('title')} description={t('description')}>
       <ProfileSection />
-      <PasswordSection />
+      <HideForDemo>
+        <PasswordSection />
+      </HideForDemo>
       <SessionsSection />
-      <RecoveryCodesSection />
+      <HideForDemo>
+        <RecoveryCodesSection />
+      </HideForDemo>
       <MyOrganizations />
-      <DeleteAccountSection />
+      <HideForDemo>
+        <DeleteAccountSection />
+      </HideForDemo>
     </SettingsPage>
   );
 }

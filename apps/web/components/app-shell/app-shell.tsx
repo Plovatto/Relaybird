@@ -5,6 +5,7 @@ import { MAIN_CONTENT_ID } from '@/components/layout/skip-link';
 import { NoOrganizationState } from '@/components/organization/no-organization-state';
 import { useSession } from '@/components/session/session-context';
 import { usePathname } from '@/i18n/navigation';
+import { DemoBanner } from './demo-banner';
 import { isAccountPage } from './nav-items';
 import { Sidebar } from './sidebar';
 import { Topbar } from './topbar';
@@ -93,7 +94,8 @@ export function AppShell({ children }: Readonly<{ children: ReactNode }>) {
           tabIndex={-1}
           className="flex-1 px-4 py-6 focus:outline-none sm:px-6 lg:px-8"
         >
-          <div className="mx-auto w-full max-w-6xl min-w-0">
+          <div className="mx-auto flex w-full max-w-6xl min-w-0 flex-col gap-6">
+            <DemoBanner />
             {memberships.length === 0 && !isAccountPage(pathname) ? (
               <NoOrganizationState />
             ) : (

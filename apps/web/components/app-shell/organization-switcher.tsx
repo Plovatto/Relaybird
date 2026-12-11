@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { LuBuilding2, LuCheck, LuChevronsUpDown, LuPlus } from 'react-icons/lu';
 import { CreateOrganizationDialog } from '@/components/organization/create-organization-dialog';
+import { HideForDemo } from '@/components/session/hide-for-demo';
 import { useSession } from '@/components/session/session-context';
 import { cn } from '@/lib/cn';
 import { usePopupMenu } from './use-popup-menu';
@@ -89,19 +90,21 @@ export function OrganizationSwitcher({ collapsed }: Readonly<{ collapsed: boolea
               );
             })}
           </div>
-          <button
-            type="button"
-            data-menu-action
-            tabIndex={-1}
-            onClick={() => {
-              close(true);
-              setCreating(true);
-            }}
-            className="border-border hover:bg-muted focus-visible:bg-muted flex min-h-11 w-full items-center gap-2 rounded-md border-t px-3 text-left text-sm focus-visible:outline-none"
-          >
-            <LuPlus aria-hidden="true" className="size-4 shrink-0" />
-            {t('createOrganization')}
-          </button>
+          <HideForDemo>
+            <button
+              type="button"
+              data-menu-action
+              tabIndex={-1}
+              onClick={() => {
+                close(true);
+                setCreating(true);
+              }}
+              className="border-border hover:bg-muted focus-visible:bg-muted flex min-h-11 w-full items-center gap-2 rounded-md border-t px-3 text-left text-sm focus-visible:outline-none"
+            >
+              <LuPlus aria-hidden="true" className="size-4 shrink-0" />
+              {t('createOrganization')}
+            </button>
+          </HideForDemo>
         </div>
       ) : null}
       {creating ? <CreateOrganizationDialog onClose={() => setCreating(false)} /> : null}

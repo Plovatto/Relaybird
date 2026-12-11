@@ -226,4 +226,16 @@ describe('AppShell', () => {
     expect(screen.queryByRole('link', { name: 'Settings' })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Organization: Beta' })).toBeInTheDocument();
   });
+
+  it('RN-25 the demo banner shows in the demo organization only', () => {
+    const demo = buildMe([buildMembership('agent', 'org-demo', 'Fernwood', true)], true);
+    const { unmount } = render(shell(demo));
+
+    expect(screen.getByRole('note')).toHaveTextContent(en.Demo.banner);
+    unmount();
+
+    render(shell());
+
+    expect(screen.queryByRole('note')).not.toBeInTheDocument();
+  });
 });
