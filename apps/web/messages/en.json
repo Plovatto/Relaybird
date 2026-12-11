@@ -33,11 +33,9 @@
     "organizationButton": "Organization: {name}",
     "organizationList": "Organizations",
     "noOrganization": "No organization",
-    "presence": "Presence",
     "account": "Account menu",
     "accountLink": "My account",
     "logout": "Log out",
-    "comingSoon": "Coming soon",
     "createOrganization": "Create organization"
   },
   "Demo": {
@@ -46,6 +44,20 @@
     "unavailable": "The demo is not available right now.",
     "banner": "Public demo: anyone using the demo account sees these conversations. Data resets every day at 04:00 (São Paulo).",
     "nameLocked": "The demo account name cannot be changed."
+  },
+  "Presence": {
+    "label": "Presence",
+    "button": "Your status: {status}",
+    "choose": "Set your status",
+    "status": {
+      "online": "Online",
+      "away": "Away",
+      "offline": "Offline"
+    },
+    "team": "Team",
+    "teamError": "Could not load the team.",
+    "you": "(you)",
+    "failed": "Could not change your status. Try again."
   },
   "Roles": {
     "owner": "Owner",
@@ -664,7 +676,15 @@
     "leaveNamed": "Leave {name}",
     "leaveTitle": "Leave organization",
     "leaveDescription": "You will lose access to {name} and will need a new invite to come back.",
-    "leaveConfirm": "Leave organization"
+    "leaveConfirm": "Leave organization",
+    "displayName": {
+      "formLabel": "Display name in {name}",
+      "label": "Display name",
+      "hint": "Shown to your team and to visitors. Leave empty to use your account name.",
+      "save": "Save display name",
+      "saved": "Display name saved.",
+      "reset": "Use my account name"
+    }
   },
   "PasswordConfirmDialog": {
     "password": "Your password"

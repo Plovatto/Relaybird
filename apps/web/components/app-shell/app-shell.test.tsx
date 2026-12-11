@@ -5,7 +5,9 @@ import { SessionProvider } from '@/components/session/session-context';
 import { CURRENT_ORG_STORAGE_KEY } from '@/components/session/use-stored-org-id';
 import { apiClient } from '@/lib/api/client';
 import type { MeResponse } from '@/lib/api/use-me';
+import { RealtimeContext } from '@/lib/realtime/realtime-context';
 import en from '@/messages/en.json';
+import { createNoopRealtimeValue } from '@/test-utils/fake-realtime';
 import { buildMe, buildMembership } from '@/test-utils/me-fixture';
 import { setMockPathname } from '@/test-utils/navigation-mock';
 import { AppShell } from './app-shell';
@@ -23,9 +25,11 @@ function shell(me: MeResponse = buildMe()) {
     <NextIntlClientProvider locale="en" messages={en}>
       <QueryProvider>
         <SessionProvider me={me}>
-          <AppShell>
-            <p>Page content</p>
-          </AppShell>
+          <RealtimeContext.Provider value={createNoopRealtimeValue()}>
+            <AppShell>
+              <p>Page content</p>
+            </AppShell>
+          </RealtimeContext.Provider>
         </SessionProvider>
       </QueryProvider>
     </NextIntlClientProvider>
@@ -167,10 +171,10 @@ describe('AppShell', () => {
     expect(screen.getByRole('link', { name: 'Account' })).not.toHaveAttribute('aria-current');
   });
 
-  it('RF-UI-01 shell shows the presence placeholder', () => {
+  it('RF-UI-01 shell shows the presence control with the own status', () => {
     render(shell());
 
-    expect(screen.getByText('Presence')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Online/ })).toBeInTheDocument();
   });
 
   it('RF-UI-02 settings nav is shown to an owner and an admin', () => {
