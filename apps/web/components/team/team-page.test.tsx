@@ -75,6 +75,17 @@ describe('TeamPage', () => {
     expect(within(row('Bruno Lima')).queryByRole('button')).not.toBeInTheDocument();
   });
 
+  it('RF-ORG-07 the phone card labels the joined date with "Joined"', async () => {
+    mockApi('owner', [ana, carla]);
+    renderInSession(<TeamPage />);
+
+    await screen.findByText('Carla Dias');
+
+    const label = within(row('Carla Dias')).getByText('Joined');
+    expect(label).toHaveClass('sm:hidden');
+    expect(label.parentElement).toHaveTextContent('Joined Mar 4, 2026');
+  });
+
   it('RF-UI-02 an agent sees a no-access state and the members are never requested', async () => {
     mockApi('agent', [ana]);
     renderInSession(<TeamPage />);
