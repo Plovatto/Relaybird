@@ -1,0 +1,52 @@
+import { expect, test } from '@playwright/test';
+import {
+  API_URL,
+  createAccount,
+  expectNoSeriousViolations,
+  locales,
+  openPage,
+  signIn,
+  themes,
+} from './support';
+import { createConfiguredWidget } from './widget-support';
+
+const CUSTOMER_ORIGIN = 'https://customer.example';
+
+for (const locale of locales) {
+  for (const theme of themes) {
+    test(`RF-UI-03 inbox has no serious axe violations in ${locale} ${theme}`, async ({
+      page,
+      request,
+    }) => {
+      await signIn(page, await createAccount(request));
+      await openPage(page, `/${locale}/app/inbox`, theme);
+      await expect(page.getByRole('tablist')).toBeVisible();
+      await expectNoSeriousViolations(page);
+    });
+  }
+}
+
+test('RF-HUM-01 a conversation handed off by a visitor reaches the queue without a reload', async ({
+  page,
+  request,
+}) => {
+  const widget = await createConfiguredWidget(request, ['customer.example']);
+  await page.context().addCookies((await request.storageState()).cookies);
+  await openPage(page, '/en/app/inbox');
+  await expect(page.getByRole('tab', { name: 'Queue, 0 conversations' })).toBeVisible();
+
+  const session = await request.post(`${API_URL}/api/widget/sessions`, {
+    data: { publicKey: widget.publicKey, locale: 'en', pageOrigin: CUSTOMER_ORIGIN },
+  });
+  expect(session.status()).toBe(201);
+  const { token } = (await session.json()) as { token: string };
+  const headers = { Authorization: `Bearer ${token}`, Origin: CUSTOMER_ORIGIN };
+
+  await request.post(`${API_URL}/api/widget/messages`, {
+    headers,
+    data: { content: 'I need a person', clientId: 'e2e-client-1' },
+  });
+  await request.post(`${API_URL}/api/widget/handoff`, { headers, data: {} });
+
+  await expect(page.getByRole('tab', { name: 'Queue, 1 conversation' })).toBeVisible();
+});
