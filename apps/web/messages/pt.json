@@ -75,7 +75,7 @@
       "mine": "Minhas",
       "all": "Todas",
       "closed": "Encerradas",
-      "named": "{name}, {count, plural, one {# conversa} other {# conversas}}"
+      "countSuffix": ", {count, plural, one {# conversa} other {# conversas}}"
     },
     "empty": {
       "queue": {

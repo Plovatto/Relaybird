@@ -7,6 +7,7 @@ import {
   openPage,
   signIn,
   themes,
+  WEB_ORIGIN,
 } from './support';
 import { createConfiguredWidget } from './widget-support';
 
@@ -36,11 +37,12 @@ test('RF-HUM-01 a conversation handed off by a visitor reaches the queue without
   await expect(page.getByRole('tab', { name: 'Queue, 0 conversations' })).toBeVisible();
 
   const session = await request.post(`${API_URL}/api/widget/sessions`, {
+    headers: { Origin: WEB_ORIGIN },
     data: { publicKey: widget.publicKey, locale: 'en', pageOrigin: CUSTOMER_ORIGIN },
   });
   expect(session.status()).toBe(201);
   const { token } = (await session.json()) as { token: string };
-  const headers = { Authorization: `Bearer ${token}`, Origin: CUSTOMER_ORIGIN };
+  const headers = { Authorization: `Bearer ${token}`, Origin: WEB_ORIGIN };
 
   await request.post(`${API_URL}/api/widget/messages`, {
     headers,

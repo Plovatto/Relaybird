@@ -75,7 +75,7 @@
       "mine": "Mine",
       "all": "All",
       "closed": "Closed",
-      "named": "{name}, {count, plural, one {# conversation} other {# conversations}}"
+      "countSuffix": ", {count, plural, one {# conversation} other {# conversations}}"
     },
     "empty": {
       "queue": {

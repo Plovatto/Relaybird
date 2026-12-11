@@ -48,7 +48,6 @@ export function InboxTabs({ activeTab, counts, onSelect }: InboxTabsProps) {
             role="tab"
             aria-selected={selected}
             aria-controls={INBOX_PANEL_ID}
-            aria-label={count === undefined ? name : t('tabs.named', { name, count })}
             tabIndex={selected ? 0 : -1}
             onClick={() => onSelect(tab)}
             onKeyDown={handleKeyDown}
@@ -61,12 +60,15 @@ export function InboxTabs({ activeTab, counts, onSelect }: InboxTabsProps) {
           >
             {name}
             {count === undefined ? null : (
-              <span
-                aria-hidden="true"
-                className="bg-muted text-muted-foreground rounded-full px-2 py-0.5 text-xs tabular-nums"
-              >
-                {format.number(count)}
-              </span>
+              <>
+                <span className="sr-only">{t('tabs.countSuffix', { count })}</span>
+                <span
+                  aria-hidden="true"
+                  className="bg-muted text-muted-foreground rounded-full px-2 py-0.5 text-xs tabular-nums"
+                >
+                  {format.number(count)}
+                </span>
+              </>
             )}
           </button>
         );
