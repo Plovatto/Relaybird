@@ -217,7 +217,8 @@
     "organization": "Organização",
     "assistant": "Assistente",
     "widget": "Widget",
-    "team": "Equipe"
+    "team": "Equipe",
+    "webhooks": "Webhooks"
   },
   "NoAccess": {
     "title": "Você não tem acesso a esta página",
@@ -691,6 +692,78 @@
     "revokeConfirm": "Revogar convite",
     "emptyTitle": "Nenhum convite pendente",
     "emptyDescription": "Os convites que você criar aparecerão aqui até serem aceitos ou expirarem."
+  },
+  "Webhooks": {
+    "title": "Webhooks",
+    "description": "Envie eventos assinados do Relaybird para os seus sistemas, como n8n, Make ou Zapier.",
+    "create": "Adicionar endpoint",
+    "upgrade": "Fazer upgrade para o Pro",
+    "limitReached": "Limite de endpoints atingido",
+    "usage": "{used} de {limit} endpoints em uso",
+    "listLabel": "Endpoints de webhook",
+    "emptyTitle": "Nenhum endpoint de webhook ainda",
+    "emptyDescription": "Adicione um endpoint para receber eventos de conversas, mensagens, contatos e documentos.",
+    "card": {
+      "active": "Ativo",
+      "disabled": "Desativado",
+      "events": "Eventos assinados",
+      "lastDelivery": "Última entrega:",
+      "noDeliveries": "Nenhuma entrega ainda"
+    },
+    "deliveryStatus": {
+      "pending": "Pendente",
+      "succeeded": "Entregue",
+      "failed": "Falhou",
+      "canceled": "Cancelada"
+    },
+    "groups": {
+      "conversations": "Conversas",
+      "messages": "Mensagens",
+      "contacts": "Contatos",
+      "documents": "Documentos"
+    },
+    "events": {
+      "conversationCreated": "Conversa criada",
+      "conversationHandoffRequested": "Atendimento humano solicitado",
+      "conversationAssigned": "Conversa atribuída",
+      "conversationClosed": "Conversa encerrada",
+      "messageCreated": "Mensagem do visitante recebida",
+      "contactCaptured": "Contato capturado",
+      "documentReady": "Documento pronto",
+      "documentFailed": "Documento com falha"
+    },
+    "form": {
+      "createTitle": "Adicionar endpoint de webhook",
+      "url": "URL do endpoint",
+      "urlHint": "Um endereço https público na porta 443.",
+      "description": "Descrição (opcional)",
+      "events": "Eventos",
+      "selectAll": "Selecionar todos os eventos",
+      "selectGroup": "Selecionar todos os eventos de {group}",
+      "eventsRequired": "Escolha pelo menos um evento.",
+      "cancel": "Cancelar",
+      "create": "Adicionar endpoint"
+    },
+    "urlBlocked": {
+      "invalid": "Este endereço não pode receber webhooks. Informe uma URL completa, sem fragmento, com até 2.048 caracteres.",
+      "scheme": "Só são aceitos endereços https.",
+      "port": "Só é aceita a porta 443.",
+      "credentials": "Remova o usuário e a senha do endereço.",
+      "private_address": "Este endereço aponta para uma rede privada ou interna. Use um endereço público.",
+      "unresolvable": "Não foi possível alcançar este endereço. Confira o nome do servidor."
+    },
+    "secret": {
+      "createdTitle": "Endpoint criado",
+      "label": "Segredo de assinatura",
+      "description": "Use este segredo para confirmar que cada requisição vem mesmo do Relaybird.",
+      "warning": "Você não verá este segredo novamente. Copie agora.",
+      "copy": "Copiar segredo",
+      "copied": "Segredo copiado",
+      "copyFailed": "Não foi possível copiar. Selecione o segredo e copie manualmente.",
+      "verifyTitle": "Verifique a assinatura",
+      "verifyDescription": "Cada requisição traz o cabeçalho Relaybird-Signature com um carimbo de tempo e um HMAC. Rejeite requisições com carimbo de tempo de mais de 5 minutos.",
+      "done": "Concluir"
+    }
   },
   "MyOrganizations": {
     "title": "Minhas organizações",

@@ -10,7 +10,7 @@ import { Link, usePathname } from '@/i18n/navigation';
 import { cn } from '@/lib/cn';
 
 type SettingsNavItem = Readonly<{
-  key: 'organization' | 'assistant' | 'widget' | 'team';
+  key: 'organization' | 'assistant' | 'widget' | 'team' | 'webhooks';
   href: string;
   permission: PermissionKey;
 }>;
@@ -20,6 +20,7 @@ const settingsNavItems: readonly SettingsNavItem[] = [
   { key: 'assistant', href: '/app/settings/assistant', permission: 'assistant:read' },
   { key: 'widget', href: '/app/settings/widget', permission: 'widget:write' },
   { key: 'team', href: '/app/settings/team', permission: 'members:read' },
+  { key: 'webhooks', href: '/app/settings/webhooks', permission: 'webhooks:write' },
 ];
 
 export function SettingsNav() {

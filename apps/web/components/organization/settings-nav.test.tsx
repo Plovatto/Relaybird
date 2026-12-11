@@ -66,6 +66,15 @@ describe('SettingsNav', () => {
     );
   });
 
+  it.each(['owner', 'admin'] as const)('RF-UI-02 %s sees the webhooks section', (role) => {
+    renderNav(role);
+
+    expect(screen.getByRole('link', { name: 'Webhooks' })).toHaveAttribute(
+      'href',
+      '/en/app/settings/webhooks',
+    );
+  });
+
   it('RF-UI-02 an agent sees no settings sections', () => {
     renderNav('agent');
 
