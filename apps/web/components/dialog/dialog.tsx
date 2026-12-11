@@ -17,11 +17,17 @@ export function Dialog({ title, onClose, children }: DialogProps) {
     if (!dialog) {
       return;
     }
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     if (!dialog.open) {
       dialog.showModal();
     }
     dialog.querySelector<HTMLElement>('[data-autofocus]')?.focus();
-    return () => dialog.close();
+    return () => {
+      dialog.close();
+      if (opener?.isConnected) {
+        opener.focus();
+      }
+    };
   }, []);
 
   return (
