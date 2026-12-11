@@ -6,8 +6,14 @@
       "project": []
     },
     "apps/web": {
-      "entry": ["e2e/**/*.spec.ts"],
-      "project": ["**/*.{ts,tsx,mjs,mts,css}", "!public/**", "!.next/**"]
+      "entry": ["e2e/**/*.spec.ts", "open-next.config.ts"],
+      "project": [
+        "**/*.{ts,tsx,mjs,mts,css}",
+        "!public/**",
+        "!.next/**",
+        "!.open-next/**",
+        "!.wrangler/**"
+      ]
     },
     "packages/loader": {
       "entry": ["src/index.ts", "test/**/*.test.ts"],
