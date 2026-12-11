@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { startLoader } from '../src/loader';
 import { PROTOCOL_SOURCE } from '../src/protocol';
+import { WIDGET_STYLES } from '../src/ui';
 import { configFixture } from './fixtures';
 import {
   API_ORIGIN,
@@ -447,5 +448,61 @@ describe('widget loader focus', () => {
     const { panel } = readDom(roots);
     expect(panel.getAttribute('role')).toBe('dialog');
     expect(panel.getAttribute('aria-label')).toBe('Support chat');
+  });
+});
+
+const openEvent = () => window.dispatchEvent(new CustomEvent('relaybird:open'));
+
+describe('widget loader open event', () => {
+  it('RF-WID-01 a relaybird:open event opens the panel, creates the iframe and moves focus inside', async () => {
+    await startWidget();
+    openEvent();
+    const dom = readDom(roots);
+    const frame = must(dom.frame);
+    expect(dom.panel.hidden).toBe(false);
+    expect(dom.launcher.getAttribute('aria-expanded')).toBe('true');
+    expect(dom.root.activeElement).toBe(frame);
+  });
+
+  it('RF-WID-01 an event before the configuration resolves opens once it is ready', async () => {
+    await startWidget({ beforeReady: openEvent });
+    const dom = readDom(roots);
+    expect(dom.panel.hidden).toBe(false);
+    expect(dom.frame).not.toBeNull();
+  });
+
+  it('RF-WID-01 repeated events create no second iframe', async () => {
+    await startWidget();
+    openEvent();
+    openEvent();
+    openEvent();
+    expect(document.querySelectorAll('iframe')).toHaveLength(0);
+    expect(readDom(roots).root.querySelectorAll('iframe')).toHaveLength(1);
+  });
+
+  it('RF-WID-01 an event is ignored for a disabled key', async () => {
+    const { drawn } = await startWidget({
+      status: 404,
+      config: { code: 'WIDGET_DISABLED' },
+      beforeReady: openEvent,
+    });
+    openEvent();
+    expect(drawn).toBe(false);
+    expect(roots).toHaveLength(0);
+  });
+
+  it('RN-19 an event is ignored on a host outside the allowed domains', async () => {
+    const { drawn } = await startWidget({
+      page: { ...CUSTOMER_PAGE, hostname: 'other.example', host: 'other.example' },
+      beforeReady: openEvent,
+    });
+    expect(drawn).toBe(false);
+    expect(roots).toHaveLength(0);
+  });
+
+  it('RF-WID-01 the panel height never exceeds the viewport on short screens', () => {
+    expect(WIDGET_STYLES).toContain('height:min(600px,calc(100vh - 104px))');
+    expect(WIDGET_STYLES).toContain('max-height:calc(100dvh - 104px)');
+    expect(WIDGET_STYLES.match(/max-height:none/g)).toHaveLength(2);
   });
 });
