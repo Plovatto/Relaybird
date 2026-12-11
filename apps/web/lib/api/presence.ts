@@ -5,8 +5,8 @@ import { type QueryClient, useQuery } from '@tanstack/react-query';
 import { apiClient } from './client';
 import { unwrap } from './unwrap';
 
-export type PresenceList = components['schemas']['PresenceListResponse'];
-export type PresenceMember = PresenceList['items'][number];
+type PresenceList = components['schemas']['PresenceListResponse'];
+type PresenceMember = PresenceList['items'][number];
 export type PresenceStatus = PresenceMember['status'];
 
 export const presenceKey = (orgId: string) => [orgId, 'presence'] as const;

@@ -24,7 +24,10 @@ function presenceList(ownStatus: 'online' | 'away' | 'offline' = 'online') {
   };
 }
 
-function setup(status: 'connected' | 'disconnected' = 'connected', own: 'online' | 'away' = 'online') {
+function setup(
+  status: 'connected' | 'disconnected' = 'connected',
+  own: 'online' | 'away' = 'online',
+) {
   get.mockImplementation((path: string) =>
     Promise.resolve(path === '/api/me' ? apiData(buildMe()) : apiData(presenceList(own))),
   );

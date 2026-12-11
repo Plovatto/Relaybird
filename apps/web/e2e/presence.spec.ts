@@ -1,11 +1,5 @@
 import { expect, test } from '@playwright/test';
-import {
-  createAccount,
-  expectNoSeriousViolations,
-  openPage,
-  signIn,
-  themes,
-} from './support';
+import { createAccount, expectNoSeriousViolations, openPage, signIn, themes } from './support';
 
 test('RF-HUM-07 the chosen presence persists after a reload', async ({ page, request }) => {
   await signIn(page, await createAccount(request));

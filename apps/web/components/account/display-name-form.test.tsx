@@ -50,7 +50,9 @@ describe('DisplayNameForm', () => {
   });
 
   it('RF-HUM-07 using the account name sends null and shows the returned name', async () => {
-    patch.mockResolvedValue(apiData({ membershipId: 'membership-org-1', displayName: 'Ana Souza' }));
+    patch.mockResolvedValue(
+      apiData({ membershipId: 'membership-org-1', displayName: 'Ana Souza' }),
+    );
     renderSection();
 
     const form = await getForm();
@@ -63,7 +65,9 @@ describe('DisplayNameForm', () => {
         body: { displayName: null },
       }),
     );
-    await waitFor(() => expect(within(form).getByLabelText('Display name')).toHaveValue('Ana Souza'));
+    await waitFor(() =>
+      expect(within(form).getByLabelText('Display name')).toHaveValue('Ana Souza'),
+    );
   });
 
   it('RF-HUM-07 a name over 40 characters is refused before sending', async () => {

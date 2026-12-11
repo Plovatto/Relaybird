@@ -64,11 +64,7 @@ export function DisplayNameForm({ membership }: Readonly<{ membership: Membershi
         savedLabel={t('saved')}
         saved={saved}
       />
-      <button
-        type="button"
-        onClick={onReset}
-        className={`${secondaryButtonClassName} self-start`}
-      >
+      <button type="button" onClick={onReset} className={`${secondaryButtonClassName} self-start`}>
         {t('reset')}
       </button>
     </form>
