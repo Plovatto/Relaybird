@@ -30,7 +30,12 @@ const PERMISSIONS_BY_ROLE: Record<Role, PermissionKey[]> = {
   owner: [...ADMIN_PERMISSIONS, 'org:delete', 'org:transfer'],
 };
 
-export function buildMembership(role: Role, id = 'org-1', name = 'Acme', isDemo = false): Membership {
+export function buildMembership(
+  role: Role,
+  id = 'org-1',
+  name = 'Acme',
+  isDemo = false,
+): Membership {
   return {
     organization: {
       id,

@@ -37,7 +37,9 @@ describe('AccountPage', () => {
   });
 
   it('RF-UI-06 password, recovery codes and delete account are hidden for the demo user', async () => {
-    await renderAccountPage(buildMe([buildMembership('agent', 'org-demo', 'Fernwood', true)], true));
+    await renderAccountPage(
+      buildMe([buildMembership('agent', 'org-demo', 'Fernwood', true)], true),
+    );
 
     expect(screen.getByRole('heading', { name: 'Sessions' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Password' })).not.toBeInTheDocument();

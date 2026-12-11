@@ -114,8 +114,6 @@ describe('ProfileSection', () => {
     expect(name).toHaveAttribute('readonly');
     fireEvent.click(screen.getByRole('button', { name: 'Save changes' }));
 
-    await waitFor(() =>
-      expect(patch).toHaveBeenCalledWith('/api/me', { body: { locale: 'en' } }),
-    );
+    await waitFor(() => expect(patch).toHaveBeenCalledWith('/api/me', { body: { locale: 'en' } }));
   });
 });
