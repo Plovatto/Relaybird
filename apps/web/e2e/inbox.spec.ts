@@ -34,7 +34,7 @@ test('RF-HUM-01 a conversation handed off by a visitor reaches the queue without
   const widget = await createConfiguredWidget(request, ['customer.example']);
   await page.context().addCookies((await request.storageState()).cookies);
   await openPage(page, '/en/app/inbox');
-  await expect(page.getByRole('tab', { name: 'Queue, 0 conversations' })).toBeVisible();
+  await expect(page.getByRole('tab', { name: /^Queue\s*, 0 conversations$/ })).toBeVisible();
 
   const session = await request.post(`${API_URL}/api/widget/sessions`, {
     headers: { Origin: WEB_ORIGIN },
@@ -50,5 +50,5 @@ test('RF-HUM-01 a conversation handed off by a visitor reaches the queue without
   });
   await request.post(`${API_URL}/api/widget/handoff`, { headers, data: {} });
 
-  await expect(page.getByRole('tab', { name: 'Queue, 1 conversation' })).toBeVisible();
+  await expect(page.getByRole('tab', { name: /^Queue\s*, 1 conversation$/ })).toBeVisible();
 });
