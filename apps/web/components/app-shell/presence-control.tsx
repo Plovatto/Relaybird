@@ -4,6 +4,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { useEffect } from 'react';
 import { LuCheck } from 'react-icons/lu';
+import { ME_QUERY_KEY } from '@/lib/api/use-me';
 import { useCurrentOrg } from '@/components/session/session-context';
 import { cn } from '@/lib/cn';
 import {
@@ -43,17 +44,8 @@ export function PresenceControl() {
   const realtimeStatus = useRealtimeStatus();
   const { emit } = useRealtimeEmit();
   const presence = usePresence(orgId);
-  const {
-    menuId,
-    open,
-    close,
-    toggle,
-    rootRef,
-    buttonRef,
-    menuRef,
-    onButtonKeyDown,
-    onMenuKeyDown,
-  } = usePopupMenu(ITEM_SELECTOR);
+  const { menuId, open, toggle, rootRef, buttonRef, menuRef, onButtonKeyDown, onMenuKeyDown } =
+    usePopupMenu(ITEM_SELECTOR);
 
   useRealtimeEvent('presence:update', (update) => {
     if (orgId !== undefined) {
@@ -62,7 +54,8 @@ export function PresenceControl() {
   });
 
   useEffect(() => {
-    if (realtimeStatus === 'connected' && orgId !== undefined) {
+    const sessionAlive = queryClient.getQueryState(ME_QUERY_KEY)?.status === 'success';
+    if (realtimeStatus === 'connected' && orgId !== undefined && sessionAlive) {
       queryClient.invalidateQueries({ queryKey: presenceKey(orgId) });
     }
   }, [realtimeStatus, orgId, queryClient]);
