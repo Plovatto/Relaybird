@@ -1,4 +1,10 @@
-import { isHostAllowed, parseConfig, type HostLocation, type LoaderConfig } from './config';
+import {
+  isHostAllowed,
+  parseConfig,
+  type HostLocation,
+  type LoaderConfig,
+  type WidgetLocale,
+} from './config';
 import {
   isRelaybirdMessage,
   MAX_PAGE_URL_LENGTH,
@@ -7,7 +13,7 @@ import {
   type RelaybirdMessage,
 } from './protocol';
 import { LOADER_TEXT, pickLocale } from './text';
-import { buildUi, el } from './ui';
+import { buildUi, el, type UiText } from './ui';
 
 declare const RELAYBIRD_API_URL: string;
 
@@ -82,10 +88,23 @@ function mountWidget(
   origin: string,
   page: PageLocation,
 ): MountedWidget {
-  const languages = [...navigator.languages, navigator.language];
-  const text = LOADER_TEXT[pickLocale(languages, config.defaultLocale)];
-  const label = config.launcherLabel ?? text.launcherLabel;
-  const ui = buildUi(config, { label, panelTitle: text.panelTitle, unread: text.unread });
+  const currentLocale = () =>
+    pickLocale(
+      [document.documentElement.lang, ...navigator.languages, navigator.language],
+      config.defaultLocale,
+    );
+  const textFor = (locale: WidgetLocale): UiText => {
+    const text = LOADER_TEXT[locale];
+    return {
+      label: config.launcherLabel ?? text.launcherLabel,
+      panelTitle: text.panelTitle,
+      unread: text.unread,
+    };
+  };
+  const frameUrl = (locale: WidgetLocale) =>
+    `${origin}/embed/${encodeURIComponent(key)}?locale=${locale}`;
+  let locale = currentLocale();
+  const ui = buildUi(config, textFor(locale));
   let frame: HTMLIFrameElement | null = null;
   let isOpen = false;
 
@@ -107,8 +126,8 @@ function mountWidget(
   const ensureFrame = (): HTMLIFrameElement => {
     if (!frame) {
       frame = el('iframe', {
-        src: `${origin}/embed/${encodeURIComponent(key)}`,
-        title: text.panelTitle,
+        src: frameUrl(locale),
+        title: textFor(locale).panelTitle,
         allow: '',
         sandbox: FRAME_SANDBOX,
         referrerpolicy: 'strict-origin',
@@ -193,6 +212,21 @@ function mountWidget(
       sendOpen();
     });
   }
+  const onLanguageChange = () => {
+    const next = currentLocale();
+    if (next === locale) {
+      return;
+    }
+    locale = next;
+    const text = textFor(next);
+    ui.setText(text);
+    if (frame) {
+      frame.title = text.panelTitle;
+      frame.src = frameUrl(next);
+    }
+  };
+  const observer = new MutationObserver(onLanguageChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   window.addEventListener('message', onMessage);
   document.body.append(ui.host);
 
@@ -201,6 +235,7 @@ function mountWidget(
     close: () => closePanel(false),
     toggle: () => (isOpen ? closePanel(false) : open()),
     destroy() {
+      observer.disconnect();
       window.removeEventListener('message', onMessage);
       ui.host.remove();
     },

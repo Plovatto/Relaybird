@@ -16,6 +16,10 @@ function rank(entry: string, position: number): RankedLanguage | null {
   return { tag, weight, position };
 }
 
+export function parseRequestedLocale(value: string | null): WidgetLocale | null {
+  return value === 'pt' || value === 'en' ? value : null;
+}
+
 export function pickEmbedLocale(
   acceptLanguage: string | null | undefined,
   fallback: WidgetLocale,

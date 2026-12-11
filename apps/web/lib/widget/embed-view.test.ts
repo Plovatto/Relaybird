@@ -12,6 +12,7 @@ describe('resolveEmbedView', () => {
       publicKey: PUBLIC_KEY,
       forwardedHeader: headerFor(),
       acceptLanguage: null,
+      locale: null,
     });
 
     expect(view.config?.assistantName).toBe('Aria');
@@ -22,6 +23,7 @@ describe('resolveEmbedView', () => {
       publicKey: PUBLIC_KEY,
       forwardedHeader: null,
       acceptLanguage: 'pt-BR',
+      locale: null,
     });
 
     expect(view).toEqual({ config: null, locale: 'pt' });
@@ -32,6 +34,7 @@ describe('resolveEmbedView', () => {
       publicKey: 'pk_live_anotherkey',
       forwardedHeader: headerFor(),
       acceptLanguage: null,
+      locale: null,
     });
 
     expect(view.config).toBeNull();
@@ -42,6 +45,7 @@ describe('resolveEmbedView', () => {
       publicKey: PUBLIC_KEY,
       forwardedHeader: 'e30',
       acceptLanguage: null,
+      locale: null,
     });
 
     expect(view.config).toBeNull();
@@ -55,6 +59,7 @@ describe('resolveEmbedView', () => {
         publicKey: PUBLIC_KEY,
         forwardedHeader: portugueseOrg,
         acceptLanguage: 'en-US,en;q=0.9',
+        locale: null,
       }).locale,
     ).toBe('en');
     expect(
@@ -62,12 +67,32 @@ describe('resolveEmbedView', () => {
         publicKey: PUBLIC_KEY,
         forwardedHeader: portugueseOrg,
         acceptLanguage: 'fr-FR',
+        locale: null,
       }).locale,
     ).toBe('pt');
     expect(
-      resolveEmbedView({ publicKey: PUBLIC_KEY, forwardedHeader: null, acceptLanguage: null })
-        .locale,
+      resolveEmbedView({
+        publicKey: PUBLIC_KEY,
+        forwardedHeader: null,
+        acceptLanguage: null,
+        locale: null,
+      }).locale,
     ).toBe('en');
+  });
+
+  it('RF-WID-10 the locale query wins over Accept-Language and an invalid value is ignored', () => {
+    const resolve = (locale: string | null) =>
+      resolveEmbedView({
+        publicKey: PUBLIC_KEY,
+        forwardedHeader: null,
+        acceptLanguage: 'en-US',
+        locale,
+      }).locale;
+
+    expect(resolve('pt')).toBe('pt');
+    expect(resolve('fr')).toBe('en');
+    expect(resolve('pt-BR')).toBe('en');
+    expect(resolve('')).toBe('en');
   });
 });
 

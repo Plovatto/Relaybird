@@ -82,6 +82,7 @@ export interface WidgetUi {
   sentinels: [HTMLElement, HTMLElement];
   addFrame(frame: HTMLIFrameElement): void;
   setUnread(count: number): void;
+  setText(text: UiText): void;
 }
 
 export interface UiText {
@@ -90,17 +91,20 @@ export interface UiText {
   unread: string;
 }
 
-export function buildUi(config: LoaderConfig, { label, panelTitle, unread }: UiText): WidgetUi {
+export function buildUi(config: LoaderConfig, initialText: UiText): WidgetUi {
+  let { label, panelTitle, unread } = initialText;
+  let count = 0;
   const host = document.createElement('relaybird-widget');
   const root = host.attachShadow({ mode: 'closed' });
   applyStyles(root, WIDGET_STYLES);
 
   const badge = el('span', { class: 'b', hidden: '', 'aria-hidden': 'true' });
+  const labelNode = el('span', {}, label);
   const launcher = el(
     'button',
     { type: 'button', class: 'l', 'aria-expanded': 'false', 'aria-label': label },
     icon(),
-    el('span', {}, label),
+    labelNode,
     badge,
   );
   const sentinels: [HTMLElement, HTMLElement] = [
@@ -113,6 +117,9 @@ export function buildUi(config: LoaderConfig, { label, panelTitle, unread }: UiT
     sentinels[0],
     sentinels[1],
   );
+  const refreshLabel = () => {
+    launcher.setAttribute('aria-label', count === 0 ? label : `${label}, ${count} ${unread}`);
+  };
   const wrapper = el('div', { class: 'r', 'data-side': config.position }, launcher, panel);
   wrapper.style.setProperty('--c', config.color);
   wrapper.style.setProperty('--t', readableOn(config.color));
@@ -126,10 +133,17 @@ export function buildUi(config: LoaderConfig, { label, panelTitle, unread }: UiT
     addFrame(frame) {
       panel.insertBefore(frame, sentinels[1]);
     },
-    setUnread(count) {
+    setUnread(next) {
+      count = next;
       badge.hidden = count === 0;
       badge.textContent = count > MAX_BADGE_COUNT ? `${MAX_BADGE_COUNT}+` : String(count);
-      launcher.setAttribute('aria-label', count === 0 ? label : `${label}, ${count} ${unread}`);
+      refreshLabel();
+    },
+    setText(text) {
+      ({ label, panelTitle, unread } = text);
+      labelNode.textContent = label;
+      panel.setAttribute('aria-label', panelTitle);
+      refreshLabel();
     },
   };
 }

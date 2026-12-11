@@ -54,7 +54,7 @@ for (const locale of locales) {
         const widget = await createConfiguredWidget(request, ['customer.example']);
         await uploadShippingNote(request);
         await giveVisitorOwnAddress(page);
-        await openSnippetPage(page, CUSTOMER_ORIGIN, widget.publicKey);
+        await openSnippetPage(page, CUSTOMER_ORIGIN, widget.publicKey, locale);
 
         const frame = await openLoaderPanel(page, widget.publicKey);
         await askInEmbed(frame, locale, ANSWERABLE_QUESTION);
