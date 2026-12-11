@@ -73,9 +73,7 @@
         {
           "id": "retention",
           "heading": "How long we keep data",
-          "paragraphs": [
-            "A daily job deletes data that passed its retention period:"
-          ],
+          "paragraphs": ["A daily job deletes data that passed its retention period:"],
           "items": [
             "Conversations, with their messages, citations and unanswered questions: 30 days after the last message on the Free plan and 365 days on the Pro plan, with a 7-day grace period after a downgrade.",
             "Visitors without a conversation: 30 days after they were last seen.",

@@ -73,9 +73,7 @@
         {
           "id": "retention",
           "heading": "Por quanto tempo guardamos os dados",
-          "paragraphs": [
-            "Uma rotina diária apaga os dados que passaram do prazo de retenção:"
-          ],
+          "paragraphs": ["Uma rotina diária apaga os dados que passaram do prazo de retenção:"],
           "items": [
             "Conversas, com mensagens, citações e perguntas sem resposta: 30 dias após a última mensagem no plano Free e 365 dias no plano Pro, com 7 dias de carência após um downgrade.",
             "Visitantes sem conversa: 30 dias após a última visita.",

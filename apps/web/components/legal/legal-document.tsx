@@ -27,7 +27,11 @@ export function LegalDocument({ document }: LegalDocumentProps) {
       <PageHeader title={content.title} description={content.updated} />
       <p className="text-muted-foreground">{content.intro}</p>
       {content.sections.map((section) => (
-        <section key={section.id} aria-labelledby={`legal-${section.id}`} className="flex flex-col gap-3">
+        <section
+          key={section.id}
+          aria-labelledby={`legal-${section.id}`}
+          className="flex flex-col gap-3"
+        >
           <h2 id={`legal-${section.id}`} className="text-lg font-semibold tracking-tight">
             {section.heading}
           </h2>

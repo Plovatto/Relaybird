@@ -6,13 +6,12 @@ import PrivacyPage, { generateMetadata } from './page';
 
 vi.mock('next-intl/server', () => ({
   setRequestLocale: vi.fn(),
-  getTranslations: vi.fn(
-    async ({ locale, namespace }: { locale: string; namespace: string }) =>
-      createTranslator({
-        locale,
-        messages: locale === 'pt' ? pt : en,
-        namespace,
-      } as never),
+  getTranslations: vi.fn(async ({ locale, namespace }: { locale: string; namespace: string }) =>
+    createTranslator({
+      locale,
+      messages: locale === 'pt' ? pt : en,
+      namespace,
+    } as never),
   ),
 }));
 
@@ -110,7 +109,9 @@ describe('PrivacyPage', () => {
     await renderPrivacy();
 
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
-    expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(en.Legal.privacy.sections.length);
+    expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(
+      en.Legal.privacy.sections.length,
+    );
   });
 
   it('renders the content as text without HTML from the messages', async () => {
