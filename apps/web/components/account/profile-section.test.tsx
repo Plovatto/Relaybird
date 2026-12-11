@@ -3,7 +3,7 @@ import { ThemeProvider } from '@/components/theme/theme-provider';
 import { apiClient } from '@/lib/api/client';
 import { apiData } from '@/test-utils/api-result';
 import { mockPrefersDark } from '@/test-utils/match-media';
-import { buildMe } from '@/test-utils/me-fixture';
+import { buildMe, buildMembership } from '@/test-utils/me-fixture';
 import { renderInSession } from '@/test-utils/render-in-session';
 import { ProfileSection } from './profile-section';
 
@@ -103,5 +103,17 @@ describe('ProfileSection', () => {
 
     expect(document.documentElement).toHaveClass('dark');
     await waitFor(() => expect(patch).toHaveBeenCalledWith('/api/me', { body: { theme: 'dark' } }));
+  });
+
+  it('RF-UI-06 the name is read-only for the demo user and only the language is sent', async () => {
+    get.mockResolvedValue(apiData(buildMe([buildMembership('agent')], true)));
+    patch.mockResolvedValue(apiData(profile()));
+    renderSection();
+
+    const name = await screen.findByLabelText('Name');
+    expect(name).toHaveAttribute('readonly');
+    fireEvent.click(screen.getByRole('button', { name: 'Save changes' }));
+
+    await waitFor(() => expect(patch).toHaveBeenCalledWith('/api/me', { body: { locale: 'en' } }));
   });
 });

@@ -40,6 +40,13 @@
     "comingSoon": "Coming soon",
     "createOrganization": "Create organization"
   },
+  "Demo": {
+    "login": "Try the demo as an agent",
+    "separator": "or",
+    "unavailable": "The demo is not available right now.",
+    "banner": "Public demo: anyone using the demo account sees these conversations. Data resets every day at 04:00 (São Paulo).",
+    "nameLocked": "The demo account name cannot be changed."
+  },
   "Roles": {
     "owner": "Owner",
     "admin": "Admin",
@@ -447,7 +454,16 @@
       "documentDeleted": "Document deleted",
       "assistantUpdated": "Assistant settings updated",
       "widgetUpdated": "Widget settings updated",
-      "widgetKeyRotated": "Widget key rotated"
+      "widgetKeyRotated": "Widget key rotated",
+      "conversationsExported": "Conversations exported",
+      "billingCheckoutStarted": "Checkout started",
+      "billingPortalOpened": "Billing portal opened",
+      "billingPlanChanged": "Plan changed",
+      "webhookCreated": "Webhook created",
+      "webhookUpdated": "Webhook updated",
+      "webhookDeleted": "Webhook deleted",
+      "webhookSecretRotated": "Webhook secret rotated",
+      "webhookDisabled": "Webhook disabled"
     },
     "tableLabel": "Audit events",
     "unknownActor": "Deleted user",

@@ -12,7 +12,7 @@ import { useLeaveOrganization } from '@/lib/api/members';
 export function MyOrganizations() {
   const t = useTranslations('MyOrganizations');
   const tRoles = useTranslations('Roles');
-  const { memberships } = useSession();
+  const { user, memberships } = useSession();
   const leave = useLeaveOrganization();
   const [leaving, setLeaving] = useState<Membership | undefined>(undefined);
 
@@ -30,7 +30,7 @@ export function MyOrganizations() {
               </span>
               <span className="text-muted-foreground text-sm">{tRoles(membership.role)}</span>
             </div>
-            {membership.role === 'owner' ? null : (
+            {membership.role === 'owner' || user.isDemo ? null : (
               <button
                 type="button"
                 aria-label={t('leaveNamed', { name: membership.organization.name })}

@@ -30,7 +30,12 @@ const PERMISSIONS_BY_ROLE: Record<Role, PermissionKey[]> = {
   owner: [...ADMIN_PERMISSIONS, 'org:delete', 'org:transfer'],
 };
 
-export function buildMembership(role: Role, id = 'org-1', name = 'Acme'): Membership {
+export function buildMembership(
+  role: Role,
+  id = 'org-1',
+  name = 'Acme',
+  isDemo = false,
+): Membership {
   return {
     organization: {
       id,
@@ -39,6 +44,7 @@ export function buildMembership(role: Role, id = 'org-1', name = 'Acme'): Member
       timezone: 'America/Sao_Paulo',
       defaultLocale: 'en',
       plan: 'free',
+      isDemo,
     },
     membershipId: 'mem-1',
     displayName: 'Ana Souza',
@@ -47,7 +53,10 @@ export function buildMembership(role: Role, id = 'org-1', name = 'Acme'): Member
   };
 }
 
-export function buildMe(memberships: Membership[] = [buildMembership('owner')]): MeResponse {
+export function buildMe(
+  memberships: Membership[] = [buildMembership('owner')],
+  isDemo = false,
+): MeResponse {
   return {
     user: {
       id: 'user-1',
@@ -55,6 +64,7 @@ export function buildMe(memberships: Membership[] = [buildMembership('owner')]):
       name: 'Ana Souza',
       locale: 'en',
       theme: 'system',
+      isDemo,
     },
     memberships,
   };

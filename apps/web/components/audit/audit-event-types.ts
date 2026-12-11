@@ -16,6 +16,15 @@ export const AUDIT_EVENT_LABEL_KEYS = {
   'assistant.updated': 'assistantUpdated',
   'widget.updated': 'widgetUpdated',
   'widget.key_rotated': 'widgetKeyRotated',
+  'conversations.exported': 'conversationsExported',
+  'billing.checkout_started': 'billingCheckoutStarted',
+  'billing.portal_opened': 'billingPortalOpened',
+  'billing.plan_changed': 'billingPlanChanged',
+  'webhook.created': 'webhookCreated',
+  'webhook.updated': 'webhookUpdated',
+  'webhook.deleted': 'webhookDeleted',
+  'webhook.secret_rotated': 'webhookSecretRotated',
+  'webhook.disabled': 'webhookDisabled',
 } as const satisfies Record<AuditEventType, string>;
 
 export const AUDIT_EVENT_TYPES = Object.keys(AUDIT_EVENT_LABEL_KEYS) as AuditEventType[];
