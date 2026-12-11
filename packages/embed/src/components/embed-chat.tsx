@@ -10,11 +10,11 @@ import { useEmbedBridge } from '../use-embed-bridge';
 import { ConversationActions } from './conversation-actions';
 import { ConversationEnded } from './conversation-ended';
 import { MessageList } from './message-list';
-import { PoweredByBadge } from './powered-by-badge';
 import { PrivacyNotice } from './privacy-notice';
 import { WelcomeBubble } from './welcome-bubble';
 import { WaitingNotice } from './waiting-notice';
 import { WidgetComposer } from './widget-composer';
+import { WidgetFooterLinks } from './widget-footer-links';
 import { WidgetHeader } from './widget-header';
 import { WidgetPanel } from './widget-panel';
 
@@ -183,11 +183,12 @@ export function EmbedChat({
             </>
           )}
           <PrivacyNotice id={noticeId} text={dictionary.privacyNotice} />
-          {config.showBadge ? (
-            <PoweredByBadge label={dictionary.poweredBy} href={siteUrl} />
-          ) : (
-            <div className="rb-badge-space" />
-          )}
+          <WidgetFooterLinks
+            showBadge={config.showBadge}
+            dictionary={dictionary}
+            locale={locale}
+            siteUrl={siteUrl}
+          />
         </>
       }
     >

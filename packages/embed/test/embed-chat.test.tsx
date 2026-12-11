@@ -92,6 +92,27 @@ describe('EmbedChat', () => {
     expect(screen.queryByText('Powered by Relaybird')).not.toBeInTheDocument();
   });
 
+  it('PRIV-02 shows the privacy link with the badge hidden', () => {
+    renderChat({ showBadge: false });
+
+    const link = screen.getByRole('link', { name: /^Privacy/ });
+
+    expect(link).toHaveAttribute('href', 'https://relaybird.example/en/privacy');
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(link).toHaveTextContent('(opens in a new tab)');
+  });
+
+  it('PRIV-02 points the privacy link to the pt page for Portuguese visitors', () => {
+    renderChat({ showBadge: true }, 'pt');
+
+    expect(screen.getByRole('link', { name: /^Privacidade/ })).toHaveAttribute(
+      'href',
+      'https://relaybird.example/pt/privacy',
+    );
+    expect(screen.getByRole('link', { name: 'Desenvolvido por Relaybird' })).toBeInTheDocument();
+  });
+
   it('RF-WID-11 open from the loader moves focus to the composer', () => {
     const parent = createParent();
     renderChat({}, 'en', { parent });
