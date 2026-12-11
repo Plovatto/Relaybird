@@ -708,7 +708,21 @@
       "disabled": "Disabled",
       "events": "Subscribed events",
       "lastDelivery": "Last delivery:",
-      "noDeliveries": "No deliveries yet"
+      "noDeliveries": "No deliveries yet",
+      "failing": "Deliveries have been failing since {date}. The endpoint is disabled after 3 days of failures.",
+      "disabledFailing": "Disabled after 3 days of failures, which began on {date}. Fix your receiver, then turn the endpoint back on."
+    },
+    "actions": {
+      "enabled": "Enabled",
+      "edit": "Edit",
+      "rotate": "Rotate secret",
+      "delete": "Delete",
+      "rotateTitle": "Rotate the signing secret",
+      "rotateDescription": "The current secret stops signing right away, so update your receiver as soon as you copy the new one.",
+      "rotateConfirm": "Rotate secret",
+      "deleteTitle": "Delete endpoint",
+      "deleteDescription": "Relaybird will stop sending events to {url} and its delivery history will be deleted. This cannot be undone.",
+      "deleteConfirm": "Delete endpoint"
     },
     "deliveryStatus": {
       "pending": "Pending",
@@ -734,6 +748,8 @@
     },
     "form": {
       "createTitle": "Add webhook endpoint",
+      "editTitle": "Edit webhook endpoint",
+      "save": "Save changes",
       "url": "Endpoint URL",
       "urlHint": "A public https address on port 443.",
       "description": "Description (optional)",
@@ -754,6 +770,7 @@
     },
     "secret": {
       "createdTitle": "Endpoint created",
+      "rotatedTitle": "Secret rotated",
       "label": "Signing secret",
       "description": "Use this secret to verify that every request really comes from Relaybird.",
       "warning": "You will not see this secret again. Copy it now.",

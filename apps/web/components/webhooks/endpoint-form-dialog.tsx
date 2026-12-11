@@ -13,22 +13,32 @@ import {
   type CreatedWebhook,
   readUrlBlockedReason,
   useCreateWebhook,
+  useUpdateWebhook,
+  type WebhookEndpoint,
   type WebhookEventType,
 } from '@/lib/api/webhooks';
 import { WEBHOOK_EVENT_TYPES, WEBHOOK_LIMITS } from '@/lib/webhooks/webhook-events';
+import { buildWebhookUpdate } from '@/lib/webhooks/webhook-update';
 import { EventsField } from './events-field';
 
 type EndpointFormDialogProps = Readonly<{
   orgId: string;
-  onCreated: (created: CreatedWebhook) => void;
+  endpoint?: WebhookEndpoint;
+  onCreated?: (created: CreatedWebhook) => void;
   onClose: () => void;
 }>;
 
-export function EndpointFormDialog({ orgId, onCreated, onClose }: EndpointFormDialogProps) {
+export function EndpointFormDialog({
+  orgId,
+  endpoint,
+  onCreated,
+  onClose,
+}: EndpointFormDialogProps) {
   const t = useTranslations('Webhooks.form');
   const tBlocked = useTranslations('Webhooks.urlBlocked');
   const rules = useFieldRules();
   const createWebhook = useCreateWebhook(orgId);
+  const updateWebhook = useUpdateWebhook(orgId);
 
   const schema = useMemo(
     () =>
@@ -41,18 +51,30 @@ export function EndpointFormDialog({ orgId, onCreated, onClose }: EndpointFormDi
   );
 
   const { form, submit, submitError } = useApiForm(schema, {
-    defaultValues: { url: '', description: '', events: [] as WebhookEventType[] },
+    defaultValues: {
+      url: endpoint?.url ?? '',
+      description: endpoint?.description ?? '',
+      events: endpoint ? [...endpoint.events] : ([] as WebhookEventType[]),
+    },
   });
   const { errors, isSubmitting } = form.formState;
 
   const onSubmit = submit(async ({ url, description, events }) => {
     try {
+      if (endpoint) {
+        const body = buildWebhookUpdate(endpoint, { url, description, events });
+        if (Object.keys(body).length > 0) {
+          await updateWebhook.mutateAsync({ id: endpoint.id, body });
+        }
+        onClose();
+        return;
+      }
       const created = await createWebhook.mutateAsync({
         url,
         events,
         ...(description ? { description } : {}),
       });
-      onCreated(created);
+      onCreated?.(created);
     } catch (error) {
       const reason = readUrlBlockedReason(error);
       if (reason === undefined) {
@@ -64,13 +86,13 @@ export function EndpointFormDialog({ orgId, onCreated, onClose }: EndpointFormDi
 
   return (
     <FormDialog
-      title={t('createTitle')}
+      title={endpoint ? t('editTitle') : t('createTitle')}
       onClose={onClose}
       onSubmit={onSubmit}
       error={<FormError error={submitError} />}
       pending={isSubmitting}
       cancelLabel={t('cancel')}
-      submitLabel={t('create')}
+      submitLabel={endpoint ? t('save') : t('create')}
     >
       <TextField
         label={t('url')}

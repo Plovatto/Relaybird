@@ -4,8 +4,10 @@ import { useFormatter, useTranslations } from 'next-intl';
 import { Pill, type PillTone } from '@/components/states/pill';
 import type { WebhookEndpoint } from '@/lib/api/webhooks';
 import { WEBHOOK_EVENT_LABEL_KEYS } from '@/lib/webhooks/webhook-events';
+import { EndpointActions } from './endpoint-actions';
 
 type EndpointCardProps = Readonly<{
+  orgId: string;
   endpoint: WebhookEndpoint;
   timezone: string;
 }>;
@@ -17,7 +19,7 @@ const DELIVERY_TONES: Record<NonNullable<WebhookEndpoint['lastDelivery']>['statu
   canceled: 'neutral',
 };
 
-export function EndpointCard({ endpoint, timezone }: EndpointCardProps) {
+export function EndpointCard({ orgId, endpoint, timezone }: EndpointCardProps) {
   const t = useTranslations('Webhooks.card');
   const tEvents = useTranslations('Webhooks.events');
   const tStatus = useTranslations('Webhooks.deliveryStatus');
@@ -36,6 +38,20 @@ export function EndpointCard({ endpoint, timezone }: EndpointCardProps) {
       </div>
       {endpoint.description ? (
         <p className="text-muted-foreground text-sm break-words">{endpoint.description}</p>
+      ) : null}
+      {endpoint.failingSince ? (
+        <p
+          role="status"
+          className="rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200"
+        >
+          {t(endpoint.disabledReason === 'failing' ? 'disabledFailing' : 'failing', {
+            date: format.dateTime(new Date(endpoint.failingSince), {
+              dateStyle: 'medium',
+              timeStyle: 'short',
+              timeZone: timezone,
+            }),
+          })}
+        </p>
       ) : null}
       <ul aria-label={t('events')} className="flex flex-wrap gap-1.5">
         {endpoint.events.map((type) => (
@@ -59,6 +75,7 @@ export function EndpointCard({ endpoint, timezone }: EndpointCardProps) {
           t('noDeliveries')
         )}
       </p>
+      <EndpointActions orgId={orgId} endpoint={endpoint} />
     </li>
   );
 }
