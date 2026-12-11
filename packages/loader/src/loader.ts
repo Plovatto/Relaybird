@@ -43,6 +43,7 @@ export interface LoaderRun {
   destroy(): void;
 }
 
+const OPEN_EVENT = 'relaybird:open';
 const CONFIG_TIMEOUT_MS = 8000;
 const FRAME_SANDBOX =
   'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox';
@@ -290,6 +291,8 @@ export function startLoader(
     },
   });
   window.Relaybird = api;
+  const onOpenEvent = () => api.open();
+  window.addEventListener(OPEN_EVENT, onOpenEvent);
 
   const ready = boot(script, page).then((mounted) => {
     widget = mounted;
@@ -302,6 +305,7 @@ export function startLoader(
   return {
     ready,
     destroy() {
+      window.removeEventListener(OPEN_EVENT, onOpenEvent);
       widget?.destroy();
       widget = null;
       if (window.Relaybird === api) {

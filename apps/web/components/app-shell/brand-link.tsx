@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { RelaybirdMark } from '@/components/brand/relaybird-mark';
 import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/cn';
 
@@ -21,12 +22,7 @@ export function BrandLink({ collapsed = false, className }: BrandLinkProps) {
         className,
       )}
     >
-      <span
-        aria-hidden="true"
-        className="bg-primary text-primary-foreground flex size-8 shrink-0 items-center justify-center rounded-md text-base"
-      >
-        {t('initial')}
-      </span>
+      <RelaybirdMark />
       <span className={cn('truncate', collapsed && 'md:sr-only')}>{t('name')}</span>
     </Link>
   );
