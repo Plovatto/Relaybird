@@ -63,8 +63,12 @@ describe('GET /embed/[publicKey]', () => {
   });
 
   it('RF-WID-10 the locale query picks the document language and an invalid value is ignored', async () => {
-    const picked = await (await embedRequest(forwardedHeaders('en-US'), PUBLIC_KEY, '?locale=pt')).text();
-    const ignored = await (await embedRequest(forwardedHeaders('en-US'), PUBLIC_KEY, '?locale=xx')).text();
+    const picked = await (
+      await embedRequest(forwardedHeaders('en-US'), PUBLIC_KEY, '?locale=pt')
+    ).text();
+    const ignored = await (
+      await embedRequest(forwardedHeaders('en-US'), PUBLIC_KEY, '?locale=xx')
+    ).text();
 
     expect(picked).toContain('<html lang="pt-BR">');
     expect(ignored).toContain('<html lang="en">');
