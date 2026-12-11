@@ -22,7 +22,9 @@ function toggle(
   checked: boolean,
 ): WebhookEventType[] {
   const rest = current.filter((event) => !targets.includes(event));
-  return checked ? WEBHOOK_EVENT_TYPES.filter((event) => [...rest, ...targets].includes(event)) : rest;
+  return checked
+    ? WEBHOOK_EVENT_TYPES.filter((event) => [...rest, ...targets].includes(event))
+    : rest;
 }
 
 function ToggleAll({
@@ -62,7 +64,10 @@ export function EventsField({ value, onChange, error }: EventsFieldProps) {
         onChange={(checked) => onChange(toggle(value, WEBHOOK_EVENT_TYPES, checked))}
       />
       {WEBHOOK_EVENT_GROUPS.map((group) => (
-        <fieldset key={group.key} className="border-border flex flex-col gap-2 rounded-lg border p-3">
+        <fieldset
+          key={group.key}
+          className="border-border flex flex-col gap-2 rounded-lg border p-3"
+        >
           <legend className="text-muted-foreground px-1 text-xs font-medium uppercase">
             {tGroups(group.key)}
           </legend>

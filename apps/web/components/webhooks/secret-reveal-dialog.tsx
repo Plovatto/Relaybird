@@ -39,12 +39,7 @@ export function SecretRevealDialog({ title, secret, onClose }: SecretRevealDialo
             <code>{VERIFICATION_SNIPPET}</code>
           </pre>
         </section>
-        <button
-          type="button"
-          data-autofocus
-          onClick={onClose}
-          className={secondaryButtonClassName}
-        >
+        <button type="button" data-autofocus onClick={onClose} className={secondaryButtonClassName}>
           {t('done')}
         </button>
       </div>
