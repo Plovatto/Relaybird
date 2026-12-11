@@ -124,6 +124,7 @@ export function MembersTable({ organization, actorRole, members }: MembersTableP
                       'max-sm:text-muted-foreground max-sm:col-start-1 max-sm:row-start-3 max-sm:mt-2',
                     )}
                   >
+                    <span className="mr-1 sm:hidden">{t('joined')}</span>
                     {format.dateTime(new Date(member.joinedAt), {
                       dateStyle: 'medium',
                       timeZone: organization.timezone,
