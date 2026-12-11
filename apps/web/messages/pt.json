@@ -40,6 +40,13 @@
     "comingSoon": "Em breve",
     "createOrganization": "Criar organização"
   },
+  "Demo": {
+    "login": "Experimente a demo como atendente",
+    "separator": "ou",
+    "unavailable": "A demo não está disponível no momento.",
+    "banner": "Demo pública: quem usa a conta de demonstração vê estas conversas. Os dados são reiniciados todos os dias às 04:00 (São Paulo).",
+    "nameLocked": "O nome da conta de demonstração não pode ser alterado."
+  },
   "Roles": {
     "owner": "Proprietário",
     "admin": "Administrador",

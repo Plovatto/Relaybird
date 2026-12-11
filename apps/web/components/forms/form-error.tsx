@@ -10,9 +10,10 @@ export const formErrorClassName =
 type FormErrorProps = Readonly<{
   error: unknown;
   className?: string;
+  message?: string | undefined;
 }>;
 
-export function FormError({ error, className }: FormErrorProps) {
+export function FormError({ error, className, message }: FormErrorProps) {
   const getMessage = useApiErrorMessage();
 
   if (!error) {
@@ -22,7 +23,7 @@ export function FormError({ error, className }: FormErrorProps) {
   return (
     <div role="alert" className={cn(formErrorClassName, className)}>
       <LuCircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-      <p>{getMessage(error)}</p>
+      <p>{message ?? getMessage(error)}</p>
     </div>
   );
 }

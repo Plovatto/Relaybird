@@ -24,7 +24,10 @@ export default async function LoginPage({ params, searchParams }: LoginPageProps
   return (
     <div className="flex flex-col gap-6">
       <PageHeader size="auth" title={t('loginTitle')} description={t('loginSubtitle')} />
-      <LoginForm next={safeNext(typeof next === 'string' ? next : undefined)} />
+      <LoginForm
+        next={safeNext(typeof next === 'string' ? next : undefined)}
+        demo={Boolean(process.env.NEXT_PUBLIC_DEMO_PUBLIC_KEY)}
+      />
       {await DemoWidget()}
     </div>
   );
