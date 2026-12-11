@@ -1,11 +1,13 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { apiClient } from '@/lib/api/client';
-import type { ConversationSummary } from '@/lib/api/conversations';
 import { apiData, apiFailure } from '@/test-utils/api-result';
 import { createFakeRealtime } from '@/test-utils/fake-realtime';
 import { buildMe, buildMembership } from '@/test-utils/me-fixture';
 import { renderInSession } from '@/test-utils/render-in-session';
-import { buildConversationUpsert } from '@/test-utils/staff-fixtures';
+import {
+  buildConversationUpsert,
+  type ConversationUpsertPayload,
+} from '@/test-utils/staff-fixtures';
 import { InboxPage } from './inbox-page';
 
 vi.mock('@/lib/api/client', () => ({
@@ -33,11 +35,13 @@ vi.mock('next/navigation', () => ({
 
 const get = vi.mocked(apiClient.GET) as unknown as ReturnType<typeof vi.fn>;
 
-function conversation(overrides: Partial<ConversationSummary> = {}): ConversationSummary {
+function conversation(
+  overrides: Partial<ConversationUpsertPayload> = {},
+): ConversationUpsertPayload {
   return buildConversationUpsert(overrides);
 }
 
-type Lists = Partial<Record<'queue' | 'mine' | 'all' | 'closed', ConversationSummary[]>>;
+type Lists = Partial<Record<'queue' | 'mine' | 'all' | 'closed', ConversationUpsertPayload[]>>;
 
 let lists: Lists = {};
 let counts = { queue: 1, mine: 0, all: 3, closed: 2 };

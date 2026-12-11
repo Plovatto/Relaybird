@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { SearchInput } from '@/components/forms/search-input';
 import { useDebouncedValue } from '@/lib/use-debounced-value';
 
-export const INBOX_SEARCH_DEBOUNCE_MS = 300;
+const INBOX_SEARCH_DEBOUNCE_MS = 300;
 
 type InboxSearchProps = Readonly<{
   query: string;

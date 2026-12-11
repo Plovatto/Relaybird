@@ -7,7 +7,7 @@ import { QueryFallback } from '@/components/states/query-fallback';
 import { type InboxTab, useConversations } from '@/lib/api/conversations';
 import { ConversationItem } from './conversation-item';
 
-export const WAITING_TIME_REFRESH_MS = 30_000;
+const WAITING_TIME_REFRESH_MS = 30_000;
 
 type ConversationListProps = Readonly<{
   orgId: string;

@@ -6,7 +6,7 @@ import { useCurrentOrg } from '@/components/session/session-context';
 import { refetchConversationCounts, syncConversationUpsert } from '@/lib/api/conversations';
 import { useRealtimeEvent } from '@/lib/realtime/use-realtime';
 
-export const COUNTS_REFETCH_DEBOUNCE_MS = 300;
+const COUNTS_REFETCH_DEBOUNCE_MS = 300;
 
 export function useInboxSync() {
   const queryClient = useQueryClient();

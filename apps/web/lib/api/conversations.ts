@@ -22,15 +22,14 @@ export type ConversationCounts = components['schemas']['InboxCounts'];
 export type ConversationUpsert = RealtimeEventPayload<'conversation:upsert'>;
 
 export const INBOX_TABS: readonly InboxTab[] = ['queue', 'mine', 'all', 'closed'];
-export const INBOX_PAGE_SIZE = 25;
+const INBOX_PAGE_SIZE = 25;
 export const MIN_SEARCH_LENGTH = 2;
 
-export const conversationsKey = (orgId: string) => [orgId, 'conversations'] as const;
+const conversationsKey = (orgId: string) => [orgId, 'conversations'] as const;
 const conversationListsKey = (orgId: string) => [...conversationsKey(orgId), 'list'] as const;
 const conversationListKey = (orgId: string, tab: InboxTab, search: string) =>
   [...conversationListsKey(orgId), tab, search] as const;
-export const conversationCountsKey = (orgId: string) =>
-  [...conversationsKey(orgId), 'counts'] as const;
+const conversationCountsKey = (orgId: string) => [...conversationsKey(orgId), 'counts'] as const;
 
 export function useConversations(orgId: string, tab: InboxTab, search: string) {
   return useInfiniteQuery({

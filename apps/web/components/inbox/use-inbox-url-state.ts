@@ -4,7 +4,7 @@ import { useSearchParams } from 'next/navigation';
 import { usePathname, useRouter } from '@/i18n/navigation';
 import { INBOX_TABS, type InboxTab, MIN_SEARCH_LENGTH } from '@/lib/api/conversations';
 
-export const DEFAULT_TAB: InboxTab = 'queue';
+const DEFAULT_TAB: InboxTab = 'queue';
 
 type UrlChanges = Readonly<{ tab?: InboxTab; q?: string; c?: string | null }>;
 
