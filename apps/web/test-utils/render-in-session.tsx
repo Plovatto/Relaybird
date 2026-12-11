@@ -5,8 +5,9 @@ import type { ReactNode } from 'react';
 import { SessionGate } from '@/components/session/session-gate';
 import { RealtimeContext, type RealtimeValue } from '@/lib/realtime/realtime-context';
 import en from '@/messages/en.json';
+import { createNoopRealtimeValue } from './fake-realtime';
 
-const connectedRealtime: RealtimeValue = { status: 'connected', subscribe: () => () => undefined };
+const connectedRealtime = createNoopRealtimeValue();
 
 type RenderInSessionOptions = Readonly<{
   realtime?: RealtimeValue;
