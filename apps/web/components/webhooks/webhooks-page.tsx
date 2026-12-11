@@ -70,6 +70,7 @@ function WebhooksScreen({ membership }: Readonly<{ membership: Membership }>) {
             {data.items.map((endpoint) => (
               <EndpointCard
                 key={endpoint.id}
+                orgId={organization.id}
                 endpoint={endpoint}
                 timezone={organization.timezone}
               />

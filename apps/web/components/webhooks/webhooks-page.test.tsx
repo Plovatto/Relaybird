@@ -12,11 +12,13 @@ vi.mock('@/i18n/navigation', async () => {
 });
 
 vi.mock('@/lib/api/client', () => ({
-  apiClient: { GET: vi.fn(), POST: vi.fn() },
+  apiClient: { GET: vi.fn(), POST: vi.fn(), PATCH: vi.fn(), DELETE: vi.fn() },
 }));
 
 const get = vi.mocked(apiClient.GET) as unknown as ReturnType<typeof vi.fn>;
 const post = vi.mocked(apiClient.POST) as unknown as ReturnType<typeof vi.fn>;
+const patch = vi.mocked(apiClient.PATCH) as unknown as ReturnType<typeof vi.fn>;
+const remove = vi.mocked(apiClient.DELETE) as unknown as ReturnType<typeof vi.fn>;
 
 const SECRET = 'whsec_0123456789abcdef';
 
@@ -58,6 +60,8 @@ describe('WebhooksPage', () => {
     localStorage.clear();
     get.mockReset();
     post.mockReset();
+    patch.mockReset();
+    remove.mockReset();
   });
 
   it('RF-HOOK-01 creating an endpoint shows the secret once with copy, and closing the dialog removes it from the page', async () => {
@@ -275,5 +279,214 @@ describe('WebhooksPage', () => {
 
     expect(await screen.findByText('You do not have access to this page')).toBeInTheDocument();
     expect(get).not.toHaveBeenCalledWith('/api/orgs/{orgId}/webhooks', expect.anything());
+  });
+
+  it('RF-HOOK-01 rotate asks for confirmation and reveals the new secret once', async () => {
+    const ROTATED = 'whsec_rotated0123456789';
+    mockApi([endpoint]);
+    post.mockResolvedValue(apiData({ secret: ROTATED }));
+    renderInSession(<WebhooksPage />);
+
+    const trigger = await screen.findByRole('button', { name: 'Rotate secret' });
+    fireEvent.click(trigger);
+    const confirm = screen.getByRole('dialog', { name: 'Rotate the signing secret' });
+    expect(post).not.toHaveBeenCalled();
+
+    fireEvent.click(within(confirm).getByRole('button', { name: 'Rotate secret' }));
+
+    await waitFor(() =>
+      expect(post).toHaveBeenCalledWith('/api/orgs/{orgId}/webhooks/{id}/rotate-secret', {
+        params: { path: { orgId: 'org-1', id: 'hook-1' } },
+      }),
+    );
+    const reveal = await screen.findByRole('dialog', { name: 'Secret rotated' });
+    expect(within(reveal).getByLabelText('Signing secret')).toHaveValue(ROTATED);
+    expect(within(reveal).getByText(/You will not see this secret again/)).toBeInTheDocument();
+
+    fireEvent.click(within(reveal).getByRole('button', { name: 'Done' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    expect(document.body).not.toHaveTextContent(ROTATED);
+    expect(trigger).toHaveFocus();
+  });
+
+  it('RF-HOOK-01 cancelling the rotate confirmation sends nothing and returns focus to the card', async () => {
+    mockApi([endpoint]);
+    renderInSession(<WebhooksPage />);
+
+    const trigger = await screen.findByRole('button', { name: 'Rotate secret' });
+    fireEvent.click(trigger);
+    const confirm = screen.getByRole('dialog', { name: 'Rotate the signing secret' });
+    fireEvent.click(within(confirm).getByRole('button', { name: 'Cancel' }));
+
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    expect(post).not.toHaveBeenCalled();
+    expect(trigger).toHaveFocus();
+  });
+
+  it('RF-HOOK-04 an endpoint disabled after failures shows the warning and re-enabling clears it', async () => {
+    const failing: WebhookEndpoint = {
+      ...endpoint,
+      isActive: false,
+      disabledReason: 'failing',
+      failingSince: '2026-12-05T10:00:00.000Z',
+    };
+    let current = failing;
+    get.mockImplementation(async (path: string) =>
+      path === '/api/me'
+        ? apiData(buildMe([buildMembership('owner')]))
+        : apiData({ items: [current] }),
+    );
+    patch.mockImplementation(async () => {
+      current = { ...endpoint };
+      return apiData(current);
+    });
+    renderInSession(<WebhooksPage />);
+
+    expect(await screen.findByText(/Disabled after 3 days of failures/)).toBeInTheDocument();
+    expect(screen.getByText(/Dec 5, 2026/)).toBeInTheDocument();
+    const toggle = screen.getByRole('switch', { name: 'Enabled' });
+    expect(toggle).toHaveAttribute('aria-checked', 'false');
+
+    fireEvent.click(toggle);
+
+    await waitFor(() =>
+      expect(patch).toHaveBeenCalledWith('/api/orgs/{orgId}/webhooks/{id}', {
+        params: { path: { orgId: 'org-1', id: 'hook-1' } },
+        body: { isActive: true },
+      }),
+    );
+    await waitFor(() =>
+      expect(screen.queryByText(/Disabled after 3 days of failures/)).not.toBeInTheDocument(),
+    );
+    expect(screen.getByRole('switch', { name: 'Enabled' })).toHaveAttribute('aria-checked', 'true');
+  });
+
+  it('RF-HOOK-04 an active endpoint that is failing warns about the automatic disable', async () => {
+    mockApi([{ ...endpoint, failingSince: '2026-12-05T10:00:00.000Z' }]);
+    renderInSession(<WebhooksPage />);
+
+    expect(await screen.findByText(/Deliveries have been failing since/)).toBeInTheDocument();
+  });
+
+  it('RF-HOOK-01 edit keeps unchanged fields and sends only what changed', async () => {
+    mockApi([endpoint]);
+    patch.mockResolvedValue(apiData({ ...endpoint, description: 'Billing sync' }));
+    renderInSession(<WebhooksPage />);
+
+    const trigger = await screen.findByRole('button', { name: 'Edit' });
+    fireEvent.click(trigger);
+    const dialog = screen.getByRole('dialog', { name: 'Edit webhook endpoint' });
+    expect(within(dialog).getByLabelText('Endpoint URL')).toHaveValue(endpoint.url);
+    expect(within(dialog).getByLabelText('Description (optional)')).toHaveValue('CRM sync');
+    expect(within(dialog).getByRole('checkbox', { name: 'Conversation created' })).toBeChecked();
+    expect(within(dialog).getByRole('checkbox', { name: 'Document ready' })).toBeChecked();
+    expect(within(dialog).getByRole('checkbox', { name: 'Document failed' })).not.toBeChecked();
+
+    fireEvent.change(within(dialog).getByLabelText('Description (optional)'), {
+      target: { value: 'Billing sync' },
+    });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Save changes' }));
+
+    await waitFor(() =>
+      expect(patch).toHaveBeenCalledWith('/api/orgs/{orgId}/webhooks/{id}', {
+        params: { path: { orgId: 'org-1', id: 'hook-1' } },
+        body: { description: 'Billing sync' },
+      }),
+    );
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    expect(trigger).toHaveFocus();
+  });
+
+  it('RF-HOOK-01 clearing the description on edit sends null', async () => {
+    mockApi([endpoint]);
+    patch.mockResolvedValue(apiData({ ...endpoint, description: null }));
+    renderInSession(<WebhooksPage />);
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Edit' }));
+    const dialog = screen.getByRole('dialog', { name: 'Edit webhook endpoint' });
+    fireEvent.change(within(dialog).getByLabelText('Description (optional)'), {
+      target: { value: '' },
+    });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Save changes' }));
+
+    await waitFor(() =>
+      expect(patch).toHaveBeenCalledWith('/api/orgs/{orgId}/webhooks/{id}', {
+        params: { path: { orgId: 'org-1', id: 'hook-1' } },
+        body: { description: null },
+      }),
+    );
+  });
+
+  it('RF-HOOK-01 saving an edit without changes sends nothing', async () => {
+    mockApi([endpoint]);
+    renderInSession(<WebhooksPage />);
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Edit' }));
+    const dialog = screen.getByRole('dialog', { name: 'Edit webhook endpoint' });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Save changes' }));
+
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    expect(patch).not.toHaveBeenCalled();
+  });
+
+  it('RF-HOOK-07 URL_BLOCKED on edit shows the translated reason on the url field', async () => {
+    mockApi([endpoint]);
+    patch.mockResolvedValue(apiFailure(400, 'URL_BLOCKED', { reason: 'port' }));
+    renderInSession(<WebhooksPage />);
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Edit' }));
+    const dialog = screen.getByRole('dialog', { name: 'Edit webhook endpoint' });
+    fireEvent.change(within(dialog).getByLabelText('Endpoint URL'), {
+      target: { value: 'https://example.com:8443/hook' },
+    });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Save changes' }));
+
+    const field = await within(dialog).findByLabelText('Endpoint URL');
+    await waitFor(() => expect(field).toHaveAttribute('aria-invalid', 'true'));
+    expect(within(dialog).getByText('Only port 443 is accepted.')).toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: 'Edit webhook endpoint' })).toBeInTheDocument();
+  });
+
+  it('RF-UI-03 delete asks for confirmation before removing the endpoint', async () => {
+    let items = [endpoint];
+    get.mockImplementation(async (path: string) =>
+      path === '/api/me' ? apiData(buildMe([buildMembership('owner')])) : apiData({ items }),
+    );
+    remove.mockImplementation(async () => {
+      items = [];
+      return apiData(undefined, 204);
+    });
+    renderInSession(<WebhooksPage />);
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Delete' }));
+    const confirm = screen.getByRole('dialog', { name: 'Delete endpoint' });
+    expect(
+      within(confirm).getByText(/https:\/\/example.com\/hooks\/relaybird/),
+    ).toBeInTheDocument();
+    expect(remove).not.toHaveBeenCalled();
+
+    fireEvent.click(within(confirm).getByRole('button', { name: 'Delete endpoint' }));
+
+    await waitFor(() =>
+      expect(remove).toHaveBeenCalledWith('/api/orgs/{orgId}/webhooks/{id}', {
+        params: { path: { orgId: 'org-1', id: 'hook-1' } },
+      }),
+    );
+    expect(await screen.findByText('No webhook endpoints yet')).toBeInTheDocument();
+  });
+
+  it('RF-UI-03 cancelling the delete confirmation keeps the endpoint and returns focus to the card', async () => {
+    mockApi([endpoint]);
+    renderInSession(<WebhooksPage />);
+
+    const trigger = await screen.findByRole('button', { name: 'Delete' });
+    fireEvent.click(trigger);
+    const confirm = screen.getByRole('dialog', { name: 'Delete endpoint' });
+    fireEvent.click(within(confirm).getByRole('button', { name: 'Cancel' }));
+
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    expect(remove).not.toHaveBeenCalled();
+    expect(screen.getByText(endpoint.url)).toBeInTheDocument();
+    expect(trigger).toHaveFocus();
   });
 });

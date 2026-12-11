@@ -708,7 +708,21 @@
       "disabled": "Desativado",
       "events": "Eventos assinados",
       "lastDelivery": "Última entrega:",
-      "noDeliveries": "Nenhuma entrega ainda"
+      "noDeliveries": "Nenhuma entrega ainda",
+      "failing": "As entregas estão falhando desde {date}. O endpoint é desativado após 3 dias de falhas.",
+      "disabledFailing": "Desativado após 3 dias de falhas, que começaram em {date}. Corrija o seu receptor e depois reative o endpoint."
+    },
+    "actions": {
+      "enabled": "Ativado",
+      "edit": "Editar",
+      "rotate": "Girar segredo",
+      "delete": "Excluir",
+      "rotateTitle": "Girar o segredo de assinatura",
+      "rotateDescription": "O segredo atual deixa de assinar imediatamente, então atualize o seu receptor assim que copiar o novo.",
+      "rotateConfirm": "Girar segredo",
+      "deleteTitle": "Excluir endpoint",
+      "deleteDescription": "O Relaybird deixará de enviar eventos para {url} e o histórico de entregas será excluído. Esta ação não pode ser desfeita.",
+      "deleteConfirm": "Excluir endpoint"
     },
     "deliveryStatus": {
       "pending": "Pendente",
@@ -734,6 +748,8 @@
     },
     "form": {
       "createTitle": "Adicionar endpoint de webhook",
+      "editTitle": "Editar endpoint de webhook",
+      "save": "Salvar alterações",
       "url": "URL do endpoint",
       "urlHint": "Um endereço https público na porta 443.",
       "description": "Descrição (opcional)",
@@ -754,6 +770,7 @@
     },
     "secret": {
       "createdTitle": "Endpoint criado",
+      "rotatedTitle": "Segredo girado",
       "label": "Segredo de assinatura",
       "description": "Use este segredo para confirmar que cada requisição vem mesmo do Relaybird.",
       "warning": "Você não verá este segredo novamente. Copie agora.",
