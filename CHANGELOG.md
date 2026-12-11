@@ -9,7 +9,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Presence indicator in the top bar with an Online and Away menu sent through `presence:set`, Offline while disconnected, a team popover fed by `GET /presence` and live `presence:update` events, and a per-organization display name field in My organizations on the account page, hidden for the demo user (#116).
 - Public site shell: a header with demo, pricing, sign in and start free links and a mobile menu, a footer with product, legal and developer links, and the new bird brand mark used by the headers, the panel brand link and the favicon (#136).
 - The host page can open the widget with a `relaybird:open` event on `window`: it behaves like a launcher click, is remembered until the configuration is ready and is ignored for a disabled key or a host outside the allowed domains, and the panel height is clamped to the dynamic viewport on short screens (#137).
 - Realtime client for the inbox: Zod mirrors of every staff event and ack of the human handoff catalog, an `emit` with a typed ack and a timeout, `openConversation` and `closeConversation` whose registry is sent again after every reconnect and organization join, a `member:removed` handler that drops the organization's queries, refetches the session and leaves the inbox, and a server-side disconnect that reconnects only while the session is alive (#111).
