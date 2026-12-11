@@ -1,6 +1,6 @@
-export const API_DOCS_URL = 'https://relaybird-api.plovatto.dev/docs';
-export const WEB_REPOSITORY_URL = 'https://github.com/Plovatto/Relaybird';
-export const API_REPOSITORY_URL = 'https://github.com/Plovatto/API-Relaybird';
+const API_DOCS_URL = 'https://relaybird-api.plovatto.dev/docs';
+const WEB_REPOSITORY_URL = 'https://github.com/Plovatto/Relaybird';
+const API_REPOSITORY_URL = 'https://github.com/Plovatto/API-Relaybird';
 
 export type SiteLink = Readonly<{
   key: string;
@@ -13,8 +13,8 @@ export type SiteLinkGroup = Readonly<{
   links: readonly SiteLink[];
 }>;
 
-export const demoLink: SiteLink = { key: 'demo', href: '/demo' };
-export const pricingLink: SiteLink = { key: 'pricing', href: '/pricing' };
+const demoLink: SiteLink = { key: 'demo', href: '/demo' };
+const pricingLink: SiteLink = { key: 'pricing', href: '/pricing' };
 
 export const headerLinks: readonly SiteLink[] = [demoLink, pricingLink];
 export const loginLink: SiteLink = { key: 'login', href: '/login' };
