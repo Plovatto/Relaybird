@@ -4,8 +4,7 @@
     "description": "AI answers from your docs. Humans take it from there."
   },
   "Brand": {
-    "name": "Relaybird",
-    "initial": "R"
+    "name": "Relaybird"
   },
   "Layout": {
     "skipToContent": "Skip to main content"
@@ -15,8 +14,31 @@
     "pt": "Português",
     "en": "English"
   },
+  "Nav": {
+    "label": "Main",
+    "menu": "Menu",
+    "demo": "Demo",
+    "pricing": "Pricing",
+    "login": "Sign in",
+    "startFree": "Start free"
+  },
   "Footer": {
-    "copyright": "© Relaybird"
+    "label": "Footer",
+    "copyright": "© Relaybird",
+    "groups": {
+      "product": "Product",
+      "legal": "Legal",
+      "developers": "Developers"
+    },
+    "links": {
+      "demo": "Demo",
+      "pricing": "Pricing",
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "apiDocs": "API docs",
+      "webRepository": "Web repository on GitHub",
+      "apiRepository": "API repository on GitHub"
+    }
   },
   "ThemeSwitcher": {
     "label": "Theme",
