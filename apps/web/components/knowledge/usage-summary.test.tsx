@@ -48,7 +48,9 @@ describe('UsageSummary', () => {
     });
     renderInSession(<UsageSummary orgId="org-1" />);
 
-    const loading = sizeClasses(await screen.findByRole('region', { name: 'Knowledge base usage' }));
+    const loading = sizeClasses(
+      await screen.findByRole('region', { name: 'Knowledge base usage' }),
+    );
 
     expect(loading.meters).toHaveLength(3);
     expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
