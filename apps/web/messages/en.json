@@ -405,7 +405,16 @@
       "documentDeleted": "Document deleted",
       "assistantUpdated": "Assistant settings updated",
       "widgetUpdated": "Widget settings updated",
-      "widgetKeyRotated": "Widget key rotated"
+      "widgetKeyRotated": "Widget key rotated",
+      "conversationsExported": "Conversations exported",
+      "billingCheckoutStarted": "Checkout started",
+      "billingPortalOpened": "Billing portal opened",
+      "billingPlanChanged": "Plan changed",
+      "webhookCreated": "Webhook created",
+      "webhookUpdated": "Webhook updated",
+      "webhookDeleted": "Webhook deleted",
+      "webhookSecretRotated": "Webhook secret rotated",
+      "webhookDisabled": "Webhook disabled"
     },
     "tableLabel": "Audit events",
     "unknownActor": "Deleted user",
