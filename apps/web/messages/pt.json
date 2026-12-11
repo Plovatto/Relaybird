@@ -4,8 +4,7 @@
     "description": "Respostas de IA a partir da sua documentação. Depois, a equipe assume."
   },
   "Brand": {
-    "name": "Relaybird",
-    "initial": "R"
+    "name": "Relaybird"
   },
   "Layout": {
     "skipToContent": "Pular para o conteúdo principal"

@@ -4,8 +4,7 @@
     "description": "AI answers from your docs. Humans take it from there."
   },
   "Brand": {
-    "name": "Relaybird",
-    "initial": "R"
+    "name": "Relaybird"
   },
   "Layout": {
     "skipToContent": "Skip to main content"
